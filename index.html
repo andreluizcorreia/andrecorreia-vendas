@@ -400,6 +400,24 @@
         <span class="hidden sm:inline">Falar no WhatsApp</span>
         <span class="sm:hidden">WhatsApp</span>
       </a>
+
+      <button id="menu-mobile-btn" type="button"
+              class="lg:hidden shrink-0 w-10 h-10 rounded-xl border border-slate-200 text-slate-700 flex items-center justify-center hover:bg-slate-50 transition-colors cursor-pointer"
+              aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-mobile">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- MENU DE NAVEGAÇÃO DO CELULAR -->
+    <div id="menu-mobile" class="lg:hidden hidden border-t border-slate-200 bg-white">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-semibold text-slate-700" aria-label="Menu do celular">
+        <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">As 8 Soluções</a>
+        <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Serviços</a>
+        <a href="#demonstracao" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Simulador IA</a>
+        <a href="#como-funciona" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Como Funciona</a>
+        <a href="#sobre" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Sobre Mim</a>
+        <a href="blog.html" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors text-emerald-700">Blog &amp; Dicas</a>
+      </nav>
     </div>
   </header>
 
@@ -2609,6 +2627,22 @@
         if (document.hidden) blocos.forEach(function (b) { comando(b, 'pause'); });
         else if (ativo) comando(ativo, 'play');
       });
+    })();
+  </script>
+
+  <script>
+    // Menu de navegação do celular
+    (function () {
+      var btn = document.getElementById('menu-mobile-btn');
+      var menu = document.getElementById('menu-mobile');
+      if (!btn || !menu) return;
+      function definir(aberto) {
+        menu.classList.toggle('hidden', !aberto);
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+      }
+      btn.addEventListener('click', function () { definir(menu.classList.contains('hidden')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) definir(false); });
     })();
   </script>
 
