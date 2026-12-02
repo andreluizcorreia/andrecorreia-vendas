@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap Oficial
-Sitemap: https://andrecorreia01.com.br/sitemap.xml
+Sitemap: https://agencia.andrecorreia01.com.br/sitemap.xml
