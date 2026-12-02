@@ -1,5 +1,7 @@
-.imperio-chat{position:fixed;right:1rem;bottom:1rem;z-index:9999;font:15px/1.45 system-ui,sans-serif;color:#f3f4f6}
+.imperio-chat{position:fixed;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:9999;font:15px/1.45 system-ui,sans-serif;color:#f3f4f6}
 .imperio-chat button,.imperio-chat-book{cursor:pointer;background:#225c47;color:white;border:1px solid #74bc9b;border-radius:8px;padding:.6rem .8rem;font:inherit}
+.imperio-chat .imperio-chat-open{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.5rem .85rem;font-size:.8125rem;font-weight:600;line-height:1.2;box-shadow:0 4px 14px #0006;max-width:calc(100vw - 1.5rem)}
+.imperio-chat-open-icon{font-size:1rem;line-height:1}
 .imperio-chat section{position:absolute;right:0;bottom:3.5rem;width:min(365px,calc(100vw - 2rem));background:#17221e;border:1px solid #426053;border-radius:12px;box-shadow:0 8px 30px #0008;overflow:hidden}
 .imperio-chat section[hidden]{display:none}
 .imperio-chat header,.imperio-chat form{display:flex;align-items:center;gap:.5rem;padding:.7rem}
@@ -13,3 +15,9 @@
 .imperio-chat-book{display:block;text-align:center;margin:0 .7rem .7rem;text-decoration:none}
 .imperio-chat-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .imperio-chat button:disabled{opacity:.6;cursor:wait}
+@media (max-width:640px){
+  .imperio-chat{right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom))}
+  .imperio-chat .imperio-chat-open{width:2.75rem;height:2.75rem;padding:0}
+  .imperio-chat-open-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .imperio-chat section{bottom:3.3rem;right:0;width:min(365px,calc(100vw - 1.2rem))}
+}
