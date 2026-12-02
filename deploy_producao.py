@@ -71,11 +71,11 @@ def verificar_producao_http():
                 with urllib.request.urlopen(req, context=ctx, timeout=15) as r:
                     body = r.read().decode("utf-8", errors="ignore")
                     remote_size = len(body)
-                    has_6 = "6 Pilares" in body
+                    has_6 = "8 Soluções" in body
                     has_pilar5 = "pilar-rastreamento-dados" in body
                     
                     print(f"    Status: {r.getcode()} | Tamanho remoto: {remote_size} bytes")
-                    print(f"    Contém '6 Pilares': {has_6} | Contém Pilar 5: {has_pilar5}")
+                    print(f"    Contém '8 Soluções': {has_6} | Contém Pilar 5: {has_pilar5}")
                     
                     if has_6 and has_pilar5:
                         print(f"    [SUCESSO] Produção em {u} está 100% atualizada e validada!")
