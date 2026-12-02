@@ -964,7 +964,7 @@
               <!-- Mensagem Cliente -->
               <div class="flex justify-end">
                 <div class="bg-[#d9fdd3] text-slate-800 p-2.5 rounded-xl rounded-tr-none max-w-[85%] shadow-sm border border-emerald-200/40">
-                  <p>Olá! Gostaria de saber os valores e marcar um horário para hoje.</p>
+                  <p>Olá! Gostaria de saber os valores e agendar um horário para hoje.</p>
                   <div class="text-[9px] text-slate-500 text-right mt-1">14:22 ✓✓</div>
                 </div>
               </div>
@@ -1007,7 +1007,7 @@
                     <span>✅</span> Agendamento Confirmado!
                   </div>
                   <p class="text-[10px] text-slate-700">🗓️ <strong>Hoje às 15:30h</strong> com a equipe.</p>
-                  <p class="text-[10px] text-slate-600">📍 Morada e rota enviadas via Google Maps.</p>
+                  <p class="text-[10px] text-slate-600">📍 Endereço e rota enviados via Google Maps.</p>
                   <div class="mt-2 pt-1.5 border-t border-slate-100 text-[9px] text-emerald-800 font-semibold flex items-center justify-between">
                     <span>Lembrete automático ativo</span>
                     <span>14:23</span>
@@ -1130,7 +1130,7 @@
               <!-- Lead Agradece -->
               <div class="flex justify-end">
                 <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-2 rounded-2xl rounded-tr-none max-w-[80%] shadow-sm">
-                  <p>Espetacular! Vou marcar já pelo link.</p>
+                  <p>Espetacular! Vou agendar já pelo link.</p>
                   <div class="text-[8px] text-purple-200 text-right mt-0.5">11:43</div>
                 </div>
               </div>
@@ -1197,20 +1197,20 @@
             <!-- Transcrição da Chamada em Tempo Real -->
             <div class="flex-1 bg-slate-900/90 rounded-2xl p-3.5 border border-slate-800 text-[10px] space-y-2 flex flex-col justify-center leading-relaxed shadow-sm my-1">
               <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800/80 pb-1 flex items-center justify-between">
-                <span>Transcrição ao Vivo • Voz PT-PT</span>
+                <span>Transcrição ao Vivo • Voz PT-BR</span>
                 <span class="text-emerald-400 text-[8px] font-semibold">⚡ 450ms</span>
               </div>
               <p class="text-slate-300">
-                <strong class="text-slate-100">👤 Cliente:</strong> "Boa tarde, queria saber se têm vaga para hoje ao fim da tarde?"
+                <strong class="text-slate-100">👤 Cliente:</strong> "Boa tarde, queria saber se tem vaga para hoje no fim da tarde?"
               </p>
               <p class="text-emerald-300">
-                <strong class="text-emerald-400">🎙️ IA:</strong> "Boa tarde! Temos sim, temos às 17h30 ou às 18h30. Quer marcar em seu nome?"
+                <strong class="text-emerald-400">🎙️ IA:</strong> "Boa tarde! Temos sim, temos às 17h30 ou às 18h30. Quer agendar no seu nome?"
               </p>
               <p class="text-slate-300">
                 <strong class="text-slate-100">👤 Cliente:</strong> "Pode ser às 17h30, para o André."
               </p>
               <p class="text-emerald-300">
-                <strong class="text-emerald-400">🎙️ IA:</strong> "Confirmadíssimo, André! Acabei de lhe enviar um SMS com a confirmação e morada. Até já!"
+                <strong class="text-emerald-400">🎙️ IA:</strong> "Confirmadíssimo, André! Acabei de enviar um SMS para você com a confirmação e o endereço. Até logo!"
               </p>
             </div>
 
@@ -1507,7 +1507,7 @@
           if (decimals > 0) {
             formatted = current.toFixed(decimals).replace('.', ',');
           } else if (isLocale) {
-            formatted = Math.round(current).toLocaleString('pt-PT');
+            formatted = Math.round(current).toLocaleString('pt-BR');
           } else {
             formatted = Math.round(current).toString();
           }
