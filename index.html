@@ -312,6 +312,12 @@
     }
 
     /* Marquee unificado nas regras principais */
+
+    /* Alinha o centro do vídeo ao centro do texto (legenda sai do fluxo no desktop) */
+    @media (min-width: 768px) {
+      .pilar-bloco > div:has(.pilar-media) { position: relative; }
+      .pilar-bloco > div > .pilar-legenda { position: absolute; left: 0; right: 0; bottom: -1.35rem; margin-top: 0; }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
@@ -614,7 +620,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-1-sites.html" title="Vídeo ilustrativo — Páginas Web & Google Maps" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
           </div>
         </article>
 
@@ -643,7 +649,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-2-aplicativo.html" title="Vídeo ilustrativo — Aplicativos & Sistemas sob Medida" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
           </div>
         </article>
 
@@ -677,7 +683,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-3-atendimento.html" title="Vídeo ilustrativo — Atendimento IA por mensagem e voz" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
           </div>
         </article>
 
@@ -706,7 +712,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-4-automacao.html" title="Vídeo ilustrativo — Automações para a rotina" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
           </div>
         </article>
 
@@ -738,7 +744,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-5-email.html" title="Vídeo ilustrativo — E-mail marketing e retargeting" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
           </div>
         </article>
 
@@ -771,7 +777,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-6-anuncios.html" title="Vídeo ilustrativo — Anúncios locais e rastreamento" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — dados não reais.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — dados não reais.</p>
           </div>
         </article>
 
@@ -800,7 +806,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-7-videos.html" title="Vídeo ilustrativo — Vídeos de marketing" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Prévia ilustrativa em motion — vídeo final em produção.</p>
           </div>
         </article>
 
@@ -829,7 +835,7 @@
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
               <iframe data-src="motion/video-8-busca.html" title="Vídeo ilustrativo — Visibilidade no Google e nas IAs" class="w-full h-full border-0" loading="lazy"></iframe>
             </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">Cena de busca ilustrativa — não simula recomendação real.</p>
+            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Cena de busca ilustrativa — não simula recomendação real.</p>
           </div>
         </article>
 
