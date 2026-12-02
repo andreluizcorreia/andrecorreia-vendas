@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vídeo 8 · Visibilidade no Google e nas IAs · motion 48 s</title>
+<style>
+  :root{--bg:#142c35;--card:#254b4b;--line:#769e9a;--ac:#87c5b7;--tx:#e3edef}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+  .palco{position:relative;width:100%;height:100%;min-height:420px}
+  .cena{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6% 8%;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .cena.on{opacity:1;transform:none}
+  .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:bold}
+  h1{font-size:clamp(22px,4.6vw,44px);line-height:1.15;margin:10px 0;max-width:820px}
+  p{font-size:clamp(14px,2.2vw,20px);color:#cfe0e4;max-width:760px;margin:6px 0}
+  .fluxo{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:14px;width:min(560px,86%)}
+  .fluxo div{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-size:clamp(13px,1.8vw,17px);width:100%;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .fluxo div.on{opacity:1;transform:none}
+  .fluxo b{color:var(--ac);font-size:18px;line-height:1}
+  .cta{margin-top:16px;background:#176d5b;color:#fff;font-weight:bold;font-size:clamp(13px,1.9vw,17px);padding:12px 22px;border-radius:10px}
+  .barra{position:absolute;left:0;bottom:0;height:4px;background:var(--ac);width:0%}
+  .hud{position:absolute;top:10px;left:12px;right:84px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:11px;color:#a6c1ca}#btn{z-index:1}
+  .rotulo{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;color:#a6c1ca}
+  button{position:absolute;top:8px;right:12px;background:#254b4b;color:var(--tx);border:1px solid var(--line);border-radius:8px;font-size:11px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+  <div class="hud"><span>Vídeo 8 · Visibilidade no Google e nas IAs</span><span id="relogio">0 s / 48 s</span></div>
+  <button id="btn" type="button">pausar</button>
+
+  <section class="cena" data-in="0" data-out="8">
+    <span class="tag">Gancho</span>
+    <h1>Quando alguém procura seu serviço na região, encontra você?</h1>
+    <p>Quem não é encontrado perde o pedido para o concorrente.</p>
+  </section>
+
+  <section class="cena" data-in="8" data-out="20">
+    <span class="tag">O problema</span>
+    <h1>Informação incompleta confunde o cliente e os sistemas de busca.</h1>
+    <div class="fluxo">
+      <div data-at="10">Serviços sem explicação clara</div>
+      <b data-at="12">↓</b>
+      <div data-at="13">Perfil do negócio desatualizado</div>
+      <b data-at="15">↓</b>
+      <div data-at="16">Cliente não acha como falar com você</div>
+    </div>
+  </section>
+
+  <section class="cena" data-in="20" data-out="36">
+    <span class="tag">A solução</span>
+    <h1>Presença organizada para pessoas e ferramentas de IA.</h1>
+    <div class="fluxo">
+      <div data-at="21">Pesquisa ilustrativa de um serviço</div>
+      <b data-at="23">↓</b>
+      <div data-at="24">Página com resposta clara</div>
+      <b data-at="26">↓</b>
+      <div data-at="27">Perfil do negócio completo</div>
+      <b data-at="29">↓</b>
+      <div data-at="30">Contato fácil em um toque</div>
+    </div>
+  </section>
+
+  <section class="cena" data-in="36" data-out="48">
+    <span class="tag">Próximo passo</span>
+    <h1>Seja encontrado e entendido.</h1>
+    <div class="cta">Quero conversar sobre esta solução</div>
+    <p>Cena de busca ilustrativa — não simula recomendação real de buscador ou IA.</p>
+  </section>
+
+  <div class="barra" id="barra"></div>
+  <div class="rotulo">conteúdo gerado com IA · narração e música entram na render final · 16:9 e 9:16</div>
+</div>
+<script>
+  const DUR = 48;
+  const cenas = [...document.querySelectorAll('.cena')];
+  const passos = [...document.querySelectorAll('[data-at]')];
+  const barra = document.getElementById('barra');
+  const relogio = document.getElementById('relogio');
+  const btn = document.getElementById('btn');
+  let t = 0, tocando = true, ultimo = performance.now();
+  function pinta() {
+    for (const c of cenas) {
+      const a = +c.dataset.in, b = +c.dataset.out;
+      c.classList.toggle('on', t >= a && t < b);
+    }
+    for (const p of passos) p.classList.toggle('on', t >= +p.dataset.at);
+    barra.style.width = (t / DUR * 100) + '%';
+    relogio.textContent = Math.floor(t) + ' s / ' + DUR + ' s';
+  }
+  function loop(agora) {
+    const dt = (agora - ultimo) / 1000; ultimo = agora;
+    if (tocando) { t += dt; if (t >= DUR) t = 0; pinta(); }
+    requestAnimationFrame(loop);
+  }
+  btn.addEventListener('click', () => {
+    tocando = !tocando;
+    btn.textContent = tocando ? 'pausar' : 'tocar';
+  });
+  pinta();
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
