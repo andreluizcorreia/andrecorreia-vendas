@@ -42,7 +42,9 @@
   if (!localStorage.getItem('ret_aviso')) {
     var d = document.createElement('div');
     d.setAttribute('role', 'note');
-    d.style.cssText = 'position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;background:#0f172a;color:#e2e8f0;padding:.75rem 1rem;border-radius:.75rem;font:12px/1.45 system-ui,sans-serif;display:flex;gap:.75rem;align-items:center;justify-content:space-between';
+    var estreito = window.innerWidth < 640;
+    /* fica à esquerda e longe do botão 'Fale com nossa equipe' (canto inferior direito) */
+    d.style.cssText = 'position:fixed;left:1rem;right:' + (estreito ? '1rem' : '17rem') + ';bottom:' + (estreito ? '4.75rem' : '1rem') + ';max-width:44rem;z-index:60;background:#0f172a;color:#e2e8f0;padding:.75rem 1rem;border-radius:.75rem;font:12px/1.45 system-ui,sans-serif;display:flex;gap:.75rem;align-items:center;justify-content:space-between';
     var t = document.createElement('span');
     t.textContent = 'Medimos de forma anônima quantas pessoas assistem a cada trecho dos vídeos, para melhorar o conteúdo. Nenhum nome, IP ou dado pessoal é guardado (LGPD/RGPD).';
     var b = document.createElement('button');

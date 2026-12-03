@@ -318,6 +318,9 @@
     }
   ]
   </script>
+  <link rel="stylesheet" href="/imperio-chat.css">
+  <script src="/assets/site.js" defer></script>
+  <script src="/imperio-chat.js" defer></script>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
   <!-- Google Tag Manager (noscript) -->
@@ -333,6 +336,7 @@
   <!-- BARRA DE PROGRESSO DE LEITURA (SCROLL PROGRESS) -->
   <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-300 z-[100] transition-all duration-75 w-0"></div>
 
+<!-- TOPO:INICIO -->
   <!-- BARRA DE TOPO AVISO DISPONIBILIDADE -->
   <div class="bg-slate-900 text-white text-xs py-2 px-4 text-center font-medium flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
     <span class="inline-flex items-center gap-2">
@@ -346,7 +350,7 @@
   <!-- NAVEGAÇÃO -->
   <header class="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0" aria-label="André Correia — início">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-emerald-600 shadow-sm shrink-0">
           <img src="andre_perfil.webp" alt="André Correia" class="w-full h-full object-cover" />
         </div>
@@ -354,7 +358,7 @@
           <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap block">André Correia<span class="text-emerald-600">.</span></span>
           <span class="hidden sm:block text-[11px] font-semibold text-emerald-700 tracking-wide uppercase whitespace-nowrap">Soluções Digitais & IA</span>
         </div>
-      </div>
+      </a>
       
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Principal">
         <div class="relative">
@@ -371,8 +375,8 @@
               <a href="solucao-anuncios.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">6. Anúncios & Rastreamento</span></a>
               <a href="solucao-videos.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">7. Vídeos + Retenção</span></a>
               <a href="solucao-google-ias.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">8. Google & IAs</span></a>
-              <a href="solucao-crm.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">9. CRM</span>
-              <a href="solucao-dados.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">10. Banco de dados & Painéis</span></a></a>
+              <a href="solucao-crm.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">9. CRM</span></a>
+              <a href="solucao-dados.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">10. Banco de dados & Painéis</span></a>
           </div>
         </div>
         <div class="relative">
@@ -389,13 +393,13 @@
               <a href="calculadoras.html#calc-6" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">6. Anúncios & Rastreamento</span></a>
               <a href="calculadoras.html#calc-7" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">7. Vídeos + Retenção</span></a>
               <a href="calculadoras.html#calc-8" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">8. Google & IAs</span></a>
-              <a href="calculadoras.html#calc-9" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">9. CRM</span>
-              <a href="solucao-dados.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">10. Banco de dados & Painéis</span></a></a>
+              <a href="calculadoras.html#calc-9" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">9. CRM</span></a>
+              <a href="calculadoras.html#calc-10" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">10. Banco de dados & Painéis</span></a>
           </div>
         </div>
-        <a href="#como-funciona" class="hover:text-emerald-700 transition-colors">Como funciona</a>
-        <a href="#sobre" class="hover:text-emerald-700 transition-colors">Sobre</a>
-        <a href="blog.html" class="hover:text-emerald-700 transition-colors text-emerald-700 font-bold">Blog</a>
+        <a href="index.html#como-funciona" class="hover:text-emerald-700 transition-colors">Como funciona</a>
+        <a href="index.html#sobre" class="hover:text-emerald-700 transition-colors">Sobre</a>
+        <a href="https://andrecorreia01.com.br" target="_blank" rel="noopener" class="hover:text-emerald-700 transition-colors text-emerald-700 font-bold">Blog</a>
       </nav>
 
       <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9,%20gostaria%20de%20saber%20mais%20sobre%20as%20solu%C3%A7%C3%B5es%20digitais%20para%20o%20meu%20neg%C3%B3cio" 
@@ -441,13 +445,14 @@
             <a href="calculadoras.html#calc-7" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">7. Vídeos + Retenção</a>
             <a href="calculadoras.html#calc-8" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">8. Google & IAs</a>
             <a href="calculadoras.html#calc-9" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">9. CRM</a>
-            <a href="solucao-dados.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">10. Banco de dados & Painéis</a>
+            <a href="calculadoras.html#calc-10" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">10. Banco de dados & Painéis</a>
         </div>
-        <a href="#como-funciona" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-slate-700">Como funciona</a>
-        <a href="#sobre" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-slate-700">Sobre</a>
-        <a href="blog.html" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-emerald-700">Blog</a>
+        <a href="index.html#como-funciona" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-slate-700">Como funciona</a>
+        <a href="index.html#sobre" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-slate-700">Sobre</a>
+        <a href="https://andrecorreia01.com.br" target="_blank" rel="noopener" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-emerald-700">Blog</a>
       </div>
       </header>
+<!-- TOPO:FIM -->
 
   <!-- HERO SECTION (Fundo Branco com Rede Neural Interativa) -->
   <section id="hero-section" class="pt-16 pb-20 sm:pt-24 sm:pb-28 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white bg-grid-pattern">
@@ -1770,106 +1775,6 @@
   </section>
 
   <!-- SEÇÃO BLOG & DICAS PARA NEGÓCIOS LOCAIS -->
-  <section id="blog" class="py-24 bg-slate-50 border-t border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-        <div>
-          <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest bg-emerald-100 px-3 py-1 rounded-full">Blog & Conhecimento</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3">
-            Dicas & Estratégias para Pequenos Negócios
-          </h2>
-          <p class="text-slate-600 text-sm mt-2 max-w-xl">
-            Artigos práticos sobre como modernizar sua empresa, atrair novos clientes na sua cidade e automatizar atendimentos sem complicações técnicas.
-          </p>
-        </div>
-        
-        <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9,%20gostaria%20de%20dicas%20para%20o%20meu%20neg%C3%B3cio" 
-           target="_blank" 
-           class="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800 transition-colors group">
-          <span>Pedir conselho para o meu negócio</span>
-          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-      </div>
-
-      <!-- GRID DE ARTIGOS EDUCATIVOS -->
-      <div class="grid md:grid-cols-3 gap-8">
-        
-        <!-- Artigo 1: WhatsApp & IA -->
-        <article class="bg-white border border-slate-200 rounded-2xl p-7 hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 mb-4">
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> WhatsApp & IA
-              </span>
-              <span class="text-slate-600">• 4 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-3 leading-snug">
-              Por que Negócios no Brasil e em Portugal Perdem 30% dos Clientes no WhatsApp
-            </h3>
-            <p class="text-slate-600 text-xs leading-relaxed mb-6">
-              Em 2026, quem espera 2 horas por uma resposta procura outro profissional. Veja como o atendimento automático em menos de 2 segundos fecha vendas enquanto você trabalha.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
-            <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Ler artigo completo ➔</span>
-          </div>
-        </article>
-
-        <!-- Artigo 2: Google Maps -->
-        <article class="bg-white border border-slate-200 rounded-2xl p-7 hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-bold text-blue-700 mb-4">
-              <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/60 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Google Maps
-              </span>
-              <span class="text-slate-600">• 5 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-3 leading-snug">
-              Como Colocar Sua Empresa no Topo do Google Maps na Sua Cidade
-            </h3>
-            <p class="text-slate-600 text-xs leading-relaxed mb-6">
-              O passo a passo para pequenas oficinas, salões e clínicas serem encontradas no bairro quando os clientes pesquisam no celular por serviços perto de você.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-700">
-            <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Ler artigo completo ➔</span>
-          </div>
-        </article>
-
-        <!-- Artigo 3: Atendente por Voz -->
-        <article class="bg-white border border-slate-200 rounded-2xl p-7 hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-300 flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-bold text-purple-700 mb-4">
-              <span class="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200/60 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Voz com IA
-              </span>
-              <span class="text-slate-600">• 3 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors mb-3 leading-snug">
-              Atendente de Telefone com IA: Como Funciona no Dia a Dia
-            </h3>
-            <p class="text-slate-600 text-xs leading-relaxed mb-6">
-              Descubra como a recepcionista digital atende as chamadas com sotaque brasileiro, esclarece preços de serviços e faz agendamentos automáticos sem perder clientes.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-purple-700">
-            <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Ler artigo completo ➔</span>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Botão para Ver Todos os Artigos -->
-      <div class="mt-12 text-center">
-        <a href="blog.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5 group">
-          <span>Ver Todos os Artigos & Estratégias no Blog</span>
-          <span class="group-hover:translate-x-1 transition-transform">→</span>
-        </a>
-      </div>
-
-    </div>
-  </section>
 
   <!-- CTA FINAL DE CONVERSÃO -->
   <section class="py-20 bg-slate-900 text-white text-center relative overflow-hidden">
@@ -2056,6 +1961,7 @@
     </div>
   </section>
   <!-- FOOTER RICO & ESTRUTURADO -->
+<!-- RODAPE:INICIO -->
   <footer class="bg-slate-900 text-slate-300 pt-16 pb-24 sm:pb-12 border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
@@ -2100,28 +2006,12 @@
           </ul>
         </div>
 
-        <!-- Coluna 3: Blog & Dicas para Negócios -->
+        <!-- Coluna 3: Blog -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Blog & Recursos</h4>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Blog &amp; Recursos</h4>
           <ul class="space-y-3 text-xs text-slate-400">
-            <li>
-              <a href="#blog" class="hover:text-emerald-400 transition-colors block leading-snug">
-                <span class="text-white font-medium block mb-0.5">Por que empresas perdem 30% no WhatsApp</span>
-                <span class="text-[10px] text-emerald-400 font-semibold">Ler Dica →</span>
-              </a>
-            </li>
-            <li>
-              <a href="#blog" class="hover:text-emerald-400 transition-colors block leading-snug">
-                <span class="text-white font-medium block mb-0.5">O Guia do Google Maps em 2026</span>
-                <span class="text-[10px] text-blue-400 font-semibold">Ler Dica →</span>
-              </a>
-            </li>
-            <li>
-              <a href="#blog" class="hover:text-emerald-400 transition-colors block leading-snug">
-                <span class="text-white font-medium block mb-0.5">Atendente de Voz com IA na Prática</span>
-                <span class="text-[10px] text-purple-400 font-semibold">Ler Dica →</span>
-              </a>
-            </li>
+            <li><a href="https://andrecorreia01.com.br" target="_blank" rel="noopener" class="hover:text-emerald-400 transition-colors"><span class="text-white font-medium block mb-0.5">Blog do André Correia</span><span class="text-[10px] text-emerald-400 font-semibold">Ler artigos →</span></a></li>
+            <li><a href="calculadoras.html" class="hover:text-emerald-400 transition-colors"><span class="text-white font-medium block mb-0.5">Calculadoras</span><span class="text-[10px] text-emerald-400 font-semibold">Fazer a conta →</span></a></li>
           </ul>
         </div>
 
@@ -2135,7 +2025,7 @@
             <p class="flex items-center gap-2">
               <span class="text-emerald-400">⏱️</span> Segunda a Sábado • 09h às 19h
             </p>
-            <a href="https://wa.me/351933303995" target="_blank" class="inline-flex items-center gap-2 text-white font-bold hover:text-emerald-400 transition-colors pt-2">
+            <a href="https://wa.me/351933303995" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-white font-bold hover:text-emerald-400 transition-colors pt-2">
               <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">💬</span>
               <span>+351 933 303 995</span>
             </a>
@@ -2172,9 +2062,9 @@
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <p>© 2026 André Correia. Todos os direitos reservados. Brasil & Portugal.</p>
         <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-          <a href="#servicos" class="hover:text-emerald-400 transition-colors">Serviços</a>
-          <a href="#demonstracao" class="hover:text-emerald-400 transition-colors">Simulador</a>
-          <a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
+          <a href="index.html#servicos" class="hover:text-emerald-400 transition-colors">Serviços</a>
+          <a href="calculadoras.html" class="hover:text-emerald-400 transition-colors">Calculadoras</a>
+          <a href="https://andrecorreia01.com.br" target="_blank" rel="noopener" class="hover:text-emerald-400 transition-colors">Blog</a>
           <a href="politica-de-privacidade.html" class="hover:text-emerald-400 transition-colors">Política de Privacidade</a>
           <a href="termos-de-uso.html" class="hover:text-emerald-400 transition-colors">Termos de Uso</a>
         </div>
@@ -2182,6 +2072,7 @@
 
     </div>
   </footer>
+<!-- RODAPE:FIM -->
 
   <script>
     /* 1. Rede Neural de Partículas Interativas no Hero (Canvas Constellation) */
@@ -2620,53 +2511,6 @@
         else if (ativo && !telaCheia) tocar(ativo);
       });
       if (window.RetencaoVideos) window.RetencaoVideos.iniciar(blocos, estado);
-    })();
-  </script>
-
-  <script>
-    // Menu de navegação do celular
-    (function () {
-      var btn = document.getElementById('menu-mobile-btn');
-      var menu = document.getElementById('menu-mobile');
-      if (!btn || !menu) return;
-      function definir(aberto) {
-        menu.classList.toggle('hidden', !aberto);
-        btn.setAttribute('aria-expanded', String(aberto));
-        btn.setAttribute('aria-label', aberto ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-      }
-      btn.addEventListener('click', function () { definir(menu.classList.contains('hidden')); });
-      menu.addEventListener('click', function (e) { if (e.target.closest('a')) definir(false); });
-    })();
-  </script>
-
-  <!-- ========================================== -->
-  <!-- WIDGET NATIVO FLUTUANTE OFICIAL DIFY.AI     -->
-  <!-- ========================================== -->
-  <link rel="stylesheet" href="/imperio-chat.css">
-<script src="/imperio-chat.js" defer></script>
-
-
-  <script>
-    // Menus suspensos acessíveis (adendo 1 openbot-020): clique/teclado, Escape fecha, clique fora fecha.
-    (function () {
-      var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-disclosure]'));
-      function fecha(todos) {
-        botoes.forEach(function (b) {
-          var alvo = document.getElementById(b.getAttribute('data-disclosure'));
-          if (alvo && (todos || alvo !== todos)) { alvo.hidden = true; b.setAttribute('aria-expanded', 'false'); }
-        });
-      }
-      botoes.forEach(function (b) {
-        b.addEventListener('click', function () {
-          var alvo = document.getElementById(b.getAttribute('data-disclosure'));
-          var abrir = alvo.hidden;
-          fecha();
-          alvo.hidden = !abrir;
-          b.setAttribute('aria-expanded', String(abrir));
-        });
-      });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
-      document.addEventListener('click', function (e) { if (!e.target.closest('[data-disclosure]') && !e.target.closest('#dd-solucoes,#dd-calculadoras,#mb-solucoes,#mb-calculadoras')) fecha(); });
     })();
   </script>
 </body>
