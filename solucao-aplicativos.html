@@ -16,7 +16,7 @@
       <nav class="flex items-center gap-4 text-sm font-semibold text-slate-600">
         <a href="index.html#solucoes" class="hover:text-emerald-600">As 9 Soluções</a>
         <a href="index.html#faq" class="hover:text-emerald-600">FAQ</a>
-        <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9!" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-bold">WhatsApp</a>
+        <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9!" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-emerald-700 text-white font-bold">WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -63,7 +63,7 @@
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
             <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
         </form>
         <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
           <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
@@ -83,7 +83,7 @@
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
           '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
         var msg = 'Olá André! Calculei na página Aplicativos & Sistemas sob Medida: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);

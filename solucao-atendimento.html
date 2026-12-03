@@ -163,24 +163,30 @@
 
 
   <!-- RODAPÉ -->
-  <footer class="border-t border-slate-800 py-10 text-center text-xs text-slate-500 bg-slate-950">
+  <footer class="border-t border-slate-800 py-10 text-center text-xs text-slate-400 bg-slate-950">
     <div class="max-w-5xl mx-auto px-4">
-      <p class="font-semibold text-slate-400 mb-2">André Correia • Soluções Digitais & Automações de IA</p>
+      <p class="font-semibold text-slate-300 mb-2">André Correia • Soluções Digitais & Automações de IA</p>
       <p class="mb-4">Especialista em Sites de Alta Performance, Atendimento Automatizado e Tráfego Local no Brasil e em Portugal.</p>
-      <div class="flex justify-center gap-4 text-emerald-400 font-medium">
-        <a href="pilar-sites-ultrarrapidos.html" class="hover:underline">Solução 1: Sites</a>
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-4 text-emerald-400 font-medium">
+        <a href="solucao-sites.html" class="hover:underline">Solução 1: Sites</a>
         <span>•</span>
-        <a href="pilar-atendente-ia-whatsapp.html" class="hover:underline">Solução 2: WhatsApp IA</a>
+        <a href="solucao-aplicativos.html" class="hover:underline">Solução 2: Aplicativos</a>
         <span>•</span>
-        <a href="pilar-atendente-voz-24h.html" class="hover:underline">Solução 3: Voz 24/7</a>
+        <a href="solucao-atendimento.html" class="hover:underline">Solução 3: Atendimento IA</a>
         <span>•</span>
-        <a href="pilar-trafego-pago-local.html" class="hover:underline">Solução 4: Tráfego Local</a>
+        <a href="solucao-automacoes.html" class="hover:underline">Solução 4: Automações</a>
         <span>•</span>
-        <a href="pilar-rastreamento-dados.html" class="hover:underline">Solução 5: Dados & Clarity</a>
+        <a href="solucao-email.html" class="hover:underline">Solução 5: E-mail</a>
         <span>•</span>
-        <a href="pilar-retargeting-omnipresente.html" class="hover:underline">Solução 6: Retargeting</a>
+        <a href="solucao-anuncios.html" class="hover:underline">Solução 6: Anúncios</a>
+        <span>•</span>
+        <a href="solucao-videos.html" class="hover:underline">Solução 7: Vídeos</a>
+        <span>•</span>
+        <a href="solucao-google-ias.html" class="hover:underline">Solução 8: Google & IAs</a>
+        <span>•</span>
+        <a href="solucao-crm.html" class="hover:underline">Solução 9: CRM</a>
       </div>
-      <p class="mt-6 text-slate-600">© 2026 André Correia. Todos os direitos reservados. Setúbal, Portugal · Atendimento no Brasil e em Portugal.</p>
+      <p class="mt-6 text-slate-400">© 2026 André Correia. Todos os direitos reservados. Atendimento no Brasil e em Portugal.</p>
     </div>
   </footer>
 
@@ -209,7 +215,7 @@
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
             <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
         </form>
         <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
           <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
@@ -229,7 +235,7 @@
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
           '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
         var msg = 'Olá André! Calculei na página Atendimento IA (WhatsApp, Instagram, Facebook e voz): perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
