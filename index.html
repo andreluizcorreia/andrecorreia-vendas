@@ -243,12 +243,16 @@
       background: #020611; opacity: var(--foco, 0); transition: opacity .28s ease;
     }
     .pilar-media.foco-video { z-index: 11001; }
-    .pilar-media:fullscreen {
+    .pilar-media.pilar-expandido { position: fixed; inset: 0; z-index: 11002; }
+    body:has(.pilar-expandido) { overflow: hidden; }
+    .pilar-media:fullscreen,
+    .pilar-media.pilar-expandido {
       width: 100%; height: 100%; max-width: none; max-height: none;
       aspect-ratio: auto; border: 0; border-radius: 0; background: #030609; box-shadow: none;
     }
     .pilar-media:fullscreen::backdrop { background: #030609; }
-    .pilar-media:fullscreen video { width: 100%; height: 100%; object-fit: contain; }
+    .pilar-media:fullscreen video,
+    .pilar-media.pilar-expandido video { width: 100%; height: 100%; object-fit: contain; }
     @media (prefers-reduced-motion: reduce) { .pilar-sombra, .pilar-bar { transition: none; } }
     .pilar-replay, .pilar-mudo { z-index: 5; }
     /* Grades das seções novas estáveis antes do Tailwind CDN aplicar (evita layout shift) */
@@ -2367,6 +2371,48 @@
       sombra.setAttribute('aria-hidden', 'true');
       document.body.appendChild(sombra);
       var quadroFoco = 0, realcado = null, pedidoTelaCheia = null, animacaoTelaCheia;
+      var telaExpandida = null;
+      function atualizarTelaCheia(elemento, pedido) {
+        telaCheia = !!elemento;
+        if (animacaoTelaCheia) animacaoTelaCheia.cancel();
+        if (elemento && pedido && pedido.midia === elemento &&
+            desktop.matches && animarTelaCheia && !reduzirMovimento.matches && elemento.animate) {
+          var antes = pedido.caixa, depois = elemento.getBoundingClientRect();
+          if (depois.width && depois.height) animacaoTelaCheia = elemento.animate([
+            { transformOrigin: 'top left', transform: 'translate(' + antes.left + 'px, ' + antes.top + 'px) scale(' +
+              (antes.width / depois.width) + ', ' + (antes.height / depois.height) + ')' },
+            { transformOrigin: 'top left', transform: 'none' }
+          ], { duration: 330, easing: 'cubic-bezier(.16,.78,.26,1)' });
+        }
+        blocos.forEach(function (b) {
+          var botao = b.querySelector('.pilar-full');
+          if (botao) botao.setAttribute('aria-label', elemento === b.querySelector('.pilar-media') ? 'Sair da tela cheia' : 'Tela cheia');
+        });
+        atualizarFoco();
+        if (!telaCheia && ativo && !estado.get(ativo).terminou) tocar(ativo);
+      }
+      function expandirNaPagina(pedido) {
+        var espaco = document.createElement('div');
+        espaco.style.aspectRatio = '16 / 9';
+        espaco.setAttribute('aria-hidden', 'true');
+        pedido.midia.before(espaco);
+        pedido.midia.classList.add('pilar-expandido');
+        telaExpandida = { midia: pedido.midia, espaco: espaco };
+        atualizarTelaCheia(pedido.midia, pedido);
+      }
+      function recolherNaPagina() {
+        var anterior = telaExpandida;
+        telaExpandida = null;
+        anterior.midia.classList.remove('pilar-expandido');
+        anterior.espaco.remove();
+        atualizarTelaCheia(null, null);
+      }
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && telaExpandida) {
+          ev.preventDefault();
+          recolherNaPagina();
+        }
+      });
       function pintarFoco() {
         quadroFoco = 0;
         var alvo = null, forca = 0;
@@ -2453,13 +2499,23 @@
         }
         if (full) full.addEventListener('click', function () {
           var m = b.querySelector('.pilar-media');
-          if (document.fullscreenElement) {
+          if (telaExpandida) {
+            recolherNaPagina();
+          } else if (document.fullscreenElement) {
             document.exitFullscreen().catch(function () {});
-          } else if (m && document.fullscreenEnabled && m.requestFullscreen) {
-            pedidoTelaCheia = { midia: m, caixa: m.getBoundingClientRect() };
-            m.requestFullscreen().catch(function () { pedidoTelaCheia = null; });
-          } else if (v.webkitEnterFullscreen) {
-            v.webkitEnterFullscreen();
+          } else if (m && !pedidoTelaCheia) {
+            var pedido = { midia: m, caixa: m.getBoundingClientRect() };
+            if (document.fullscreenEnabled && m.requestFullscreen) {
+              pedidoTelaCheia = pedido;
+              m.requestFullscreen().catch(function () {
+                pedidoTelaCheia = null;
+                expandirNaPagina(pedido);
+              });
+            } else if (v.webkitEnterFullscreen) {
+              v.webkitEnterFullscreen();
+            } else {
+              expandirNaPagina(pedido);
+            }
           }
           mostrarCtrl(b);
         });
@@ -2474,25 +2530,9 @@
         });
       });
       document.addEventListener('fullscreenchange', function () {
-        var elemento = document.fullscreenElement;
-        telaCheia = !!elemento;
-        if (animacaoTelaCheia) animacaoTelaCheia.cancel();
-        if (elemento && pedidoTelaCheia && pedidoTelaCheia.midia === elemento &&
-            desktop.matches && animarTelaCheia && !reduzirMovimento.matches && elemento.animate) {
-          var antes = pedidoTelaCheia.caixa, depois = elemento.getBoundingClientRect();
-          if (depois.width && depois.height) animacaoTelaCheia = elemento.animate([
-            { transformOrigin: 'top left', transform: 'translate(' + antes.left + 'px, ' + antes.top + 'px) scale(' +
-              (antes.width / depois.width) + ', ' + (antes.height / depois.height) + ')' },
-            { transformOrigin: 'top left', transform: 'none' }
-          ], { duration: 330, easing: 'cubic-bezier(.16,.78,.26,1)' });
-        }
+        var pedido = pedidoTelaCheia;
         pedidoTelaCheia = null;
-        blocos.forEach(function (b) {
-          var botao = b.querySelector('.pilar-full');
-          if (botao) botao.setAttribute('aria-label', elemento === b.querySelector('.pilar-media') ? 'Sair da tela cheia' : 'Tela cheia');
-        });
-        atualizarFoco();
-        if (!telaCheia && ativo && !estado.get(ativo).terminou) tocar(ativo);
+        atualizarTelaCheia(document.fullscreenElement, pedido);
       });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) blocos.forEach(pausar);
