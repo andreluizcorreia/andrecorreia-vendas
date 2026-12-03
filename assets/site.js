@@ -49,7 +49,7 @@
     marcar();
     // Capas dos vídeos só carregam perto da tela (abertura mais rápida no celular)
     var capas = Array.prototype.slice.call(document.querySelectorAll('video[data-poster]'));
-    function poeCapa(v) { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } }
+    function poeCapa(v) { if (v.dataset.poster) { v.poster = (window.innerWidth < 768 && v.dataset.posterSm) ? v.dataset.posterSm : v.dataset.poster; v.removeAttribute("data-poster"); } }
     if ('IntersectionObserver' in window) {
       var obsCapa = new IntersectionObserver(function (ents) {
         ents.forEach(function (e) { if (e.isIntersecting) { poeCapa(e.target); obsCapa.unobserve(e.target); } });
