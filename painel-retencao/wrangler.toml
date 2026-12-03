@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "imperio-retencao-db"
-database_id = "PREENCHER_APOS_wrangler_d1_create"
+database_id = "5e5e9715-f56d-4f48-829e-f95a13a479a6"
