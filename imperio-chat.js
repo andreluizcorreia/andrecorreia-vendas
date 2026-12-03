@@ -1,6 +1,7 @@
 (() => {
   const endpoint = 'https://imperio-atendimento-piloto.andreluizlimacorreia.workers.dev/web';
   const booking = 'https://cal.com/andre-luiz-lima-correia-v9ukuc/demonstracao-gratuita-diagnostico-digital-30-min';
+  const fotoAndre = '/andre_perfil-640.webp';
   const session = crypto.randomUUID();
   const movimento = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.createElement('div');
@@ -8,14 +9,15 @@
   root.innerHTML = `
     <div class="imperio-chat-launch">
       <span class="imperio-chat-hint" aria-hidden="true" hidden>Tire sua dúvida aqui</span>
-      <button type="button" class="imperio-chat-open" aria-expanded="false" aria-controls="imperio-chat-panel">
+      <button type="button" class="imperio-chat-open" aria-label="Fale com nossa equipe" aria-expanded="false" aria-controls="imperio-chat-panel">
         <span class="imperio-chat-open-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Fale com nossa equipe</span>
+        <img class="imperio-chat-open-photo" src="${fotoAndre}" loading="lazy" decoding="async" width="40" height="40" alt="">
+        <span class="imperio-chat-open-label">Fale com nossa equipe</span>
       </button>
     </div>
     <section id="imperio-chat-panel" aria-labelledby="imperio-chat-title" hidden>
       <header class="imperio-chat-profile">
-        <img src="/andre_perfil-640.webp" loading="lazy" decoding="async" width="48" height="48" alt="">
+        <img src="${fotoAndre}" loading="lazy" decoding="async" width="48" height="48" alt="">
         <div><h2 id="imperio-chat-title">André Correia</h2><p>Assistente virtual da equipe</p></div>
         <button type="button" class="imperio-chat-close" aria-label="Fechar atendimento">×</button>
       </header>

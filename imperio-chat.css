@@ -26,6 +26,7 @@
   cursor: pointer;
 }
 .imperio-chat .imperio-chat-open:hover { background: #204353; }
+.imperio-chat-open-photo { display: none; }
 .imperio-chat-open-icon {
   display: flex;
   align-items: center;
@@ -150,8 +151,27 @@
 .imperio-chat :focus-visible { outline: 3px solid #18826d; outline-offset: 3px; }
 .imperio-chat-profile :focus-visible { outline-color: #c7ffeb; }
 .imperio-chat-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 640px) {
-  .imperio-chat .imperio-chat-open { font-size: .79rem; padding: .46rem .75rem .46rem .48rem; }
+@media (width < 640px) {
+  .imperio-chat .imperio-chat-open {
+    inline-size: 48px;
+    block-size: 48px;
+    justify-content: center;
+    padding: 3px;
+    border-radius: 50%;
+  }
+  .imperio-chat-open .imperio-chat-open-icon,
+  .imperio-chat-open-label,
+  .imperio-chat-hint { display: none; }
+  .imperio-chat-open-photo {
+    display: block;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .imperio-chat-hint:not([hidden]) + .imperio-chat-open {
+    box-shadow: 0 0 0 4px #a4d5c9, 0 8px 18px #0f293733;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .imperio-chat-hint { animation: none; }
