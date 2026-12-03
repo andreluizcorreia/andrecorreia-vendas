@@ -1,8 +1,8 @@
 export async function onRequestPost(context) {
   // Configuração via Variáveis de Ambiente da Cloudflare Pages
   const BREVO_API_KEY = context.env.BREVO_API_KEY;
-  const TELEGRAM_BOT_TOKEN = context.env.TELEGRAM_BOT_TOKEN || "8515239458:AAHRqT2Nxkmok_hn0jvRHOBaWzBVwqSQMQI";
-  const TELEGRAM_CHAT_ID = context.env.TELEGRAM_CHAT_ID || "7192141006";
+  const TELEGRAM_BOT_TOKEN = context.env.TELEGRAM_BOT_TOKEN;
+  const TELEGRAM_CHAT_ID = context.env.TELEGRAM_CHAT_ID;
   const SENDER_EMAIL = "contato@andrecorreia01.com.br";
   const SENDER_NAME = "André Correia | Soluções Digitais & IA";
 
@@ -51,7 +51,7 @@ export async function onRequestPost(context) {
           })
         });
       } catch (tgErr) {
-        console.warn("Aviso Telegram Lead:", tgErr);
+        console.warn("Aviso Telegram Lead:");
       }
     }
 

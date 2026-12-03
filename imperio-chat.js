@@ -27,6 +27,7 @@
       </form>
       <div class="imperio-chat-links">
         <a class="imperio-chat-book" href="${booking}" target="_blank" rel="noopener noreferrer">Agendar demonstração</a>
+        <a class="imperio-chat-whats" href="https://wa.me/351933303995" target="_blank" rel="noopener noreferrer">Falar agora com o André no WhatsApp</a>
       </div>
       <p class="imperio-chat-notice">Evite enviar dados sensíveis. <a href="/politica-de-privacidade.html">Privacidade</a></p>
     </section>`;
@@ -92,7 +93,7 @@
       if (typeof reply !== 'string' || !reply.trim()) throw new Error('Resposta indisponível');
       mensagem(reply, 'agent');
     } catch {
-      mensagem('A resposta demorou. Tente de novo ou agende uma demonstração.', 'agent');
+      mensagem('A resposta demorou. Tente de novo ou fale com o André pelo WhatsApp.', 'agent');
     } finally {
       submit.disabled = false;
       submit.textContent = 'Enviar';

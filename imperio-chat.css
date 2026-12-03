@@ -156,3 +156,17 @@
 @media (prefers-reduced-motion: reduce) {
   .imperio-chat-hint { animation: none; }
 }
+
+.imperio-chat-whats {
+  display: block;
+  padding: .55rem .65rem;
+  border: 1px solid #bcdbd1;
+  border-radius: 10px;
+  background: #e8f4ef;
+  color: #174b42;
+  font-size: .79rem;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+}
+.imperio-chat-whats:hover { background: #d7eee4; }
