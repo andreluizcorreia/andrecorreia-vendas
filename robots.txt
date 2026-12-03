@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /ui-kit.html
+Disallow: /moodboard.html
+Disallow: /galeria.html
+Disallow: /briefing-ufcd10947.html
+Disallow: /sitemap.html
 
 # Sitemap Oficial
-Sitemap: https://andrecorreia01.com.br/sitemap.xml
+Sitemap: https://agencia.andrecorreia01.com.br/sitemap.xml

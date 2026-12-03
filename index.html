@@ -4,11 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>André Correia — Presença Digital, Social Selling & IA no Brasil e em Portugal</title>
-  <link rel="canonical" href="https://andrecorreia01.com.br/" />
+  <link rel="canonical" href="https://agencia.andrecorreia01.com.br/" />
   <meta name="description" content="Sites ultrarrápidos, atendimento com IA no WhatsApp e por voz, anúncios locais e automações para pequenos negócios no Brasil e em Portugal. Fale com a equipe pelo WhatsApp." />
   <meta property="og:title" content="André Correia — Presença Digital, Social Selling & IA no Brasil e em Portugal" />
   <meta property="og:description" content="Sites ultrarrápidos, atendimento com IA no WhatsApp e por voz, anúncios locais e automações para pequenos negócios no Brasil e em Portugal." />
-  <meta property="og:url" content="https://andrecorreia01.com.br/" />
+  <meta property="og:url" content="https://agencia.andrecorreia01.com.br/" />
+  <meta property="og:image" content="https://agencia.andrecorreia01.com.br/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
   <!-- ============================================== -->
@@ -327,8 +330,58 @@
     .pilar-bloco.foco-bloco { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
     .pilar-bloco.foco-bloco .pilar-media { transform: scale(1.02); }
     .pilar-replay, .pilar-mudo { z-index: 5; }
+    /* Grades das seções novas estáveis antes do Tailwind CDN aplicar (evita layout shift) */
+    #calculadora .md\:grid-cols-2 { display: grid; gap: 2rem; }
+    #ganha .grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 640px) { #ganha .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 768px) { #calculadora .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { #ganha .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Cpath d='M10 22l6-12 6 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "André Correia — Soluções Digitais & IA",
+      "url": "https://agencia.andrecorreia01.com.br/",
+      "image": "https://agencia.andrecorreia01.com.br/og-image.jpg",
+      "telephone": "+351933303995",
+      "areaServed": ["BR", "PT"],
+      "description": "Sites rápidos, atendimento com IA no WhatsApp e por voz, automações, anúncios locais, vídeos de marketing com análise de retenção, visibilidade no Google e nas IAs e CRM para pequenas e médias empresas no Brasil e em Portugal.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "As 9 Soluções",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sites & Google Maps" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicativos & Sistemas sob Medida" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Atendimento IA (WhatsApp, Instagram, Facebook e voz)" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automações" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-mail marketing & Retargeting" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Anúncios locais & Rastreamento" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vídeos de marketing + análise de retenção" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Visibilidade no Google & nas IAs" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRM & Banco de dados" } }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Qual é o prazo de entrega?", "acceptedAnswer": { "@type": "Answer", "text": "Sites costumam ficar prontos em até 48h depois do layout aprovado. Sistemas e automações maiores têm cronograma combinado na proposta, por etapas." } },
+        { "@type": "Question", "name": "Como funciona a demonstração?", "acceptedAnswer": { "@type": "Answer", "text": "Montamos um exemplo funcionando com a cara do seu negócio e mostramos ao vivo, por vídeo ou presencial. Você vê antes de decidir, sem compromisso." } },
+        { "@type": "Question", "name": "Tem fidelidade ou multa?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Serviços mensais podem ser cancelados quando você quiser; projetos fechados são pagos por entrega, sem amarras." } },
+        { "@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": { "@type": "Answer", "text": "Suporte pelo WhatsApp em horário comercial. Correções de defeito entram no combinado; melhorias e evoluções são orçadas à parte ou incluídas no plano mensal." } },
+        { "@type": "Question", "name": "Meus dados e os dos meus clientes ficam seguros?", "acceptedAnswer": { "@type": "Answer", "text": "Acesso restrito a você e à sua equipe. Não vendemos nem compartilhamos dados. A medição de audiência do site é anônima, conforme LGPD e RGPD." } },
+        { "@type": "Question", "name": "Vocês atendem Brasil e Portugal?", "acceptedAnswer": { "@type": "Answer", "text": "Sim — Brasil primeiro, Portugal em segundo. Trabalho remoto, com reuniões por vídeo e entregas acompanhadas de perto." } },
+        { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do escopo. Fale conosco pelo WhatsApp: enviamos uma proposta com preço fechado e o que está incluído, sem surpresa depois." } },
+        { "@type": "Question", "name": "Preciso entender de tecnologia?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Cuidamos da parte técnica e explicamos tudo em linguagem simples, com exemplos do seu dia a dia." } },
+        { "@type": "Question", "name": "Posso contratar só uma solução?", "acceptedAnswer": { "@type": "Answer", "text": "Pode. Cada solução funciona sozinha e se integra às outras quando você quiser crescer." } }
+      ]
+    }
+  ]
+  </script>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
   <!-- Google Tag Manager (noscript) -->
@@ -371,33 +424,45 @@
         <!-- MENU DROPDOWN 4 PILARES -->
         <div class="relative group">
           <button class="inline-flex items-center gap-1 text-slate-900 hover:text-emerald-600 transition-colors py-2 font-bold cursor-pointer">
-            <span>As 8 Soluções</span>
+            <span>As 9 Soluções</span>
             <svg class="w-4 h-4 text-emerald-600 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute top-full left-0 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-            <a href="pilar-sites-ultrarrapidos.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 1: Sites Ultrarrápidos</div>
-              <div class="text-[11px] text-slate-500">100/100 PageSpeed & &lt; 0.8s</div>
+            <a href="#solucao-1" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 1: Sites & Google Maps</div>
+              <div class="text-[11px] text-slate-500">Site rápido e perfil no Google</div>
             </a>
-            <a href="pilar-atendente-ia-whatsapp.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 2: Atendente WhatsApp</div>
-              <div class="text-[11px] text-slate-500">Respostas 24/7 em 3 segundos</div>
+            <a href="#solucao-2" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 2: Aplicativos & Sistemas</div>
+              <div class="text-[11px] text-slate-500">Sistemas com a cara do seu negócio</div>
             </a>
-            <a href="pilar-atendente-voz-24h.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 3: Atendente de Voz 24/7</div>
-              <div class="text-[11px] text-slate-500">Telefonia com IA em tempo real</div>
+            <a href="#solucao-3" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 3: Atendimento IA (WhatsApp e voz)</div>
+              <div class="text-[11px] text-slate-500">Resposta em segundos, 24/7</div>
             </a>
-            <a href="pilar-trafego-pago-local.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 4: Tráfego Pago Local</div>
-              <div class="text-[11px] text-slate-500">Domínio no Google Maps & Ads</div>
+            <a href="#solucao-4" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 4: Automações</div>
+              <div class="text-[11px] text-slate-500">Tarefa repetida no automático</div>
             </a>
-            <a href="pilar-rastreamento-dados.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 5: Rastreamento & Microsoft Clarity IA</div>
-              <div class="text-[11px] text-slate-500">Dados server-side & mapas de calor</div>
+            <a href="#solucao-5" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 5: E-mail marketing & Retargeting</div>
+              <div class="text-[11px] text-slate-500">Lembrar quem não comprou</div>
             </a>
-            <a href="pilar-retargeting-omnipresente.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 6: Retargeting & Cerco Omnipresente</div>
-              <div class="text-[11px] text-slate-500">Anúncios multicanal até fechar negócio</div>
+            <a href="#solucao-6" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 6: Anúncios locais & Rastreamento</div>
+              <div class="text-[11px] text-slate-500">Anúncios no seu bairro, medidos</div>
+            </a>
+            <a href="#solucao-7" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 7: Vídeos + análise de retenção</div>
+              <div class="text-[11px] text-slate-500">Vídeos que prendem até o fim</div>
+            </a>
+            <a href="#solucao-8" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 8: Visibilidade no Google & nas IAs</div>
+              <div class="text-[11px] text-slate-500">Encontrado no Google e nas IAs</div>
+            </a>
+            <a href="#solucao-9" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <div class="text-xs font-bold text-slate-900">Solução 9: CRM & Banco de dados</div>
+              <div class="text-[11px] text-slate-500">Clientes organizados num só lugar</div>
             </a>
           </div>
         </div>
@@ -431,8 +496,9 @@
     <!-- MENU DE NAVEGAÇÃO DO CELULAR -->
     <div id="menu-mobile" class="lg:hidden hidden border-t border-slate-200 bg-white">
       <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-semibold text-slate-700" aria-label="Menu do celular">
-        <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">As 8 Soluções</a>
+        <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">As 9 Soluções</a>
         <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Serviços</a>
+        <a href="#solucoes" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">As 9 Soluções</a>
         <a href="#demonstracao" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Simulador IA</a>
         <a href="#como-funciona" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Como Funciona</a>
         <a href="#sobre" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Sobre Mim</a>
@@ -544,19 +610,19 @@
           <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
           AO VIVO
         </span>
-        <span class="flex items-center gap-2 text-white"><span class="text-emerald-400 font-extrabold text-sm sm:text-base">Operacional</span> Sistemas de Captação & Triagem Ativos no Brasil e em Portugal</span>
+        <span class="flex items-center gap-2 text-white"><span class="text-emerald-400 font-extrabold text-sm sm:text-base">Operacional</span> Atendimento e triagem ativos no Brasil e em Portugal</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-emerald-300"><span class="text-base">⚡</span> Resposta Imediata e Qualificação de Leads no WhatsApp IA</span>
+        <span class="flex items-center gap-2 text-emerald-300"><span class="text-base">⚡</span> Resposta imediata e triagem de contatos no WhatsApp com IA</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-white"><span class="text-base">🎙️</span> Atendimento por Voz IA Fluente sem Perda de Chamadas</span>
+        <span class="flex items-center gap-2 text-white"><span class="text-base">🎙️</span> Atendimento por voz com IA, mesmo fora do horário</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
         <span class="flex items-center gap-2 text-teal-300"><span class="text-base">📈</span> Estrutura Completa de Tráfego Pago Meta & Google Maps</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
         <span class="flex items-center gap-2 text-white"><span class="text-base">📍</span> São Paulo • Rio de Janeiro • Todo o Brasil • Portugal</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-emerald-400"><span class="text-base">🎯</span> Rastreamento Server-Side Meta CAPI & Microsoft Clarity IA</span>
+        <span class="flex items-center gap-2 text-emerald-400"><span class="text-base">🎯</span> Medição de anúncios e mapas de calor do site</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-white"><span class="text-base">🔄</span> Cerco Omnipresente e Retargeting Automático de Clientes</span>
+        <span class="flex items-center gap-2 text-white"><span class="text-base">🔄</span> Lembrar quem não comprou até fechar (retargeting)</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
         <span class="flex items-center gap-2 text-emerald-300"><span class="text-base">🚀</span> Demonstração Prática Personalizada para Seu Negócio</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
@@ -568,19 +634,19 @@
           <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
           AO VIVO
         </span>
-        <span class="flex items-center gap-2 text-white"><span class="text-emerald-400 font-extrabold text-sm sm:text-base">Operacional</span> Sistemas de Captação & Triagem Ativos no Brasil e em Portugal</span>
+        <span class="flex items-center gap-2 text-white"><span class="text-emerald-400 font-extrabold text-sm sm:text-base">Operacional</span> Atendimento e triagem ativos no Brasil e em Portugal</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-emerald-300"><span class="text-base">⚡</span> Resposta Imediata e Qualificação de Leads no WhatsApp IA</span>
+        <span class="flex items-center gap-2 text-emerald-300"><span class="text-base">⚡</span> Resposta imediata e triagem de contatos no WhatsApp com IA</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-white"><span class="text-base">🎙️</span> Atendimento por Voz IA Fluente sem Perda de Chamadas</span>
+        <span class="flex items-center gap-2 text-white"><span class="text-base">🎙️</span> Atendimento por voz com IA, mesmo fora do horário</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
         <span class="flex items-center gap-2 text-teal-300"><span class="text-base">📈</span> Estrutura Completa de Tráfego Pago Meta & Google Maps</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
         <span class="flex items-center gap-2 text-white"><span class="text-base">📍</span> São Paulo • Rio de Janeiro • Todo o Brasil • Portugal</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-emerald-400"><span class="text-base">🎯</span> Rastreamento Server-Side Meta CAPI & Microsoft Clarity IA</span>
+        <span class="flex items-center gap-2 text-emerald-400"><span class="text-base">🎯</span> Medição de anúncios e mapas de calor do site</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
-        <span class="flex items-center gap-2 text-white"><span class="text-base">🔄</span> Cerco Omnipresente e Retargeting Automático de Clientes</span>
+        <span class="flex items-center gap-2 text-white"><span class="text-base">🔄</span> Lembrar quem não comprou até fechar (retargeting)</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
         <span class="flex items-center gap-2 text-emerald-300"><span class="text-base">🚀</span> Demonstração Prática Personalizada para Seu Negócio</span>
         <span class="text-emerald-500/60 font-mono">✦</span>
@@ -597,7 +663,7 @@
           Seu Ecossistema Completo
         </div>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          As 8 Soluções da Máquina de <span class="whitespace-nowrap">Vendas 360°</span>
+          As 9 Soluções da Máquina de <span class="whitespace-nowrap">Vendas 360°</span>
         </h2>
         <p class="text-slate-600 text-base mt-3 max-w-2xl mx-auto">
           O ecossistema completo de captação, atendimento inteligente 24/7, rastreamento invisível e perseguição multicanal para empresas no Brasil e em Portugal.
@@ -605,10 +671,10 @@
       </div>
 
       <!-- BLOCOS ALTERNADOS TEXTO + VÍDEO (um vídeo tocando de cada vez; pausa ao sair da tela) -->
-      <div class="space-y-20 md:space-y-24">
+      <div id="solucoes" class="space-y-20 md:space-y-24">
 
         <!-- BLOCO 1 · SITES & GOOGLE MAPS (Pilar 01 antigo) · texto-esquerda / vídeo-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-1" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
@@ -645,7 +711,7 @@
         </article>
 
         <!-- BLOCO 2 · APLICATIVOS & SISTEMAS SOB MEDIDA (novo) · vídeo-esquerda / texto-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-2" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl">🧩</div>
@@ -680,7 +746,7 @@
         </article>
 
         <!-- BLOCO 3 · ATENDIMENTO IA MENSAGEM & VOZ (Pilares 02 + 03 antigos) · texto-esquerda / vídeo-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-3" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
@@ -696,7 +762,7 @@
             <ul class="space-y-3 text-sm text-slate-700 font-medium mb-6">
               <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Comentou no post/reels ➔ recebe oferta direta no Direct</li>
               <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>WhatsApp inteligente com respostas em menos de 2s</li>
-              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Voz natural em português do Brasil, zero chamadas perdidas</li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Voz natural em português do Brasil, atendendo mesmo fora do horário</li>
               <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Confirmação imediata por WhatsApp para o cliente</li>
             </ul>
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-emerald-700">
@@ -720,7 +786,7 @@
         </article>
 
         <!-- BLOCO 4 · AUTOMAÇÕES PARA A ROTINA (novo) · vídeo-esquerda / texto-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-4" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl">⚙️</div>
@@ -755,7 +821,7 @@
         </article>
 
         <!-- BLOCO 5 · E-MAIL MARKETING & RETARGETING (Pilar 06 antigo) · texto-esquerda / vídeo-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-5" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
@@ -793,7 +859,7 @@
         </article>
 
         <!-- BLOCO 6 · ANÚNCIOS LOCAIS & RASTREAMENTO (Pilares 04 + 05 antigos) · vídeo-esquerda / texto-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-6" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
@@ -809,7 +875,7 @@
               <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Público local filtrado pelo seu bairro ou cidade</li>
               <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Relatórios claros e transparentes de retorno sobre investimento</li>
               <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Mapas de calor e gravações de navegação com Microsoft Clarity IA</li>
-              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Imune a bloqueadores de cookies e atualizações do iPhone/iOS (CAPI)</li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Medição server-side (CAPI), que depende menos de cookies do navegador</li>
             </ul>
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-emerald-700">
               <span>🎯 Alta Precisão • Dados Blindados</span>
@@ -832,7 +898,7 @@
         </article>
 
         <!-- BLOCO 7 · VÍDEOS DE MARKETING (novo) · texto-esquerda / vídeo-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-7" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl">🎬</div>
@@ -867,7 +933,7 @@
         </article>
 
         <!-- BLOCO 8 · VISIBILIDADE NO GOOGLE & NAS IAs (novo) · vídeo-esquerda / texto-direita -->
-        <article class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <article id="solucao-8" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
               <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl">🔎</div>
@@ -900,6 +966,36 @@
             </div>
           </div>
         </article>
+        <!-- BLOCO 9 · CRM & BANCO DE DADOS (novo, sem vídeo por enquanto) -->
+        <article id="solucao-9" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1.5 3 3.5 3H16c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3H7.5C5.5 4 4 5 4 7z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7c0 2 1.5 3 3.5 3H16c2 0 3.5-1 3.5-3M9 14h6"/></svg>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 bg-slate-100 text-slate-700 rounded-full">Solução 09</span>
+              <span class="text-xs font-extrabold px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full">Novo</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">CRM & Banco de dados</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+              Todos os seus clientes num só lugar: histórico de conversas, em que etapa da venda cada um está e lembretes de retorno. Nada de cliente esquecido em planilha ou no celular de um vendedor.
+            </p>
+            <ul class="space-y-3 text-sm text-slate-700 font-medium mb-6">
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Ficha do cliente com histórico e próximos passos</li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Funil visual: quem pediu orçamento, quem sumiu, quem fechou</li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>Lembretes automáticos de retorno e pós-venda</li>
+            </ul>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-emerald-700">
+              <span>🗂️ Seus clientes organizados • Sem fidelidade</span>
+            </div>
+          </div>
+          <div>
+            <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
+              <img src="posts/solucao-09-crm.jpg" alt="Capa ilustrativa da solução CRM e Banco de dados" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </article>
+
 
       </div>
 
@@ -914,6 +1010,7 @@
         <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/60 shadow-xs badge-shimmer">
           Simulador Interativo em Tempo Real
         </span>
+        <span class="inline-block mt-2 text-[11px] font-bold text-amber-700 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-full">Exemplo ilustrativo — dados fictícios</span>
         <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3">
           Veja o Ecossistema Completo Funcionando
         </h3>
@@ -1331,7 +1428,7 @@
                 </div>
                 <div class="bg-slate-800/90 p-2.5 rounded-xl border border-slate-700/80">
                   <div class="text-[9px] text-slate-400 font-medium">Custo por Lead</div>
-                  <div class="text-lg font-extrabold text-emerald-400 mt-0.5"><span class="counter" data-target="1.18" data-decimals="2" data-prefix="€ " data-suffix="">€ 1,18</span></div>
+                  <div class="text-lg font-extrabold text-emerald-400 mt-0.5"><span class="counter" data-target="1.18" data-decimals="2" data-prefix="R$ " data-suffix="">R$ 1,18</span></div>
                   <div class="text-[8px] text-emerald-400 font-bold mt-0.5">↘ -22% de custo</div>
                 </div>
                 <div class="bg-slate-800/90 p-2.5 rounded-xl border border-slate-700/80">
@@ -1351,14 +1448,14 @@
                 <div class="bg-slate-800/60 p-2 rounded-lg border border-slate-700/60 flex items-center justify-between text-[10px]">
                   <div>
                     <div class="font-bold text-slate-200">Meta Ads • Direto ao WhatsApp</div>
-                    <div class="text-[8px] text-slate-400">€ 5,00/dia • 148 conversões</div>
+                    <div class="text-[8px] text-slate-400">R$ 5,00/dia • 148 conversões</div>
                   </div>
                   <span class="text-[8px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold">Ativa</span>
                 </div>
                 <div class="bg-slate-800/60 p-2 rounded-lg border border-slate-700/60 flex items-center justify-between text-[10px]">
                   <div>
                     <div class="font-bold text-slate-200">Google Ads • Google Maps "Perto de Mim"</div>
-                    <div class="text-[8px] text-slate-400">€ 4,00/dia • 66 contatos</div>
+                    <div class="text-[8px] text-slate-400">R$ 4,00/dia • 66 contatos</div>
                   </div>
                   <span class="text-[8px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold">Ativa</span>
                 </div>
@@ -1809,434 +1906,113 @@
     </div>
   </section>
 
-  <!-- INFRAESTRUTURA TECNOLÓGICA DE ELITE (29 TECNOLOGIAS QUE SUSTENTAM A MÁQUINA 360°) -->
-<!-- FAIXA DE TECNOLOGIAS & PLATAFORMAS INTEGRADAS (TRUST BAR COM MARQUEE DE 29 MARCAS) -->
-  <section class="py-7 bg-white border-t border-slate-200/80 overflow-hidden relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-4 text-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-extrabold uppercase tracking-widest text-slate-600">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span>Tecnologias & Infraestrutura Enterprise Dominadas por André Correia</span>
+  <!-- O QUE VOCÊ GANHA (substitui a faixa de ferramentas) -->
+  <section id="ganha" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-block text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider mb-3">Sem jargão</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">O que você ganha</h2>
+        <p class="text-slate-600 mt-4">Ferramentas são o meio. Isto é o que muda no seu negócio:</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-2xl mb-3">⚡</div><h3 class="font-bold text-slate-900 mb-2">Cliente atendido na hora</h3><p class="text-sm text-slate-600">Mensagem respondida em segundos, de dia e de noite, sem depender de alguém estar online.</p></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-2xl mb-3">🧲</div><h3 class="font-bold text-slate-900 mb-2">Menos cliente perdido</h3><p class="text-sm text-slate-600">Quem não comprou hoje recebe lembretes e volta — em vez de ir para o concorrente.</p></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-2xl mb-3">📍</div><h3 class="font-bold text-slate-900 mb-2">Encontrado na sua cidade</h3><p class="text-sm text-slate-600">Site e perfil no Google prontos para quem pesquisa perto de você.</p></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-2xl mb-3">🗂️</div><h3 class="font-bold text-slate-900 mb-2">Rotina sem retrabalho</h3><p class="text-sm text-slate-600">Tarefa repetida passa a acontecer sozinha; sua equipe cuida do que importa.</p></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-2xl mb-3">📊</div><h3 class="font-bold text-slate-900 mb-2">Decisão com número, não achismo</h3><p class="text-sm text-slate-600">Você vê de onde vem o cliente, onde o vídeo perde gente e quanto cada real de anúncio devolve.</p></div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-2xl mb-3">🤝</div><h3 class="font-bold text-slate-900 mb-2">Um parceiro, não dez fornecedores</h3><p class="text-sm text-slate-600">Site, atendimento, anúncios e dados conversando entre si, com um só responsável.</p></div>
       </div>
     </div>
-    
-    <!-- Efeito fade nas laterais estilo Vercel / Linear -->
-    <div class="absolute left-0 top-12 bottom-0 w-20 sm:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-    <div class="absolute right-0 top-12 bottom-0 w-20 sm:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+  </section>
 
-    <div class="marquee-track flex whitespace-nowrap items-center gap-3 select-none">
-      <!-- Bloco 1 -->
-      <div class="flex items-center gap-3 shrink-0 pr-3">
-        
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">⚡</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Antigravity</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">AI & Orchestration</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">✦</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Gemini</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Multimodal GenAI</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">⚙️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">ComfyUI</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Local AI Engine</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🎬</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Remotion</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Programmatic Video</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🐍</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Python</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Backend & Data</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🔗</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">JSON APIs</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Real-Time Webhooks</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📘</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">TypeScript</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Enterprise Code</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">☕</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Java / JavaScript</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Scalable Systems</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🌐</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">HTML5 & CSS3</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Modern Web Standards</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🎨</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Tailwind CSS</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Utility-First UI</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🐳</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Docker</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Container Security</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">👥</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Meta Facebook</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Targeted Paid Traffic</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📸</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Instagram</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Social Selling Direct</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">💬</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">WhatsApp Business</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Official API 24/7</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">👁️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Microsoft Clarity IA</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">User Session Recording</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🤖</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">ChatGPT (OpenAI)</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Conversational Agents</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">✨</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Figma</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">High-End UX/UI</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🏷️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Tag Manager</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Conversion Tracking</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">▶️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">YouTube</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Video Distribution</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📍</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Meu Negócio</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Local SEO Rank</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🗺️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Maps</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Geo Targeting</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🦙</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Ollama (Local LLM)</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Zero API Cost</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🤗</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Hugging Face</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Open-Source Models</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🟩</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">NVIDIA RTX</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Hardware Acceleration</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">💻</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">OpenCode</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Agent Standard</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🐙</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">GitHub</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Version Control & CI/CD</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📝</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">VS Code</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Pro Dev Runtime</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🤖</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Pinokio</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Autonomous AI Hub</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🔥</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Phoenix Code</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Elite IDE Workspace</span>
+  <!-- CALCULadora DO WHATSAPP: quanto você perde por mês -->
+  <section id="calculadora" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-block text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider mb-3">Conta com os seus números</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Quanto o WhatsApp lento custa por mês?</h2>
+        <p class="text-slate-600 mt-4">Digite os números do seu negócio. A conta usa só o que você informar — nenhuma média inventada.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <form id="calc-whats" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Mensagens de clientes por dia
+            <input required min="1" max="100000" step="1" type="number" name="msgs" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Tempo médio de resposta hoje (minutos)
+            <input required min="1" max="10080" step="1" type="number" name="tempo" placeholder="ex.: 120" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
+            <input required min="1" max="1000000" step="0.01" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
+            <input required min="0.1" max="100" step="0.1" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Clientes que desistem por demora (%)
+            <input required min="0" max="100" step="1" type="number" name="desistem" placeholder="a sua estimativa" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="text-[11px] font-normal text-slate-500">Não existe fonte pública confiável para o seu nicho: use a sua estimativa (ex.: quantos de cada 100 somem quando a resposta demora).</span>
+          </label>
+          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition-all shadow-md">Calcular minha perda</button>
+        </form>
+        <div id="calc-resultado" class="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
+          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa de perda mensal.</p>
+          <div class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-700 pt-4">
+            Como a conta é feita: mensagens/dia × 30 dias × % que desistem × sua taxa de fechamento × ticket médio.
+            Referência de mercado (contexto, não entra na conta): estudo Harvard Business Review/InsideSales (2011) — contatar um lead em até 5 minutos dá ~21× mais chance de qualificá-lo do que em 30 minutos.
+            <a class="text-emerald-400 underline" href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Fonte: HBR, The Short Life of Online Sales Leads</a>.
           </div>
         </div>
       </div>
-      <!-- Bloco 2 (Clone Idêntico para Loop Contínuo) -->
-      <div class="flex items-center gap-3 shrink-0 pr-3" aria-hidden="true">
-        
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">⚡</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Antigravity</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">AI & Orchestration</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">✦</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Gemini</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Multimodal GenAI</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">⚙️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">ComfyUI</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Local AI Engine</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🎬</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Remotion</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Programmatic Video</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🐍</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Python</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Backend & Data</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🔗</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">JSON APIs</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Real-Time Webhooks</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📘</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">TypeScript</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Enterprise Code</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">☕</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Java / JavaScript</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Scalable Systems</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🌐</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">HTML5 & CSS3</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Modern Web Standards</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🎨</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Tailwind CSS</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Utility-First UI</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🐳</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Docker</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Container Security</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">👥</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Meta Facebook</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Targeted Paid Traffic</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📸</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Instagram</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Social Selling Direct</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">💬</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">WhatsApp Business</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Official API 24/7</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">👁️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Microsoft Clarity IA</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">User Session Recording</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🤖</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">ChatGPT (OpenAI)</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Conversational Agents</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">✨</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Figma</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">High-End UX/UI</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🏷️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Tag Manager</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Conversion Tracking</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">▶️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">YouTube</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Video Distribution</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📍</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Meu Negócio</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Local SEO Rank</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🗺️</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Google Maps</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Geo Targeting</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🦙</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Ollama (Local LLM)</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Zero API Cost</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🤗</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Hugging Face</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Open-Source Models</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🟩</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">NVIDIA RTX</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Hardware Acceleration</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">💻</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">OpenCode</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Agent Standard</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🐙</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">GitHub</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Version Control & CI/CD</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">📝</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">VS Code</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Pro Dev Runtime</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🤖</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Pinokio</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Autonomous AI Hub</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-500/50 hover:bg-emerald-50/30 transition-all duration-200 group cursor-default shadow-xs hover:shadow-sm shrink-0">
-          <span class="text-base group-hover:scale-110 transition-transform">🔥</span>
-          <div class="flex flex-col text-left">
-            <span class="font-bold text-xs text-slate-800 group-hover:text-emerald-700 transition-colors whitespace-nowrap">Phoenix Code</span>
-            <span class="text-[9px] font-medium text-slate-400 whitespace-nowrap">Elite IDE Workspace</span>
-          </div>
-        </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var form = document.getElementById('calc-whats');
+      var saida = document.getElementById('calc-resultado');
+      if (!form || !saida) return;
+      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        var msgs = +d.get('msgs'), tempo = +d.get('tempo'), ticket = +d.get('ticket'), taxa = +d.get('taxa'), desistem = +d.get('desistem');
+        if (![msgs, tempo, ticket, taxa, desistem].every(function (n) { return isFinite(n) && n >= 0; })) return;
+        var leads = msgs * 30;
+        var perdidos = leads * (desistem / 100);
+        var vendas = perdidos * (taxa / 100);
+        var perda = vendas * ticket;
+        saida.innerHTML =
+          '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
+          '<div class="text-3xl sm:text-4xl font-extrabold text-white">' + fmt.format(perda) + '<span class="text-base font-bold text-slate-400"> /mês</span></div>' +
+          '<ul class="text-sm text-slate-300 grid gap-1">' +
+          '<li>• ' + Math.round(leads) + ' contatos/mês (' + msgs + '/dia × 30)</li>' +
+          '<li>• ' + Math.round(perdidos) + ' desistem por demora (' + desistem + '% — sua estimativa)</li>' +
+          '<li>• ' + vendas.toFixed(1) + ' vendas perdidas/mês (taxa ' + taxa + '%)</li>' +
+          '<li>• resposta hoje: ' + tempo + ' min</li></ul>' +
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition-all" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa: depende dos números que você digitou.</p>';
+        var msg = 'Olá André! Calculei no site: perco cerca de ' + fmt.format(perda) + '/mês no WhatsApp (' + msgs + ' mensagens/dia, resposta em ' + tempo + ' min, ticket ' + fmt.format(ticket) + ', fechamento ' + taxa + '%, desistência ' + desistem + '%). Quero entender como resolver.';
+        document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-whatsapp', 0, 'calculadora');
+      });
+    })();
+  </script>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section id="faq" class="py-20 sm:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <div class="inline-block text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider mb-3">Sem letras miúdas</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Perguntas frequentes</h2>
+      </div>
+      <div class="grid gap-3">
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Qual é o prazo de entrega?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Sites costumam ficar prontos em até 48h depois do layout aprovado. Sistemas e automações maiores têm cronograma combinado na proposta, por etapas.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Como funciona a demonstração?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Montamos um exemplo funcionando com a cara do seu negócio e mostramos ao vivo, por vídeo ou presencial. Você vê antes de decidir, sem compromisso.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Tem fidelidade ou multa?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Não. Serviços mensais podem ser cancelados quando você quiser; projetos fechados são pagos por entrega, sem amarras.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">E se eu precisar de ajuda depois?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Suporte pelo WhatsApp em horário comercial. Correções de defeito entram no combinado; melhorias e evoluções são orçadas à parte ou incluídas no plano mensal.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Meus dados e os dos meus clientes ficam seguros?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Acesso restrito a você e à sua equipe. Não vendemos nem compartilhamos dados. A medição de audiência do site é anônima, conforme LGPD e RGPD.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Vocês atendem Brasil e Portugal?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Sim — Brasil primeiro, Portugal em segundo. Trabalho remoto, com reuniões por vídeo e entregas acompanhadas de perto.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Quanto custa?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Depende do escopo. Fale conosco pelo WhatsApp: enviamos uma proposta com preço fechado e o que está incluído, sem surpresa depois.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Preciso entender de tecnologia?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Não. Cuidamos da parte técnica e explicamos tudo em linguagem simples, com exemplos do seu dia a dia.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Posso contratar só uma solução?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Pode. Cada solução funciona sozinha e se integra às outras quando você quiser crescer.</p></details>
       </div>
     </div>
   </section>
@@ -2273,12 +2049,15 @@
         <div>
           <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Soluções Digitais</h4>
           <ul class="space-y-2.5 text-xs text-slate-400">
-            <li><a href="pilar-sites-ultrarrapidos.html" class="hover:text-emerald-400 transition-colors">Solução 1: Sites & Lojas Ultrarrápidas</a></li>
-            <li><a href="pilar-atendente-ia-whatsapp.html" class="hover:text-emerald-400 transition-colors">Solução 2: Atendente IA no WhatsApp</a></li>
-            <li><a href="pilar-atendente-voz-24h.html" class="hover:text-emerald-400 transition-colors">Solução 3: Atendente de Voz IA 24h</a></li>
-            <li><a href="pilar-trafego-pago-local.html" class="hover:text-emerald-400 transition-colors">Solução 4: Tráfego Pago & Domínio Local</a></li>
-            <li><a href="pilar-rastreamento-dados.html" class="hover:text-emerald-400 transition-colors">Solução 5: Rastreamento & Microsoft Clarity IA</a></li>
-            <li><a href="pilar-retargeting-omnipresente.html" class="hover:text-emerald-400 transition-colors">Solução 6: Retargeting & Cerco Omnipresente</a></li>
+            <li><a href="#solucao-1" class="hover:text-emerald-400 transition-colors">Solução 1: Sites & Google Maps</a></li>
+            <li><a href="#solucao-2" class="hover:text-emerald-400 transition-colors">Solução 2: Aplicativos & Sistemas</a></li>
+            <li><a href="#solucao-3" class="hover:text-emerald-400 transition-colors">Solução 3: Atendimento IA (WhatsApp e voz)</a></li>
+            <li><a href="#solucao-4" class="hover:text-emerald-400 transition-colors">Solução 4: Automações</a></li>
+            <li><a href="#solucao-5" class="hover:text-emerald-400 transition-colors">Solução 5: E-mail marketing & Retargeting</a></li>
+            <li><a href="#solucao-6" class="hover:text-emerald-400 transition-colors">Solução 6: Anúncios locais & Rastreamento</a></li>
+            <li><a href="#solucao-7" class="hover:text-emerald-400 transition-colors">Solução 7: Vídeos + análise de retenção</a></li>
+            <li><a href="#solucao-8" class="hover:text-emerald-400 transition-colors">Solução 8: Visibilidade no Google & nas IAs</a></li>
+            <li><a href="#solucao-9" class="hover:text-emerald-400 transition-colors">Solução 9: CRM & Banco de dados</a></li>
           </ul>
         </div>
 
@@ -2364,65 +2143,6 @@
 
     </div>
   </footer>
-
-  <!-- NOTIFICAÇÃO FLUTUANTE DE PROVA SOCIAL (ESTILO PÍLULA IOS) -->
-  <div id="social-toast" 
-       class="fixed bottom-20 left-6 sm:bottom-24 sm:left-8 max-sm:hidden sm:max-w-xs z-30 bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 shadow-2xl rounded-2xl p-3 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3 min-w-0">
-      <div id="toast-icon-wrapper" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-base shrink-0">
-        <span id="toast-icon">💬</span>
-      </div>
-      <div class="min-w-0 flex-1">
-        <p id="toast-title" class="text-xs font-bold text-slate-100 truncate">Novo agendamento no WhatsApp</p>
-        <p class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="toast-desc">Há 3 min • São Paulo</span>
-        </p>
-      </div>
-    </div>
-    <button onclick="dismissToast()" class="text-slate-400 hover:text-white p-1 text-xs shrink-0 cursor-pointer" aria-label="Fechar notificação">✕</button>
-  </div>
-
-  <script>
-    // Ciclo de Prova Social Flutuante
-    (function() {
-      const toast = document.getElementById('social-toast');
-      if (!toast) return;
-      
-      const proofs = [
-        { icon: '💬', title: 'Novo agendamento confirmado', meta: 'Há 3 min • Clínica em São Paulo' },
-        { icon: '⚡', title: 'Site ultra-rápido entregue', meta: 'Em 48h • Oficina no Rio de Janeiro' },
-        { icon: '🎙️', title: 'Atendente de voz atendeu chamada', meta: 'Há 12 min • Loja em Campinas' },
-        { icon: '📊', title: '14 novos contatos qualificados', meta: 'Hoje • Tráfego Local São Paulo' }
-      ];
-      
-      let currentIndex = 0;
-      let toastTimeout;
-      
-      window.dismissToast = function() {
-        toast.classList.add('translate-y-24', 'opacity-0');
-        toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        clearTimeout(toastTimeout);
-      };
-      
-      function showToast() {
-        const item = proofs[currentIndex];
-        document.getElementById('toast-icon').textContent = item.icon;
-        document.getElementById('toast-title').textContent = item.title;
-        document.getElementById('toast-desc').textContent = item.meta;
-        
-        toast.classList.remove('translate-y-24', 'opacity-0');
-        toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        
-        toastTimeout = setTimeout(() => {
-          dismissToast();
-          currentIndex = (currentIndex + 1) % proofs.length;
-          setTimeout(showToast, 16000);
-        }, 5000);
-      }
-      
-      setTimeout(showToast, 4500);
-    })();
 
     /* 1. Rede Neural de Partículas Interativas no Hero (Canvas Constellation) */
     (function initNeuralCanvas() {
@@ -2629,7 +2349,7 @@
   <script src="painel-retencao/retencao.js"></script>
   <script>
     (function () {
-      var blocos = Array.prototype.slice.call(document.querySelectorAll('.pilar-bloco'));
+      var blocos = Array.prototype.slice.call(document.querySelectorAll('.pilar-bloco')).filter(function (b) { return b.querySelector('video'); });
       if (!blocos.length || !('IntersectionObserver' in window)) return;
       var ativo = null;
       var somLiberado = false;
