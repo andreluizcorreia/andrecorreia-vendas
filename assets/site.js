@@ -47,6 +47,15 @@
       });
     }
     marcar();
+    // Capas dos vídeos só carregam perto da tela (abertura mais rápida no celular)
+    var capas = Array.prototype.slice.call(document.querySelectorAll('video[data-poster]'));
+    function poeCapa(v) { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } }
+    if ('IntersectionObserver' in window) {
+      var obsCapa = new IntersectionObserver(function (ents) {
+        ents.forEach(function (e) { if (e.isIntersecting) { poeCapa(e.target); obsCapa.unobserve(e.target); } });
+      }, { rootMargin: '800px 0px' });
+      capas.forEach(function (v) { obsCapa.observe(v); });
+    } else { capas.forEach(poeCapa); }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (a && externo(a) && a.target !== '_blank') { a.target = '_blank'; a.rel = 'noopener'; }

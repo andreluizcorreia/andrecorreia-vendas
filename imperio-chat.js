@@ -1,7 +1,7 @@
 (() => {
   const endpoint = 'https://imperio-atendimento-piloto.andreluizlimacorreia.workers.dev/web';
   const booking = 'https://cal.com/andre-luiz-lima-correia-v9ukuc/demonstracao-gratuita-diagnostico-digital-30-min';
-  const fotoAndre = '/andre_perfil-640.webp';
+  const fotoAndre = '/andre_perfil-96.webp';
   const session = crypto.randomUUID();
   const movimento = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.createElement('div');
