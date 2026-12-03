@@ -48,7 +48,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = 'Entendi';
-    b.style.cssText = 'background:#10b981;color:#fff;border:0;border-radius:.5rem;padding:.4rem .8rem;font-weight:700;cursor:pointer';
+    b.style.cssText = 'background:#047857;color:#fff;border:0;border-radius:.5rem;padding:.4rem .8rem;font-weight:700;cursor:pointer';
     b.addEventListener('click', function () { localStorage.setItem('ret_aviso', '1'); d.remove(); });
     d.appendChild(t); d.appendChild(b);
     document.body.appendChild(d);
