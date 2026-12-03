@@ -318,6 +318,15 @@
       .pilar-bloco > div:has(.pilar-media) { position: relative; }
       .pilar-bloco > div > .pilar-legenda { position: absolute; left: 0; right: 0; bottom: -1.35rem; margin-top: 0; }
     }
+    /* MODO FOCO: holofote por box-shadow (sombra não recebe cliques nem bloqueia rolagem).
+       Celular: escurece em volta do vídeo (~75%). Computador: em volta do bloco inteiro (~55%),
+       para o texto ao lado continuar legível. Sem exceção de prefers-reduced-motion (decisão do André). */
+    .pilar-media { transition: box-shadow .35s ease, transform .35s ease; }
+    .pilar-bloco { transition: box-shadow .35s ease; }
+    .pilar-media.foco-video { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
+    .pilar-bloco.foco-bloco { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
+    .pilar-bloco.foco-bloco .pilar-media { transform: scale(1.02); }
+    .pilar-replay, .pilar-mudo { z-index: 5; }
   </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
@@ -622,9 +631,10 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-01-sites-4k.mp4" title="Vídeo — Páginas Web & Google Maps" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-01-sites-4k-v2.mp4" poster="posts/solucao-01-sites.jpg" title="Vídeo — Páginas Web & Google Maps" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -651,9 +661,10 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-02-aplicativos-4k.mp4" title="Vídeo — Aplicativos & Sistemas sob Medida" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-02-aplicativos-4k-v2.mp4" poster="posts/solucao-02-aplicativos.jpg" title="Vídeo — Aplicativos & Sistemas sob Medida" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -685,9 +696,10 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-03-atendimento-4k.mp4" title="Vídeo — Atendimento IA por mensagem e voz" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-03-atendimento-4k-v2.mp4" poster="posts/solucao-03-atendimento.jpg" title="Vídeo — Atendimento IA por mensagem e voz" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -714,9 +726,10 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-04-automacoes-4k.mp4" title="Vídeo — Automações para a rotina" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-04-automacoes-4k-v2.mp4" poster="posts/solucao-04-automacoes.jpg" title="Vídeo — Automações para a rotina" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -746,9 +759,10 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-05-email-4k.mp4" title="Vídeo — E-mail marketing e retargeting" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-05-email-4k-v2.mp4" poster="posts/solucao-05-email.jpg" title="Vídeo — E-mail marketing e retargeting" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -779,9 +793,10 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-06-anuncios-4k.mp4" title="Vídeo — Anúncios locais e rastreamento" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-06-anuncios-4k-v2.mp4" poster="posts/solucao-06-anuncios.jpg" title="Vídeo — Anúncios locais e rastreamento" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -808,9 +823,10 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-07-videos-4k.mp4" title="Vídeo — Vídeos de marketing" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-07-videos-4k-v2.mp4" poster="posts/solucao-07-videos.jpg" title="Vídeo — Vídeos de marketing" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -837,9 +853,10 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] h-[420px] sm:h-[460px]">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-08-google-4k.mp4" title="Vídeo — Visibilidade no Google e nas IAs" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none" loop></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-08-google-4k-v2.mp4" poster="posts/solucao-08-google.jpg" title="Vídeo — Visibilidade no Google e nas IAs" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controls preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
             </div>
-            <p class="pilar-legenda text-[11px] text-slate-400 mt-2 text-center">Toque em 🔊 no vídeo para ouvir a narração.</p>
           </div>
         </article>
 
@@ -2572,41 +2589,43 @@
       var blocos = Array.prototype.slice.call(document.querySelectorAll('.pilar-bloco'));
       if (!blocos.length || !('IntersectionObserver' in window)) return;
       var ativo = null;
-      var somLigado = false;
+      var somLiberado = false;
+      var telaCheia = false;
+      var estado = new Map();
+      blocos.forEach(function (b) { estado.set(b, { terminou: false }); });
       var estilo = document.createElement('style');
       estilo.textContent = 'body.video-na-tela #social-toast{opacity:0!important;pointer-events:none!important;transform:translateY(6rem)!important}';
       document.head.appendChild(estilo);
 
-      function mediaDe(b) { return b.querySelector('iframe, video'); }
-
-      // Protocolo postMessage para os futuros vídeos profissionais (MP4/player próprio):
-      // { source: 'pilar-player', action: 'play' | 'pause' }. Os motions atuais não têm
-      // ouvinte de mensagens, por isso há também o controle direto same-origin abaixo.
-      function comando(b, acao) {
-        var m = mediaDe(b);
-        if (!m) return;
-        if (m.tagName === 'VIDEO') {
-          if (acao === 'play') {
-            // Começa sem som (regra dos navegadores); se o visitante ligou o som uma vez, mantém.
-            m.muted = !somLigado;
-            var p = m.play();
-            if (p && p.catch) p.catch(function () { m.muted = true; m.play().catch(function () {}); });
-          }
-          else m.pause();
-          return;
-        }
-        try { m.contentWindow.postMessage({ source: 'pilar-player', action: acao }, '*'); } catch (e) {}
-        try {
-          // As variáveis do motion são `let` globais (não ficam em window); o eval
-          // same-origin roda no escopo da página do iframe e consegue alterá-las.
-          var w = m.contentWindow;
-          if (w && w.eval) {
-            w.eval('tocando = ' + (acao === 'play') + '; var __b = document.getElementById("btn"); if (__b) __b.textContent = tocando ? "pausar" : "tocar"; if (typeof pinta === "function") pinta();');
-          }
-        } catch (e) {}
+      function mediaDe(b) { return b.querySelector('video'); }
+      function pausar(b) { var v = mediaDe(b); if (v && !v.paused) v.pause(); }
+      function atualizaMudo() {
+        blocos.forEach(function (b) {
+          var v = mediaDe(b), badge = b.querySelector('.pilar-mudo');
+          if (badge) badge.classList.toggle('hidden', !(v && !v.paused && v.muted && !somLiberado));
+        });
       }
+      // Tenta com som; se o navegador recusar, toca mudo e o som liga no primeiro toque em qualquer lugar.
+      function tocar(b) {
+        var v = mediaDe(b);
+        if (!v || estado.get(b).terminou || telaCheia && ativo !== b) return;
+        blocos.forEach(function (o) { if (o !== b) pausar(o); });
+        v.muted = !somLiberado;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(function () {}); atualizaMudo(); });
+        atualizaMudo();
+      }
+      function liberarSom() {
+        if (somLiberado) return;
+        somLiberado = true;
+        if (ativo) { var v = mediaDe(ativo); if (v && !v.paused) v.muted = false; }
+        atualizaMudo();
+      }
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+        document.addEventListener(ev, liberarSom, { capture: true, passive: true });
+      });
 
-      // Carrega o iframe só quando o bloco se aproxima da tela.
+      // Carrega só o vídeo que está chegando; a capa (poster) evita quadro preto.
       var carregador = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
@@ -2616,45 +2635,99 @@
             v.removeAttribute('data-src');
             v.preload = 'metadata';
           }
-          var f = e.target.querySelector('iframe[data-src]');
-          if (f) {
-            f.addEventListener('load', function () { if (e.target !== ativo) comando(e.target, 'pause'); });
-            f.src = f.getAttribute('data-src');
-            f.removeAttribute('data-src');
-          }
           carregador.unobserve(e.target);
         });
       }, { rootMargin: '400px' });
 
-      // Só o bloco mais visível (>= 50%) toca; os outros pausam. Ao sair todos, pausa tudo.
+      // Só o bloco mais visível (>= 50%) toca; os outros pausam. Em tela cheia, não interfere.
       var visibilidade = new Map();
       var observador = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { visibilidade.set(e.target, e.intersectionRatio); });
         var melhor = null, maior = 0;
         visibilidade.forEach(function (r, b) { if (r > maior) { maior = r; melhor = b; } });
         ativo = (melhor && maior >= 0.5) ? melhor : null;
-        // Esconde o aviso flutuante enquanto um vídeo está na tela (ele cobria o vídeo 2).
         document.body.classList.toggle('video-na-tela', !!ativo);
-        blocos.forEach(function (b) { comando(b, b === ativo ? 'play' : 'pause'); });
+        if (telaCheia) return;
+        blocos.forEach(function (b) { if (b === ativo) tocar(b); else pausar(b); });
       }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+      // Holofote contínuo: a força do escurecimento acompanha a posição do vídeo na tela.
+      var desktop = window.matchMedia('(min-width: 768px)');
+      function pintaFoco() {
+        var alvo = null, forca = 0;
+        if (!telaCheia) {
+          blocos.forEach(function (b) {
+            var m = b.querySelector('.pilar-media');
+            if (!m || estado.get(b).terminou) return;
+            var r = m.getBoundingClientRect();
+            var vh = window.innerHeight || 1;
+            var vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.max(1, r.height);
+            var centro = 1 - Math.min(1, Math.abs((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2));
+            var f = Math.max(0, Math.min(1, (vis - 0.35) / 0.4)) * Math.max(0.4, centro);
+            if (f > forca) { forca = f; alvo = b; }
+          });
+        }
+        var base = desktop.matches ? 0.55 : 0.75;
+        blocos.forEach(function (b) {
+          var m = b.querySelector('.pilar-media');
+          var eAlvo = b === alvo && forca > 0.05;
+          var a = eAlvo ? (base * forca).toFixed(3) : '0';
+          if (desktop.matches) {
+            b.classList.toggle('foco-bloco', eAlvo);
+            b.style.setProperty('--foco', a);
+            if (m) { m.classList.remove('foco-video'); m.style.setProperty('--foco', '0'); }
+          } else {
+            b.classList.remove('foco-bloco');
+            b.style.setProperty('--foco', '0');
+            if (m) { m.classList.toggle('foco-video', eAlvo); m.style.setProperty('--foco', a); }
+          }
+        });
+        requestAnimationFrame(pintaFoco);
+      }
+      requestAnimationFrame(pintaFoco);
 
       blocos.forEach(function (b) {
         carregador.observe(b);
         observador.observe(b);
-        var m = mediaDe(b);
-        if (m && m.tagName === 'VIDEO') {
-          m.addEventListener('volumechange', function () { if (!m.muted) somLigado = true; else if (b === ativo) somLigado = false; });
-          m.addEventListener('play', function () {
-            ativo = b;
-            blocos.forEach(function (o) { if (o !== b) comando(o, 'pause'); });
-          });
-        }
+        var v = mediaDe(b);
+        if (!v) return;
+        var st = estado.get(b);
+        var replay = b.querySelector('.pilar-replay');
+        // Fim: para no último quadro, sem loop; só volta com clique em "Ver de novo".
+        v.addEventListener('ended', function () {
+          st.terminou = true;
+          if (replay) replay.classList.remove('hidden');
+          document.body.classList.remove('video-na-tela');
+        });
+        if (replay) replay.addEventListener('click', function () {
+          st.terminou = false;
+          replay.classList.add('hidden');
+          v.currentTime = 0;
+          tocar(b);
+        });
+        v.addEventListener('play', function () {
+          ativo = b;
+          blocos.forEach(function (o) { if (o !== b) pausar(o); });
+          atualizaMudo();
+        });
+        v.addEventListener('pause', atualizaMudo);
+        v.addEventListener('volumechange', function () { if (!v.muted) somLiberado = true; atualizaMudo(); });
+        // Tela cheia nativa do iPhone: entra sem pausar; ao sair, volta ao lugar certo.
+        v.addEventListener('webkitbeginfullscreen', function () { telaCheia = true; });
+        v.addEventListener('webkitendfullscreen', function () {
+          telaCheia = false;
+          if (ativo === b && !st.terminou) tocar(b);
+        });
       });
-
+      document.addEventListener('fullscreenchange', function () {
+        telaCheia = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!telaCheia && ativo && !estado.get(ativo).terminou) tocar(ativo);
+      });
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) blocos.forEach(function (b) { comando(b, 'pause'); });
-        else if (ativo) comando(ativo, 'play');
+        if (document.hidden) blocos.forEach(pausar);
+        else if (ativo && !telaCheia) tocar(ativo);
       });
+      if (window.RetencaoVideos) window.RetencaoVideos.iniciar(blocos, estado);
     })();
   </script>
 
