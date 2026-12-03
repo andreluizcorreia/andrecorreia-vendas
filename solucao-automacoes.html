@@ -56,38 +56,48 @@
       <p class="text-slate-600 text-sm mb-8">Digite os números do seu negócio. Nenhuma média inventada: o que for estimativa está marcado.</p>
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-sol" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em tarefa repetida
-            <input required min="0" step="any" type="number" name="horas" placeholder="ex.: 8" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em planilha/retrabalho
+            <span class="flex items-center gap-3">
+              <input type="range" name="horas" min="1" max="80" step="1" value="10" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Horas por semana em planilha/retrabalho (arraste)">
+              <input type="number" name="horas_num" min="1" max="80" step="1" value="10" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Horas por semana em planilha/retrabalho (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
-            <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="custo" min="10" max="300" step="5" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Custo da hora de quem faz (R$) (arraste)">
+              <input type="number" name="custo_num" min="10" max="300" step="5" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Custo da hora de quem faz (R$) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
-        </div>
+        <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-sol'), saida = document.getElementById('calc-resultado');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('horas')) * 4.33 * (+d.get('custo'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
         var msg = 'Olá André! Calculei na página Automações: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-4', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-automacoes', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
 
@@ -101,3 +111,49 @@
       </div>
     </div>
   </section>
+
+  <section id="caso-real" hidden aria-label="Caso real (pendente de aprovação)">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-6">Caso real</h2>
+      <div class="grid gap-4 text-sm text-slate-700">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Problema</h3><p>A PREENCHER — só com caso aprovado pelo André.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">O que fizemos</h3><p>A PREENCHER — só com caso aprovado pelo André.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Resultado com número</h3><p>A PREENCHER — número real medido, nunca inventado.</p></div>
+        <figure class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><img src="" alt="Foto autorizada do cliente (a preencher)" class="w-16 h-16 rounded-full object-cover bg-slate-200"><figcaption class="mt-3 font-bold text-slate-900">Depoimento com foto e autorização</figcaption><p class="mt-1">A PREENCHER — só entra depoimento com autorização por escrito.</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos" class="py-16 bg-slate-50 border-b border-slate-200/80" aria-label="Preços">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Preços: 3 níveis, sem surpresa</h2>
+      <p class="text-sm text-slate-600 mb-6">Valores "a partir de". O escopo de cada nível é fechado por escrito antes de começar.</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 297 por fluxo</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 145 por fluxo</p><p class="text-sm text-slate-600">1 automação (ex.: formulário → planilha → aviso no WhatsApp)</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 797</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 395</p><p class="text-sm text-slate-600">até 3 automações ligadas entre si</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 1.997</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 995</p><p class="text-sm text-slate-600">automações com IA e integração entre sistemas</p></div>
+      </div>
+      <p class="text-sm text-slate-700 mt-4"><strong>Mensalidade:</strong> R$ 97 / 197 / 397 · Portugal € 49 / 95 / 195 (acompanhamento e ajustes).</p>
+      <p class="text-sm text-emerald-800 mt-2"><strong>Cliente fundador:</strong> R$ 222 por fluxo · € 109 por fluxo — 25% a menos para os primeiros clientes, em troca de depoimento em vídeo e caso real com números.</p>
+    </div>
+  </section>
+
+  <section id="garantia" class="py-16 bg-white border-b border-slate-200/80" aria-label="Garantia">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6">Garantia: sem medo, sem devolução de dinheiro</h2>
+      <div class="grid gap-4 text-sm text-slate-700">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Você vê funcionando antes de pagar.</h3><p>A gente monta uma demonstração do seu site ou sistema com o seu nome e o seu negócio. Você vê funcionando, pede ajustes e só paga quando aprovar. Sem surpresa: você não paga por nada que não viu.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">30 dias de ajustes grátis.</h3><p>Depois da entrega, você tem 30 dias para pedir qualquer ajuste dentro do combinado, sem pagar nada a mais. Ficou algo fora do lugar? A gente arruma. Sem letra miúda.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Sem fidelidade. Cancele quando quiser.</h3><p>Nossos planos mensais não têm prazo mínimo: cancele quando quiser, com 30 dias de aviso, sem multa. E o que foi entregue é seu: site, contas e dados no seu nome.</p></div>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-4">Não oferecemos devolução de dinheiro além do que a lei garante: pessoa física que contrata online tem 7 dias de desistência no Brasil (CDC art. 49) e 14 dias em Portugal (DL 24/2014). Para empresas, valem os termos do contrato.</p>
+    </div>
+  </section>
+  <footer class="py-10 bg-slate-900 text-slate-300 text-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+      <span>André Correia — Soluções Digitais & IA · Brasil e Portugal</span>
+      <a href="index.html" class="text-emerald-400 font-bold hover:text-emerald-300">Voltar ao site →</a>
+    </div>
+  </footer>
+</body>
+</html>

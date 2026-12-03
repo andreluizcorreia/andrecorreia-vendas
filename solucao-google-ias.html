@@ -57,43 +57,59 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-sol" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Buscas/mês do seu serviço na cidade (sua estimativa)
-            <input required min="0" step="any" type="number" name="buscas" placeholder="ex.: 300" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="buscas" min="10" max="10000" step="10" value="300" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Buscas/mês do seu serviço na cidade (sua estimativa) (arraste)">
+              <input type="number" name="buscas_num" min="10" max="10000" step="10" value="300" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Buscas/mês do seu serviço na cidade (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% que vai para o concorrente (sua estimativa)
-            <input required min="0" step="any" type="number" name="concorrente" placeholder="ex.: 60" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="concorrente" min="0" max="100" step="1" value="60" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% que vai para o concorrente (sua estimativa) (arraste)">
+              <input type="number" name="concorrente_num" min="0" max="100" step="1" value="60" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% que vai para o concorrente (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">Buscas e % do concorrente são estimativas suas (sem fonte pública por nicho/cidade).</p>
-        </div>
+        <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">Buscas e % do concorrente são estimativas suas (sem fonte pública por nicho/cidade).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-sol'), saida = document.getElementById('calc-resultado');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('buscas')) * ((+d.get('concorrente'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página Visibilidade no Google & nas IAs: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página Google & IAs: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-8', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-google-ias', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
 
@@ -107,3 +123,49 @@
       </div>
     </div>
   </section>
+
+  <section id="caso-real" hidden aria-label="Caso real (pendente de aprovação)">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-6">Caso real</h2>
+      <div class="grid gap-4 text-sm text-slate-700">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Problema</h3><p>A PREENCHER — só com caso aprovado pelo André.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">O que fizemos</h3><p>A PREENCHER — só com caso aprovado pelo André.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Resultado com número</h3><p>A PREENCHER — número real medido, nunca inventado.</p></div>
+        <figure class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><img src="" alt="Foto autorizada do cliente (a preencher)" class="w-16 h-16 rounded-full object-cover bg-slate-200"><figcaption class="mt-3 font-bold text-slate-900">Depoimento com foto e autorização</figcaption><p class="mt-1">A PREENCHER — só entra depoimento com autorização por escrito.</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos" class="py-16 bg-slate-50 border-b border-slate-200/80" aria-label="Preços">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Preços: 3 níveis, sem surpresa</h2>
+      <p class="text-sm text-slate-600 mb-6">Valores "a partir de". O escopo de cada nível é fechado por escrito antes de começar.</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 497 + R$ 397/mês</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 195 + € 150/mês</p><p class="text-sm text-slate-600">Google Maps + 1 página nova por mês</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 797/mês</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 300/mês</p><p class="text-sm text-slate-600">+ 2 conteúdos por mês + presença nas IAs</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 1.497/mês</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 500/mês</p><p class="text-sm text-slate-600">trabalho completo de Google e IAs</p></div>
+      </div>
+      <p class="text-sm text-slate-700 mt-4"><strong>Mensalidade:</strong> Resultado no Google leva meses; acompanhamos com relatório mensal.</p>
+      <p class="text-sm text-emerald-800 mt-2"><strong>Cliente fundador:</strong> R$ 297/mês · € 113/mês — 25% a menos para os primeiros clientes, em troca de depoimento em vídeo e caso real com números.</p>
+    </div>
+  </section>
+
+  <section id="garantia" class="py-16 bg-white border-b border-slate-200/80" aria-label="Garantia">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6">Garantia: sem medo, sem devolução de dinheiro</h2>
+      <div class="grid gap-4 text-sm text-slate-700">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Você vê funcionando antes de pagar.</h3><p>A gente monta uma demonstração do seu site ou sistema com o seu nome e o seu negócio. Você vê funcionando, pede ajustes e só paga quando aprovar. Sem surpresa: você não paga por nada que não viu.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">30 dias de ajustes grátis.</h3><p>Depois da entrega, você tem 30 dias para pedir qualquer ajuste dentro do combinado, sem pagar nada a mais. Ficou algo fora do lugar? A gente arruma. Sem letra miúda.</p></div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Sem fidelidade. Cancele quando quiser.</h3><p>Nossos planos mensais não têm prazo mínimo: cancele quando quiser, com 30 dias de aviso, sem multa. E o que foi entregue é seu: site, contas e dados no seu nome.</p></div>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-4">Não oferecemos devolução de dinheiro além do que a lei garante: pessoa física que contrata online tem 7 dias de desistência no Brasil (CDC art. 49) e 14 dias em Portugal (DL 24/2014). Para empresas, valem os termos do contrato.</p>
+    </div>
+  </section>
+  <footer class="py-10 bg-slate-900 text-slate-300 text-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+      <span>André Correia — Soluções Digitais & IA · Brasil e Portugal</span>
+      <a href="index.html" class="text-emerald-400 font-bold hover:text-emerald-300">Voltar ao site →</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -28,7 +28,7 @@
       <p class="text-slate-600 mt-4">Digite os números do seu negócio. Nenhuma média inventada: o que for estimativa fica marcado na tela. O botão do WhatsApp leva o resultado da conta.</p>
       <div class="flex flex-wrap gap-2 mt-6">
         <a href="#calc-1" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">1. Sites & Google Maps</a>
-        <a href="#calc-2" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">2. Aplicativos & Sistemas</a>
+        <a href="#calc-2" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">2. Aplicativos, Sistemas e Aplicações Web</a>
         <a href="#calc-3" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">3. Atendimento IA</a>
         <a href="#calc-4" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">4. Automações</a>
         <a href="#calc-5" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">5. E-mail & Retargeting</a>
@@ -47,84 +47,110 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-1" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Visitas ao site por mês
-            <input required min="0" step="any" type="number" name="visitas" placeholder="ex.: 800" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="visitas" min="10" max="20000" step="10" value="800" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Visitas ao site por mês (arraste)">
+              <input type="number" name="visitas_num" min="10" max="20000" step="10" value="800" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Visitas ao site por mês (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% que vão embora sem chamar (sua estimativa)
-            <input required min="0" step="any" type="number" name="saem" placeholder="ex.: 70" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="saem" min="0" max="100" step="1" value="70" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% que vão embora sem chamar (sua estimativa) (arraste)">
+              <input type="number" name="saem_num" min="0" max="100" step="1" value="70" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% que vão embora sem chamar (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-1" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">Sem fonte pública para o seu nicho: o % que vai embora é a sua estimativa.</p>
-        </div>
+        <div id="calc-res-1" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">Sem fonte pública para o seu nicho: o % que vai embora é a sua estimativa.</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-1'), saida = document.getElementById('calc-res-1');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('visitas')) * ((+d.get('saem'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-1" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+          '<a id="calc-wa-1" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
         var msg = 'Olá André! Calculei na página Sites & Google Maps: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-1').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-1', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-sites', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-sites.html">Ver a solução completa →</a></p>
 <section id="calc-2" class="py-16 bg-slate-50 border-b border-slate-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">2. Quanto você perde hoje: Aplicativos & Sistemas sob Medida</h2>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">2. Quanto você perde hoje: Aplicativos, Sistemas e Aplicações Web</h2>
       <p class="text-slate-600 text-sm mb-8">Digite os números do seu negócio. Nenhuma média inventada: o que for estimativa está marcado.</p>
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-2" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em planilha/retrabalho
-            <input required min="0" step="any" type="number" name="horas" placeholder="ex.: 10" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="horas" min="1" max="80" step="1" value="10" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Horas por semana em planilha/retrabalho (arraste)">
+              <input type="number" name="horas_num" min="1" max="80" step="1" value="10" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Horas por semana em planilha/retrabalho (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
-            <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="custo" min="10" max="300" step="5" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Custo da hora de quem faz (R$) (arraste)">
+              <input type="number" name="custo_num" min="10" max="300" step="5" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Custo da hora de quem faz (R$) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-2" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
-        </div>
+        <div id="calc-res-2" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-2'), saida = document.getElementById('calc-res-2');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('horas')) * 4.33 * (+d.get('custo'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-2" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página Aplicativos & Sistemas sob Medida: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-2" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página Aplicativos, Sistemas e Aplicações Web: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-2').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-2', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-aplicativos', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-aplicativos.html">Ver a solução completa →</a></p>
@@ -135,46 +161,65 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-3" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Mensagens de clientes por dia
-            <input required min="0" step="any" type="number" name="msgs" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="msgs" min="1" max="500" step="1" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Mensagens de clientes por dia (arraste)">
+              <input type="number" name="msgs_num" min="1" max="500" step="1" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Mensagens de clientes por dia (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Tempo médio de resposta hoje (min)
-            <input required min="0" step="any" type="number" name="tempo" placeholder="ex.: 120" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="tempo" min="1" max="1440" step="1" value="120" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Tempo médio de resposta hoje (min) (arraste)">
+              <input type="number" name="tempo_num" min="1" max="1440" step="1" value="120" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Tempo médio de resposta hoje (min) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% que desistem por demora (sua estimativa)
-            <input required min="0" step="any" type="number" name="desistem" placeholder="ex.: 30" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="desistem" min="0" max="100" step="1" value="30" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% que desistem por demora (sua estimativa) (arraste)">
+              <input type="number" name="desistem_num" min="0" max="100" step="1" value="30" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% que desistem por demora (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-3" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">30 dias/mês; o % que desiste é a sua estimativa (sem fonte pública para o seu nicho).</p>
-        </div>
+        <div id="calc-res-3" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">30 dias/mês; o % que desiste é a sua estimativa (sem fonte pública para o seu nicho).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-3'), saida = document.getElementById('calc-res-3');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('msgs')) * 30 * ((+d.get('desistem'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-3" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página Atendimento IA (WhatsApp, Instagram, Facebook e voz): perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-3" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página Atendimento IA: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-3').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-3', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-atendimento', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-atendimento.html">Ver a solução completa →</a></p>
@@ -184,38 +229,48 @@
       <p class="text-slate-600 text-sm mb-8">Digite os números do seu negócio. Nenhuma média inventada: o que for estimativa está marcado.</p>
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-4" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em tarefa repetida
-            <input required min="0" step="any" type="number" name="horas" placeholder="ex.: 8" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em planilha/retrabalho
+            <span class="flex items-center gap-3">
+              <input type="range" name="horas" min="1" max="80" step="1" value="10" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Horas por semana em planilha/retrabalho (arraste)">
+              <input type="number" name="horas_num" min="1" max="80" step="1" value="10" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Horas por semana em planilha/retrabalho (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
-            <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="custo" min="10" max="300" step="5" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Custo da hora de quem faz (R$) (arraste)">
+              <input type="number" name="custo_num" min="10" max="300" step="5" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Custo da hora de quem faz (R$) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-4" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
-        </div>
+        <div id="calc-res-4" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-4'), saida = document.getElementById('calc-res-4');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('horas')) * 4.33 * (+d.get('custo'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-4" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+          '<a id="calc-wa-4" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
         var msg = 'Olá André! Calculei na página Automações: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-4').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-4', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-automacoes', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-automacoes.html">Ver a solução completa →</a></p>
@@ -226,43 +281,59 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-5" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Contatos por mês que não compram na hora
-            <input required min="0" step="any" type="number" name="leads" placeholder="ex.: 120" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="leads" min="1" max="2000" step="1" value="120" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Contatos por mês que não compram na hora (arraste)">
+              <input type="number" name="leads_num" min="1" max="2000" step="1" value="120" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Contatos por mês que não compram na hora (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% recuperável com sequência (sua estimativa)
-            <input required min="0" step="any" type="number" name="recup" placeholder="ex.: 15" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="recup" min="0" max="100" step="1" value="15" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% recuperável com sequência (sua estimativa) (arraste)">
+              <input type="number" name="recup_num" min="0" max="100" step="1" value="15" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% recuperável com sequência (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-5" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">O % recuperável é a sua estimativa (sem fonte pública para o seu nicho).</p>
-        </div>
+        <div id="calc-res-5" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">O % recuperável é a sua estimativa (sem fonte pública para o seu nicho).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-5'), saida = document.getElementById('calc-res-5');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('leads')) * ((+d.get('recup'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-5" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página E-mail marketing & Retargeting: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-5" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página E-mail & Retargeting: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-5').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-5', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-email', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-email.html">Ver a solução completa →</a></p>
@@ -273,40 +344,53 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-6" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Clientes/mês que o concorrente leva (sua estimativa)
-            <input required min="0" step="any" type="number" name="clientes" placeholder="ex.: 15" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="clientes" min="1" max="200" step="1" value="15" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Clientes/mês que o concorrente leva (sua estimativa) (arraste)">
+              <input type="number" name="clientes_num" min="1" max="200" step="1" value="15" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Clientes/mês que o concorrente leva (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-6" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">A estimativa de clientes levados pelo concorrente é sua (sem fonte pública).</p>
-        </div>
+        <div id="calc-res-6" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">A estimativa de clientes levados pelo concorrente é sua (sem fonte pública).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-6'), saida = document.getElementById('calc-res-6');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('clientes')) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-6" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página Anúncios locais & Rastreamento: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-6" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página Anúncios & Rastreamento: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-6').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-6', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-anuncios', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-anuncios.html">Ver a solução completa →</a></p>
@@ -317,43 +401,59 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-7" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Visualizações por mês
-            <input required min="0" step="any" type="number" name="views" placeholder="ex.: 1000" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="views" min="10" max="50000" step="10" value="1000" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Visualizações por mês (arraste)">
+              <input type="number" name="views_num" min="10" max="50000" step="10" value="1000" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Visualizações por mês (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% que não assiste até o fim (sua estimativa ou do painel)
-            <input required min="0" step="any" type="number" name="naoassistem" placeholder="ex.: 60" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="naoassistem" min="0" max="100" step="1" value="60" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% que não assiste até o fim (sua estimativa ou do painel) (arraste)">
+              <input type="number" name="naoassistem_num" min="0" max="100" step="1" value="60" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% que não assiste até o fim (sua estimativa ou do painel) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-7" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">Use o % do seu painel de retenção quando tiver; antes disso, sua estimativa.</p>
-        </div>
+        <div id="calc-res-7" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">Use o % do seu painel de retenção quando tiver; antes disso, sua estimativa.</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-7'), saida = document.getElementById('calc-res-7');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('views')) * ((+d.get('naoassistem'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-7" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página Vídeos de marketing + análise de retenção: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-7" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página Vídeos + Retenção: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-7').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-7', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-videos', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-videos.html">Ver a solução completa →</a></p>
@@ -364,43 +464,59 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-8" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Buscas/mês do seu serviço na cidade (sua estimativa)
-            <input required min="0" step="any" type="number" name="buscas" placeholder="ex.: 300" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="buscas" min="10" max="10000" step="10" value="300" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Buscas/mês do seu serviço na cidade (sua estimativa) (arraste)">
+              <input type="number" name="buscas_num" min="10" max="10000" step="10" value="300" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Buscas/mês do seu serviço na cidade (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% que vai para o concorrente (sua estimativa)
-            <input required min="0" step="any" type="number" name="concorrente" placeholder="ex.: 60" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="concorrente" min="0" max="100" step="1" value="60" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% que vai para o concorrente (sua estimativa) (arraste)">
+              <input type="number" name="concorrente_num" min="0" max="100" step="1" value="60" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% que vai para o concorrente (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-8" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">Buscas e % do concorrente são estimativas suas (sem fonte pública por nicho/cidade).</p>
-        </div>
+        <div id="calc-res-8" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">Buscas e % do concorrente são estimativas suas (sem fonte pública por nicho/cidade).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-8'), saida = document.getElementById('calc-res-8');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('buscas')) * ((+d.get('concorrente'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-8" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página Visibilidade no Google & nas IAs: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-8" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página Google & IAs: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-8').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-8', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-google-ias', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-google-ias.html">Ver a solução completa →</a></p>
@@ -411,43 +527,59 @@
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-9" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Clientes na sua base hoje
-            <input required min="0" step="any" type="number" name="base" placeholder="ex.: 400" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="base" min="1" max="5000" step="1" value="400" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Clientes na sua base hoje (arraste)">
+              <input type="number" name="base_num" min="1" max="5000" step="1" value="400" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Clientes na sua base hoje (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% sem retorno nos últimos 90 dias (sua estimativa)
-            <input required min="0" step="any" type="number" name="semretorno" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="semretorno" min="0" max="100" step="1" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% sem retorno nos últimos 90 dias (sua estimativa) (arraste)">
+              <input type="number" name="semretorno_num" min="0" max="100" step="1" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% sem retorno nos últimos 90 dias (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de recompra esperada (%)
-            <input required min="0" step="any" type="number" name="recompra" placeholder="ex.: 10" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="recompra" min="1" max="100" step="1" value="10" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de recompra esperada (%) (arraste)">
+              <input type="number" name="recompra_num" min="1" max="100" step="1" value="10" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de recompra esperada (%) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-9" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">Todos os números são seus; sem média inventada.</p>
-        </div>
+        <div id="calc-res-9" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">Todos os números são seus; sem média inventada.</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-9'), saida = document.getElementById('calc-res-9');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('base')) * ((+d.get('semretorno'))/100) * ((+d.get('recompra'))/100) * (+d.get('ticket'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
-          '<a id="calc-wa-9" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
-        var msg = 'Olá André! Calculei na página CRM & Banco de dados: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+          '<a id="calc-wa-9" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
+        var msg = 'Olá André! Calculei na página CRM: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-9').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-9', 0, 'calculadora');
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-crm', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-crm.html">Ver a solução completa →</a></p>
@@ -457,47 +589,66 @@
       <p class="text-slate-600 text-sm mb-8">Horas montando relatório à mão + decisões tomadas sem número. Digite os números do seu negócio.</p>
       <div class="grid md:grid-cols-2 gap-8 items-start">
         <form id="calc-form-10" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana montando relatório à mão
-            <input required min="0" step="any" type="number" name="horas" placeholder="ex.: 6" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em planilha/retrabalho
+            <span class="flex items-center gap-3">
+              <input type="range" name="horas" min="1" max="80" step="1" value="10" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Horas por semana em planilha/retrabalho (arraste)">
+              <input type="number" name="horas_num" min="1" max="80" step="1" value="10" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Horas por semana em planilha/retrabalho (digitar)">
+            </span>
           </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem monta (R$)
-            <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
+            <span class="flex items-center gap-3">
+              <input type="range" name="custo" min="10" max="300" step="5" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Custo da hora de quem faz (R$) (arraste)">
+              <input type="number" name="custo_num" min="10" max="300" step="5" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Custo da hora de quem faz (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Decisões de negócio por mês
-            <input required min="0" step="any" type="number" name="decisoes" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="decisoes" min="1" max="200" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Decisões de negócio por mês (arraste)">
+              <input type="number" name="decisoes_num" min="1" max="200" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Decisões de negócio por mês (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">% delas tomadas sem número (sua estimativa)
-            <input required min="0" step="any" type="number" name="semnumero" placeholder="ex.: 50" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="semnumero" min="0" max="100" step="1" value="50" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="% delas tomadas sem número (sua estimativa) (arraste)">
+              <input type="number" name="semnumero_num" min="0" max="100" step="1" value="50" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="% delas tomadas sem número (sua estimativa) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo médio de uma decisão errada (R$)
-            <input required min="0" step="any" type="number" name="erro" placeholder="ex.: 500" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="erro" min="50" max="10000" step="50" value="500" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Custo médio de uma decisão errada (R$) (arraste)">
+              <input type="number" name="erro_num" min="50" max="10000" step="50" value="500" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Custo médio de uma decisão errada (R$) (digitar)">
+            </span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm">Calcular minha perda</button>
+          <p class="text-[11px] font-normal text-slate-500">Arraste a barra ou toque no número para digitar. O resultado atualiza na hora.</p>
         </form>
-        <div id="calc-res-10" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
-          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">4,33 semanas/mês (média do calendário). Horas, decisões e custos são seus; o % sem número é a sua estimativa (sem fonte pública para o seu nicho).</p>
-        </div>
+        <div id="calc-res-10" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
+      <p class="text-[11px] text-slate-500 mt-4">4,33 semanas/mês (média do calendário). Horas, decisões e custos são seus; o % sem número é a sua estimativa (sem fonte pública para o seu nicho).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-form-10'), saida = document.getElementById('calc-res-10');
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var perda = (+d.get('horas')) * 4.33 * (+d.get('custo')) + (+d.get('decisoes')) * ((+d.get('semnumero'))/100) * (+d.get('erro'));
         if (!isFinite(perda) || perda < 0) return;
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
           '<a id="calc-wa-10" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
         var msg = 'Olá André! Calculei na página Banco de dados & Painéis: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
         document.getElementById('calc-wa-10').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
         if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-dados', 0, 'calculadora');
+      }
+      form.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.type === 'range') { var n = form.querySelector('[name="' + t.name + '_num"]'); if (n) n.value = t.value; }
+        else if (t.type === 'number') { var r = form.querySelector('[name="' + t.name.replace(/_num$/, '') + '"]'); if (r) r.value = t.value; }
+        calc();
       });
+      calc();
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-dados.html">Ver a solução completa →</a></p>
