@@ -243,7 +243,7 @@
       background: #020611; opacity: var(--foco, 0); transition: opacity .28s ease;
     }
     .pilar-media.foco-video { z-index: 11001; }
-    .pilar-media.pilar-expandido { position: fixed; inset: 0; z-index: 11002; }
+    .pilar-media.pilar-expandido { position: fixed; inset: 0; z-index: 12000; }
     body:has(.pilar-expandido) { overflow: hidden; }
     .pilar-media:fullscreen,
     .pilar-media.pilar-expandido {
@@ -972,7 +972,7 @@
             <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9%21%20Quero%20saber%20mais%20sobre%20a%20solu%C3%A7%C3%A3o%2010%3A%20Banco%20de%20dados%20%26%20Pain%C3%A9is." target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs transition-all shadow-md">WhatsApp sobre esta solução →</a>
             </div>
           </div>
-          <div>
+          <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden shadow-lg bg-[#142c35] aspect-video">
               <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-10-dados-4k-v2.mp4" data-poster="posts/solucao-10-dados-poster.webp" data-poster-sm="posts/solucao-10-dados-640.webp" title="Vídeo — Banco de dados &amp; Painéis" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
@@ -2418,7 +2418,8 @@
         quadroFoco = 0;
         var alvo = null, forca = 0;
         var vh = window.innerHeight || 1;
-        if (!telaCheia && !document.hidden) blocos.forEach(function (b) {
+        // No computador não escurece (o texto ao lado precisa ficar legível); só no celular.
+        if (!telaCheia && !document.hidden && !desktop.matches) blocos.forEach(function (b) {
           var m = b.querySelector('.pilar-media');
           if (!m || estado.get(b).terminou) return;
           var r = m.getBoundingClientRect();
@@ -2432,7 +2433,7 @@
           if (alvo) alvo.classList.add('foco-video');
           realcado = alvo;
         }
-        sombra.style.setProperty('--foco', (forca * (desktop.matches ? .82 : .88)).toFixed(2));
+        sombra.style.setProperty('--foco', (forca * .88).toFixed(2));
       }
       function atualizarFoco() {
         if (!quadroFoco) quadroFoco = requestAnimationFrame(pintarFoco);

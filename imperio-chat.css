@@ -5,7 +5,7 @@
   --chat-paper: #fbfdfc;
   position: fixed;
   inset: auto max(.9rem, env(safe-area-inset-right)) max(.85rem, env(safe-area-inset-bottom)) auto;
-  z-index: 9999;
+  z-index: 11500; /* acima do escurecimento e do vídeo em foco; abaixo só da tela cheia */
   color: var(--chat-ink);
   font: 15px/1.45 system-ui, sans-serif;
 }
