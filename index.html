@@ -453,6 +453,7 @@
       </div>
       </header>
 <!-- TOPO:FIM -->
+  <main>
 
   <!-- HERO SECTION (Fundo Branco com Rede Neural Interativa) -->
   <section id="hero-section" class="pt-16 pb-20 sm:pt-24 sm:pb-28 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white bg-grid-pattern">
@@ -1688,7 +1689,7 @@
           <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center mx-auto mb-4 ring-4 ring-white shadow-xs">
             1
           </div>
-          <h4 class="font-bold text-slate-900 text-lg mb-2">Alinhamento Rápido</h4>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Alinhamento Rápido</h3>
           <p class="text-slate-600 text-xs leading-relaxed">Envie os serviços, preços, fotos e horários do seu negócio pelo WhatsApp em 15 minutos.</p>
         </div>
 
@@ -1696,7 +1697,7 @@
           <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center mx-auto mb-4 ring-4 ring-white shadow-xs">
             2
           </div>
-          <h4 class="font-bold text-slate-900 text-lg mb-2">Demonstração em 24h</h4>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Demonstração em 24h</h3>
           <p class="text-slate-600 text-xs leading-relaxed">Nós construímos a página e o assistente de teste para você experimentar direto no seu próprio celular.</p>
         </div>
 
@@ -1704,7 +1705,7 @@
           <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center mx-auto mb-4 ring-4 ring-white shadow-xs">
             3
           </div>
-          <h4 class="font-bold text-slate-900 text-lg mb-2">Ativação Oficial</h4>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Ativação Oficial</h3>
           <p class="text-slate-600 text-xs leading-relaxed">Com sua aprovação, conectamos seu WhatsApp e número de telefone. Seus clientes já podem agendar!</p>
         </div>
 
@@ -1823,109 +1824,112 @@
   <section id="calculadora" class="agency-calc py-16 sm:py-24" aria-labelledby="agency-calc-title">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="agency-calc-intro">
-        <h2 id="agency-calc-title" class="agency-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Quanto vale o que falta no seu negócio?</h2>
-        <p>Marque o que você já usa. Nas soluções que faltam, estime quantos pedidos a mais e quantas horas você poderia ganhar por mês.</p>
+        <h2 id="agency-calc-title" class="agency-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Quanto seu negócio pode recuperar por mês?</h2>
+        <p>Comece pelo exemplo ou ajuste três números do seu negócio. Depois marque o que já funciona aí, como site e WhatsApp.</p>
       </div>
       <form class="agency-calc-grid" id="calc-solucoes">
-        <fieldset class="agency-calc-table">
-          <legend class="sr-only">Soluções que você já usa e impacto das demais</legend>
-          <div class="agency-calc-table-heading" aria-hidden="true"><span>Já uso</span><span>Pedidos extras</span><span>Horas poupadas</span></div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-1" aria-label="Já uso Sites &amp; Google Maps">
-                <span>Sites &amp; Google Maps</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Sites &amp; Google Maps</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Sites &amp; Google Maps</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-2" aria-label="Já uso Aplicativos Android/iOS">
-                <span>Aplicativos Android/iOS</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Aplicativos Android/iOS</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Aplicativos Android/iOS</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-3" aria-label="Já uso Atendimento IA no WhatsApp">
-                <span>Atendimento IA no WhatsApp</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Atendimento IA no WhatsApp</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Atendimento IA no WhatsApp</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-4" aria-label="Já uso Automações">
-                <span>Automações</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Automações</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Automações</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-5" aria-label="Já uso E-mail marketing">
-                <span>E-mail marketing</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com E-mail marketing</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com E-mail marketing</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-6" aria-label="Já uso Gestão de tráfego">
-                <span>Gestão de tráfego</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Gestão de tráfego</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Gestão de tráfego</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-7" aria-label="Já uso Vídeos de marketing">
-                <span>Vídeos de marketing</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Vídeos de marketing</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Vídeos de marketing</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-8" aria-label="Já uso Visibilidade no Google e nas IAs">
-                <span>Visibilidade no Google e nas IAs</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Visibilidade no Google e nas IAs</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Visibilidade no Google e nas IAs</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-9" aria-label="Já uso CRM">
-                <span>CRM</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com CRM</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com CRM</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-            <div class="agency-calc-row" data-solucao>
-              <label class="agency-calc-check">
-                <input type="checkbox" name="uso-10" aria-label="Já uso Banco de dados e painéis">
-                <span>Banco de dados e painéis</span>
-              </label>
-              <label><span class="sr-only">Pedidos extras por mês com Banco de dados e painéis</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
-              <label><span class="sr-only">Horas poupadas por mês com Banco de dados e painéis</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
-            </div>
-        </fieldset>
-        <div class="agency-calc-side">
+        <div class="agency-calc-overview">
           <fieldset class="agency-calc-params">
             <legend>Seus números</legend>
-            <label>Pedidos que viram vendas (%)<input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0" name="conversao"></label>
-            <label>Lucro por venda (<span data-simbolo>R$</span>)<input type="number" min="0" max="1000000" step="any" inputmode="decimal" placeholder="0" name="lucro" data-valor></label>
-            <label>Valor da hora (<span data-simbolo>R$</span>)<input type="number" min="0" max="1000000" step="any" inputmode="decimal" placeholder="0" name="hora" data-valor></label>
-            <label>Investimento mensal (<span data-simbolo>R$</span>)<input type="number" min="0" max="1000000" step="any" inputmode="decimal" placeholder="0" name="custo" data-valor></label>
+            <div class="agency-calc-fields">
+              <label><span>Ticket médio (<span data-simbolo>R$</span>)</span><input type="number" min="0" max="1000000" step="any" inputmode="decimal" name="ticket" value="300" data-padrao="300|50|55"></label>
+              <label><span>Contatos por mês</span><input type="number" min="0" max="100000" inputmode="numeric" name="contatos" value="100"></label>
+              <label><span>Horas de tarefas repetitivas por semana</span><input type="number" min="0" max="168" step="any" inputmode="decimal" name="horas" value="8"></label>
+            </div>
           </fieldset>
           <div class="agency-calc-result" role="status" aria-atomic="true">
-            <p><span>Oportunidade sem as soluções</span><strong data-perda>R$ 0</strong><small>por mês</small></p>
-            <p><span>Ganho líquido se você implantar</span><strong data-ganho>R$ 0</strong><small>por mês</small></p>
+            <div><p>O que deixa passar hoje</p><strong data-vendas>6 vendas/mês</strong><small data-tarefas>8 h/mês em tarefas que poderiam ser poupadas</small></div>
+            <div><p>O que pode ganhar</p><strong data-receita>R$ 1.800/mês</strong><small data-tempo>8 h/mês de volta para a equipe</small></div>
           </div>
-          <p class="agency-calc-note" id="calc-note">Estimativa com seus números. Some lucro e tempo poupado sem repetir os mesmos pedidos ou horas. O ganho líquido desconta o investimento informado.</p>
-          <noscript><p>Ative o JavaScript para ver os resultados da estimativa.</p></noscript>
         </div>
+        <p class="agency-calc-note" id="calc-note">Estimativa ilustrativa com receita bruta antes dos custos e mês de 4 semanas. O total usa só a maior estimativa de cada grupo (atração, vendas e rotina) para evitar contar as mesmas vendas ou horas duas vezes.</p>
+        <fieldset class="agency-calc-options" aria-describedby="calc-note">
+          <legend>Marque o que você já usa</legend>
+          <p>Veja abaixo o que você pode recuperar com cada solução que falta.</p>
+          <div class="agency-calc-list">
+            <div class="agency-calc-option" data-grupo="atracao" data-taxa="2">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-1" aria-describedby="calc-premissa-1">
+                <span><span class="sr-only">Já uso </span>Sites &amp; Google Maps<span class="agency-calc-channel">Site que já recebe contatos</span></span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 600</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-1">Vendas extras equivalentes a 2% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="rotina" data-taxa="15">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-2" aria-describedby="calc-premissa-2">
+                <span><span class="sr-only">Já uso </span>Aplicativos e sistemas</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>4,8 h</strong><small data-unidade>a recuperar por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-2">Poupar 15% das horas repetitivas</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="vendas" data-taxa="3">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-3" aria-describedby="calc-premissa-3">
+                <span><span class="sr-only">Já uso </span>Atendimento no WhatsApp<span class="agency-calc-channel">WhatsApp com resposta rápida</span></span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 900</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-3">Vendas extras equivalentes a 3% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="rotina" data-taxa="25">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-4" aria-describedby="calc-premissa-4">
+                <span><span class="sr-only">Já uso </span>Automações</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>8 h</strong><small data-unidade>a recuperar por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-4">Poupar 25% das horas repetitivas</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="vendas" data-taxa="1">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-5" aria-describedby="calc-premissa-5">
+                <span><span class="sr-only">Já uso </span>E-mail marketing</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 300</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-5">Vendas extras equivalentes a 1% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="atracao" data-taxa="3">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-6" aria-describedby="calc-premissa-6">
+                <span><span class="sr-only">Já uso </span>Gestão de tráfego</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 900</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-6">Vendas extras equivalentes a 3% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="vendas" data-taxa="1">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-7" aria-describedby="calc-premissa-7">
+                <span><span class="sr-only">Já uso </span>Vídeos de marketing</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 300</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-7">Vendas extras equivalentes a 1% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="atracao" data-taxa="2">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-8" aria-describedby="calc-premissa-8">
+                <span><span class="sr-only">Já uso </span>Visibilidade no Google e nas IAs</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 600</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-8">Vendas extras equivalentes a 2% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="vendas" data-taxa="2">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-9" aria-describedby="calc-premissa-9">
+                <span><span class="sr-only">Já uso </span>CRM</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>R$ 600</strong><small data-unidade>brutos por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-9">Vendas extras equivalentes a 2% dos contatos</p>
+            </div>
+            <div class="agency-calc-option" data-grupo="rotina" data-taxa="10">
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-10" aria-describedby="calc-premissa-10">
+                <span><span class="sr-only">Já uso </span>Banco de dados e painéis</span>
+              </label>
+              <p class="agency-calc-estimate"><strong data-impacto>3,2 h</strong><small data-unidade>a recuperar por mês</small></p>
+              <p class="agency-calc-assumption" id="calc-premissa-10">Poupar 10% das horas repetitivas</p>
+            </div>
+          </div>
+        </fieldset>
+        <noscript><p>Ative o JavaScript para calcular com seus números. Os valores acima mostram o exemplo inicial.</p></noscript>
       </form>
     </div>
   </section>
@@ -1973,6 +1977,7 @@
     </div>
   </section>
   <!-- FOOTER RICO & ESTRUTURADO -->
+  </main>
 <!-- RODAPE:INICIO -->
   <footer class="bg-slate-900 text-slate-300 pt-16 pb-24 sm:pb-12 border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
