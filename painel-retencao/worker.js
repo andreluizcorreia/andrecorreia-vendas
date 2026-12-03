@@ -1,7 +1,12 @@
-/* Painel de retenção de vídeos — Worker Cloudflare + D1 (módulo vendável, franquia grátis).
+/* Painel de retenção de vídeos + aviso de visitas no Telegram — Worker Cloudflare + D1 (módulo vendável).
    Eventos anônimos em POST /e; painel com senha em GET /; dados em GET /api/dados.
-   A senha vive só no secret PAINEL_SENHA (wrangler secret put), nunca no código/Git. */
+   Avisos: 1 por visita (página, aparelho, cidade/país aproximados da Cloudflare, origem), alerta forte em
+   calculadora/WhatsApp, resumo diário 21h de Brasília (cron 0 0 * * *). Anti-spam: no máx. 1 msg/min,
+   o que passa disso junta em 1 mensagem. Robôs e visitas marcadas com ?sou-eu=1 não avisam.
+   Segredos (PAINEL_SENHA, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID) só como secrets do Worker.
+   Sem IP, nome ou telefone em lugar nenhum. */
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+const UA_ROBO = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|gtmetrix|uptimerobot|facebookexternalhit|whatsapp|telegrambot|preview|monitor/i;
 
 async function token(env) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PAINEL_SENHA || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -18,6 +23,64 @@ function json(obj, status) {
 }
 function html(corpo, status) {
   return new Response(corpo, { status: status || 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+function ehRobo(req) {
+  const ua = req.headers.get('User-Agent') || '';
+  if (UA_ROBO.test(ua)) return true;
+  const bm = req.cf && req.cf.botManagement;
+  if (bm && (bm.verifiedBot || (typeof bm.score === 'number' && bm.score < 30))) return true;
+  return false;
+}
+function diaBrasilia(ts) {
+  return new Date(ts - 3 * 3600 * 1000).toISOString().slice(0, 10);
+}
+async function enviarTelegram(env, texto) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return false;
+  const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: texto, disable_web_page_preview: true })
+  });
+  return r.ok;
+}
+function textoAviso(e, cf) {
+  const forte = e.tipo === 'calculadora' || e.tipo === 'clique_whatsapp';
+  const cab = forte ? '🔥 ALERTA: ' : '👀 Visita: ';
+  const onde = [cf && cf.city, cf && cf.country].filter(Boolean).join(', ') || 'local aproximado indisponível';
+  const origem = e.origem ? ' · origem: ' + String(e.origem).slice(0, 80) : '';
+  const pag = e.pagina ? ' · página: ' + String(e.pagina).slice(0, 60) : '';
+  return cab + (e.device === 'celular' ? 'celular' : 'computador') + ' · ' + onde + pag + origem +
+    (forte ? ' · ' + (e.tipo === 'calculadora' ? 'usou a calculadora' : 'clicou no WhatsApp') : '');
+}
+// Anti-spam: grava na fila e só envia se passou 1 min desde o último envio; o resto junta na próxima.
+async function enfileiraAviso(env, texto, agora) {
+  await env.DB.prepare('INSERT INTO fila (ts, texto) VALUES (?,?)').bind(agora, texto).run();
+  await flushFila(env, agora);
+}
+async function flushFila(env, agora) {
+  const meta = await env.DB.prepare("SELECT valor FROM meta WHERE chave='ultimo_aviso'").all();
+  const ultimo = meta.results && meta.results[0] ? +meta.results[0].valor : 0;
+  if (agora - ultimo < 60000) return;
+  const filas = await env.DB.prepare('SELECT id, texto FROM fila ORDER BY ts').all();
+  if (!filas.results || !filas.results.length) return;
+  const textos = filas.results.map(r => r.texto);
+  const msg = textos.length === 1 ? textos[0] : '📦 ' + textos.length + ' avisos no último minuto:\n' + textos.join('\n');
+  const ok = await enviarTelegram(env, msg);
+  if (ok) {
+    await env.DB.batch(filas.results.map(r => env.DB.prepare('DELETE FROM fila WHERE id=?').bind(r.id)));
+    await env.DB.prepare("INSERT INTO meta (chave, valor) VALUES ('ultimo_aviso', ?) ON CONFLICT(chave) DO UPDATE SET valor=excluded.valor").bind(String(agora)).run();
+  }
+}
+async function resumoDiario(env, agora) {
+  const dia = diaBrasilia(agora - 24 * 3600 * 1000);
+  const ini = Date.parse(dia + 'T03:00:00Z'), fim = ini + 24 * 3600 * 1000;
+  const vis = await env.DB.prepare("SELECT COUNT(*) AS n FROM eventos WHERE tipo='visita' AND ts>=? AND ts<?").bind(ini, fim).all();
+  const vids = await env.DB.prepare("SELECT video, COUNT(DISTINCT sid) AS n FROM eventos WHERE tipo='segundo' AND ts>=? AND ts<? GROUP BY video ORDER BY n DESC LIMIT 3").bind(ini, fim).all();
+  const calcs = await env.DB.prepare("SELECT COUNT(*) AS n FROM eventos WHERE tipo='calculadora' AND ts>=? AND ts<?").bind(ini, fim).all();
+  const whats = await env.DB.prepare("SELECT COUNT(*) AS n FROM eventos WHERE tipo='clique_whatsapp' AND ts>=? AND ts<?").bind(ini, fim).all();
+  const nvis = vis.results[0].n, ncal = calcs.results[0].n, nwa = whats.results[0].n;
+  const tops = (vids.results || []).map(r => r.video + ' (' + r.n + ')').join(', ') || 'nenhum';
+  await enviarTelegram(env, '📊 Resumo de ' + dia + ' (Brasília): ' + nvis + ' visitas · vídeos mais vistos: ' + tops + ' · calculadoras: ' + ncal + ' · cliques WhatsApp: ' + nwa);
 }
 
 const LOGIN = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de retenção</title>
@@ -59,12 +122,26 @@ export default {
       let corpo = null;
       try { corpo = await req.json(); } catch (e) { return new Response(null, { status: 204, headers: CORS }); }
       if (!corpo || !Array.isArray(corpo.eventos)) return new Response(null, { status: 204, headers: CORS });
-      const stmt = env.DB.prepare('INSERT INTO eventos (sid, video, segundo, tipo, device, dia, ts) VALUES (?,?,?,?,?,?,?)');
-      const lote = corpo.eventos.slice(0, 500).map(e => stmt.bind(
-        String(e.sid || '').slice(0, 40), String(e.video || '').slice(0, 40),
-        Math.max(0, Math.min(7200, e.segundo | 0)), String(e.tipo || '').slice(0, 20),
-        e.device === 'celular' ? 'celular' : 'computador',
-        new Date(e.ts || Date.now()).toISOString().slice(0, 10), e.ts || Date.now()));
+      const robo = ehRobo(req);
+      const cf = req.cf || {};
+      const agora = Date.now();
+      const stmt = env.DB.prepare('INSERT INTO eventos (sid, video, segundo, tipo, device, dia, ts, cidade, pais, origem, pagina) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+      const lote = [];
+      for (const e of corpo.eventos.slice(0, 500)) {
+        const tipo = String(e.tipo || '').slice(0, 20);
+        const dono = e.dono === 1 || e.dono === '1';
+        if (robo || dono) continue; // robôs e as visitas do André não avisam nem entram
+        lote.push(stmt.bind(
+          String(e.sid || '').slice(0, 40), String(e.video || '').slice(0, 40),
+          Math.max(0, Math.min(7200, e.segundo | 0)), tipo,
+          e.device === 'celular' ? 'celular' : 'computador',
+          diaBrasilia(e.ts || agora), e.ts || agora,
+          String(cf.city || '').slice(0, 60), String(cf.country || '').slice(0, 4),
+          String(e.origem || '').slice(0, 120), String(e.pagina || '').slice(0, 80)));
+        if (tipo === 'visita' || tipo === 'calculadora' || tipo === 'clique_whatsapp') {
+          await enfileiraAviso(env, textoAviso(e, cf), agora);
+        }
+      }
       if (lote.length) await env.DB.batch(lote);
       return new Response(null, { status: 204, headers: CORS });
     }
@@ -97,5 +174,10 @@ export default {
     }
     if (!(await autenticado(req, env))) return html(LOGIN);
     return html(PANEL);
+  },
+  async scheduled(event, env, ctx) {
+    const agora = Date.now();
+    if (event.cron === '0 0 * * *') ctx.waitUntil(resumoDiario(env, agora));
+    else ctx.waitUntil(flushFila(env, agora));
   }
 };

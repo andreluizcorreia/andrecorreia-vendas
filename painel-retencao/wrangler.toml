@@ -6,3 +6,7 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "imperio-retencao-db"
 database_id = "5e5e9715-f56d-4f48-829e-f95a13a479a6"
+
+[triggers]
+# flush do anti-spam a cada minuto; resumo diário 21h de Brasília = 00:00 UTC
+crons = ["* * * * *", "0 0 * * *"]

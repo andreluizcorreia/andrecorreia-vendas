@@ -10,9 +10,17 @@
     sessionStorage.setItem('ret_sid', sid);
   }
   var device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'celular' : 'computador';
+  // Visita do André: ?sou-eu=1 grava a marca no navegador; as seguintes não avisam no Telegram.
+  if (new URLSearchParams(location.search).get('sou-eu') === '1') localStorage.setItem('ret_dono', '1');
+  var dono = localStorage.getItem('ret_dono') === '1' ? 1 : 0;
   var fila = [];
   function envia(video, segundo, tipo) {
-    fila.push({ sid: sid, video: video, segundo: segundo | 0, tipo: tipo, device: device, ts: Date.now() });
+    fila.push({ sid: sid, video: video, segundo: segundo | 0, tipo: tipo, device: device, ts: Date.now(), dono: dono });
+  }
+  function origem() {
+    var p = new URLSearchParams(location.search);
+    var utm = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return p.get(k); }).filter(Boolean).join('/');
+    return utm || document.referrer || '';
   }
   function flush(beacon) {
     if (!fila.length) return;
@@ -23,6 +31,12 @@
   setInterval(flush, 5000);
   window.addEventListener('pagehide', function () { flush(true); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) flush(true); });
+
+  // Uma mensagem de visita por sessão: página, aparelho e origem (a cidade/país vêm da Cloudflare no Worker).
+  envia('visita', 0, 'visita');
+  fila[fila.length - 1].pagina = location.pathname;
+  fila[fila.length - 1].origem = origem();
+  flush();
 
   // Aviso de privacidade (LGPD/RGPD): medição anônima de audiência, sem cookies de rastreio.
   if (!localStorage.getItem('ret_aviso')) {
@@ -41,6 +55,7 @@
   }
 
   window.RetencaoVideos = {
+    evento: function (video, segundo, tipo) { envia(video, segundo, tipo); },
     iniciar: function (blocos, estado) {
       blocos.forEach(function (b, i) {
         var v = b.querySelector('video');
