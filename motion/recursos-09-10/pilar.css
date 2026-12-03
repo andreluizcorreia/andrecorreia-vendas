@@ -1,0 +1,29 @@
+
+/* O mesmo sistema tipográfico e de cor do piloto 009, com folga para o texto de cada serviço. */
+.hook .hero-copy{top:192px;width:885px}
+.hook h1{font-size:109px}
+.problem .hero-copy,.solution .hero-copy{width:760px}
+.solution .hero-copy h2{font-size:99px}
+.walk-copy{left:1195px;width:594px}
+.walk-copy h2{font-size:79px}
+.screen .field{font-size:23px}
+.screen .service-bar{font-size:25px}
+.screen .portfolio-photo{height:285px}
+.phone-image{background:#c6e4d7}
+.receipt{top:208px;min-height:462px}
+.receipt h3{font-size:61px}
+.receipt>div:last-child strong{font-size:25px}
+.outcome .hero-copy h2{font-size:99px}
+.closing h2{font-size:113px}
+.demo[data-pilar="8"] #portfolio h3{font-size:57px}
+
+/* A máscara só pode revelar a cena atual. Subtelas não reaparecem fora dela. */
+.scene:not(.live){display:none}
+
+.pipeline-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;min-height:145px;margin-top:12px}
+.pipeline-demo span{display:grid;gap:8px;align-content:center;padding:16px 14px;border:1px solid #b8d5c6;border-radius:12px;background:#dcefe5;color:#165542;font-size:19px}
+.pipeline-demo strong{font-size:27px;color:#0d3529}
+.pipeline-demo small{font-size:15px;line-height:1.2;color:#245645}
+.demo #portfolio h3{font-size:50px}
+.screen .retention-chart{width:100%;height:265px}
+.demo[data-pilar="10"] #portfolio h3{font-size:47px}

@@ -18,14 +18,44 @@
   <!-- RASTREAMENTO OFICIAL: GTM, PIXELS & ANALYTICS  -->
   <!-- ============================================== -->
   
+  <link rel="preload" href="assets/fontes/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tw.css">
   <script src="assets/terceiros.js" defer></script>
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: optional;
+      src: url(assets/fontes/plus-jakarta-sans-cyrillic-ext.woff2) format('woff2');
+      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: optional;
+      src: url(assets/fontes/plus-jakarta-sans-vietnamese.woff2) format('woff2');
+      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: optional;
+      src: url(assets/fontes/plus-jakarta-sans-latin-ext.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: optional;
+      src: url(assets/fontes/plus-jakarta-sans-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     
     /* Gradiente sutil de fundo para dar profundidade sem perder a elegância do branco */
@@ -228,6 +258,9 @@
        para o texto ao lado continuar legível. Sem exceção de prefers-reduced-motion (decisão do André). */
     .pilar-media { aspect-ratio: 16 / 9; transition: box-shadow .35s ease, transform .35s ease; }
     .pilar-bloco { transition: box-shadow .35s ease; }
+    .pilar-bar { transition: opacity .4s ease; }
+    .pilar-media.ctrl-oculto .pilar-bar:not(:focus-within) { opacity: 0; pointer-events: none; }
+    .pilar-media.ctrl-oculto { cursor: none; }
     .pilar-media.foco-video { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
     .pilar-bloco.foco-bloco { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
     .pilar-bloco.foco-bloco .pilar-media { transform: scale(1.02); }
@@ -897,7 +930,7 @@
             </div>
           </div>
         </article>
-        <!-- BLOCO 9 · CRM & BANCO DE DADOS (novo, sem vídeo por enquanto) -->
+        <!-- BLOCO 9 · CRM -->
         <article id="solucao-9" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
@@ -924,11 +957,18 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <img src="posts/solucao-09-crm.webp" alt="Capa ilustrativa da solução CRM e Banco de dados" class="w-full h-full object-cover">
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-09-crm-4k-v2.mp4" poster="posts/solucao-09-crm-poster.webp" title="Vídeo — CRM" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
+              <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
+                <button type="button" class="pilar-playpause flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-extrabold text-white shadow-md" aria-label="Pausar vídeo">❚❚</button>
+                <input type="range" class="pilar-seek h-11 min-w-0 flex-1 cursor-pointer accent-emerald-500" min="0" max="100" step="0.1" value="0" aria-label="Progresso do vídeo (arraste para avançar)">
+                <button type="button" class="pilar-full flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-800/80 text-lg text-white" aria-label="Tela cheia">⛶</button>
+              </div>
             </div>
           </div>
         </article>
-        <!-- BLOCO 10 · BANCO DE DADOS & PAINÉIS (novo, sem vídeo por enquanto) -->
+        <!-- BLOCO 10 · BANCO DE DADOS & PAINÉIS -->
         <article id="solucao-10" class="pilar-bloco grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
             <div class="flex items-center gap-3 mb-5">
@@ -955,7 +995,14 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <img src="posts/solucao-10-dados.webp" alt="Capa ilustrativa da solução Banco de dados e Painéis" class="w-full h-full object-cover">
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-10-dados-4k-v2.mp4" poster="posts/solucao-10-dados-poster.webp" title="Vídeo — Banco de dados &amp; Painéis" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
+              <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
+              <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
+                <button type="button" class="pilar-playpause flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-extrabold text-white shadow-md" aria-label="Pausar vídeo">❚❚</button>
+                <input type="range" class="pilar-seek h-11 min-w-0 flex-1 cursor-pointer accent-emerald-500" min="0" max="100" step="0.1" value="0" aria-label="Progresso do vídeo (arraste para avançar)">
+                <button type="button" class="pilar-full flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-800/80 text-lg text-white" aria-label="Tela cheia">⛶</button>
+              </div>
             </div>
           </div>
         </article>
@@ -2408,6 +2455,7 @@
       function tocar(b) {
         var v = mediaDe(b);
         if (!v || estado.get(b).terminou || estado.get(b).pausado || telaCheia && ativo !== b) return;
+        prepararVideo(v);
         blocos.forEach(function (o) { if (o !== b) pausar(o); });
         v.muted = !somLiberado;
         var p = v.play();
@@ -2424,19 +2472,40 @@
         document.addEventListener(ev, liberarSom, { capture: true, passive: true });
       });
 
-      // Carrega só o vídeo que está chegando; a capa (poster) evita quadro preto.
+      function prepararVideo(v) {
+        if (!v || !v.hasAttribute('data-src')) return;
+        v.preload = 'auto';
+        v.src = v.getAttribute('data-src');
+        v.removeAttribute('data-src');
+      }
       var carregador = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
-          var v = e.target.querySelector('video[data-src]');
-          if (v) {
-            v.src = v.getAttribute('data-src');
-            v.removeAttribute('data-src');
-            v.preload = 'metadata';
-          }
+          prepararVideo(mediaDe(e.target));
           carregador.unobserve(e.target);
         });
-      }, { rootMargin: '400px' });
+      }, { rootMargin: '1200px' });
+      // Antecipar mídia ao rolar evita competir com o conteúdo inicial.
+      function iniciarPreCarga() {
+        if (window.scrollY === 0) return;
+        window.removeEventListener('scroll', iniciarPreCarga);
+        blocos.forEach(function (b) { carregador.observe(b); });
+      }
+      window.addEventListener('scroll', iniciarPreCarga, { passive: true });
+      iniciarPreCarga();
+      function preCarregarProximo(b) {
+        var prox = blocos[blocos.indexOf(b) + 1];
+        if (prox) prepararVideo(mediaDe(prox));
+      }
+      // Controles somem 3 s depois que o vídeo começa; um toque no vídeo traz de volta por 3 s.
+      var timersCtrl = new Map();
+      function mostrarCtrl(b) {
+        var m = b.querySelector('.pilar-media'), v = mediaDe(b);
+        if (!m) return;
+        m.classList.remove('ctrl-oculto');
+        clearTimeout(timersCtrl.get(b));
+        if (v && !v.paused && !v.ended) timersCtrl.set(b, setTimeout(function () { m.classList.add('ctrl-oculto'); }, 3000));
+      }
 
       // Só o bloco mais visível (>= 50%) toca; os outros pausam. Em tela cheia, não interfere.
       var visibilidade = new Map();
@@ -2474,7 +2543,7 @@
             if (f > forca) { forca = f; alvo = b; }
           });
         }
-        var base = desktop.matches ? 0.55 : 0.75;
+        var base = desktop.matches ? 0.75 : 0.88;
         blocos.forEach(function (b) {
           var m = b.querySelector('.pilar-media');
           var eAlvo = b === alvo && forca > 0.05;
@@ -2497,7 +2566,6 @@
       requestAnimationFrame(pintaFoco);
 
       blocos.forEach(function (b) {
-        carregador.observe(b);
         observador.observe(b);
         var v = mediaDe(b);
         if (!v) return;
@@ -2508,18 +2576,22 @@
           st.terminou = true;
           if (replay) replay.classList.remove('hidden');
           document.body.classList.remove('video-na-tela');
+          mostrarCtrl(b);
           atualizaBarra(b);
         });
         if (replay) replay.addEventListener('click', function () { tocarPelaPessoa(b); });
         v.addEventListener('play', function () {
           ativo = b;
+          preCarregarProximo(b);
           blocos.forEach(function (o) { if (o !== b) pausar(o); });
           atualizaMudo();
           atualizaBarra(b);
         });
+        v.addEventListener('playing', function () { mostrarCtrl(b); });
         v.addEventListener('pause', function () {
           if (!v.__autoPause && !v.ended) st.pausado = true;
           v.__autoPause = false;
+          mostrarCtrl(b);
           atualizaMudo();
           atualizaBarra(b);
         });
@@ -2528,7 +2600,18 @@
         var seek = b.querySelector('.pilar-seek');
         var full = b.querySelector('.pilar-full');
         if (pp) pp.addEventListener('click', function () { if (v.paused) tocarPelaPessoa(b); else v.pause(); });
-        v.addEventListener('click', function () { if (v.paused) tocarPelaPessoa(b); else v.pause(); });
+        v.addEventListener('click', function () {
+          var md = b.querySelector('.pilar-media');
+          if (md && md.classList.contains('ctrl-oculto')) { mostrarCtrl(b); return; }
+          if (v.paused) tocarPelaPessoa(b); else v.pause();
+        });
+        var mdia = b.querySelector('.pilar-media');
+        if (mdia) {
+          mdia.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'mouse') mostrarCtrl(b);
+          }, { passive: true });
+          mdia.addEventListener('pointerdown', function (e) { if (e.target !== v) mostrarCtrl(b); }, { passive: true });
+        }
         v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
         if (seek) {
           seek.addEventListener('input', function () {
