@@ -311,7 +311,7 @@
         { "@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": { "@type": "Answer", "text": "Suporte pelo WhatsApp em horário comercial. Correções de defeito entram no combinado; melhorias e evoluções são orçadas à parte ou incluídas no plano mensal." } },
         { "@type": "Question", "name": "Meus dados e os dos meus clientes ficam seguros?", "acceptedAnswer": { "@type": "Answer", "text": "Acesso restrito a você e à sua equipe. Não vendemos nem compartilhamos dados. A medição de audiência do site é anônima, conforme LGPD e RGPD." } },
         { "@type": "Question", "name": "Vocês atendem Brasil e Portugal?", "acceptedAnswer": { "@type": "Answer", "text": "Sim — Brasil primeiro, Portugal em segundo. Trabalho remoto, com reuniões por vídeo e entregas acompanhadas de perto." } },
-        { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "Cada solução tem 3 níveis (Simples, Intermediário, Completo) com preço “a partir de” em R$ e em € — por exemplo, site a partir de R$ 597 e atendimento IA a partir de R$ 497 + R$ 147/mês. Os primeiros clientes (fundadores) têm −25% em troca de depoimento e caso real. Fale conosco pelo WhatsApp para uma proposta com o escopo fechado." } },
+        { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "Cada solução tem 3 níveis (Simples, Intermediário, Completo) com preço “a partir de” em R$ e em € — por exemplo, site a partir de R$ 597 e atendimento IA a partir de R$ 497 + R$ 147/mês. Fale conosco pelo WhatsApp para uma proposta com o escopo fechado." } },
         { "@type": "Question", "name": "Preciso entender de tecnologia?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Cuidamos da parte técnica e explicamos tudo em linguagem simples, com exemplos do seu dia a dia." } },
         { "@type": "Question", "name": "Posso contratar só uma solução?", "acceptedAnswer": { "@type": "Answer", "text": "Pode. Cada solução funciona sozinha e se integra às outras quando você quiser crescer." } }
       ]
@@ -490,28 +490,11 @@
           </a>
         </div>
 
-        <!-- CAIXA DE CAPTURA RÁPIDA (DEMONSTRAÇÃO POR E-MAIL COM BREVO) -->
-        <div class="mt-8 max-w-xl mx-auto bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-emerald-200/80 shadow-lg shadow-emerald-500/5">
-          <div class="text-center mb-3">
-            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-0.5">
-              ⚡ Prefere ver primeiro? Receba uma demonstração em vídeo
-            </p>
-            <p class="text-xs text-slate-500">
-              Vídeo de 60 segundos mostrando o Atendente de IA respondendo clientes no seu nicho.
-            </p>
-          </div>
-          <form id="lead-captura-form" class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="lead-name" placeholder="Seu nome ou empresa" required
-                   class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-slate-50/70" />
-            <input type="email" id="lead-email" placeholder="seu@email.com" required
-                   class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-slate-50/70" />
-            <button type="submit" id="lead-submit-btn"
-                    class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition-all shadow-sm whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer">
-              <span>Receber Vídeo</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </form>
-          <div id="lead-status-msg" class="hidden text-center text-xs font-semibold mt-2.5"></div>
+        <!-- DEMONSTRAÇÃO AO VIVO PELO WHATSAPP (troca da antiga caixa de e-mail, 03/12) -->
+        <div class="mt-8 max-w-xl mx-auto bg-white/90 p-4 sm:p-5 rounded-2xl border border-emerald-200/80 shadow-lg shadow-emerald-500/5 text-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">⚡ Prefere ver primeiro?</p>
+          <p class="text-sm text-slate-600 mb-3">Montamos uma demonstração com o nome do seu negócio e você testa pelo WhatsApp, antes de pagar qualquer coisa.</p>
+          <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9!%20Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20com%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-sm font-bold">Quero ver a demonstração com o meu negócio →</a>
         </div>
 
         <!-- GARANTIAS / DESTAQUES RÁPIDOS -->
@@ -2044,7 +2027,7 @@
         <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">E se eu precisar de ajuda depois?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Suporte pelo WhatsApp em horário comercial. Correções de defeito entram no combinado; melhorias e evoluções são orçadas à parte ou incluídas no plano mensal.</p></details>
         <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Meus dados e os dos meus clientes ficam seguros?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Acesso restrito a você e à sua equipe. Não vendemos nem compartilhamos dados. A medição de audiência do site é anônima, conforme LGPD e RGPD.</p></details>
         <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Vocês atendem Brasil e Portugal?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Sim — Brasil primeiro, Portugal em segundo. Trabalho remoto, com reuniões por vídeo e entregas acompanhadas de perto.</p></details>
-        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Quanto custa?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Cada solução tem 3 níveis (Simples, Intermediário, Completo) com preço “a partir de” em R$ e em € — por exemplo, site a partir de R$ 597 e atendimento IA a partir de R$ 497 + R$ 147/mês. Os primeiros clientes (fundadores) têm −25% em troca de depoimento e caso real. Fale conosco pelo WhatsApp para uma proposta com o escopo fechado.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Quanto custa?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Cada solução tem 3 níveis (Simples, Intermediário, Completo) com preço “a partir de” em R$ e em € — por exemplo, site a partir de R$ 597 e atendimento IA a partir de R$ 497 + R$ 147/mês. Fale conosco pelo WhatsApp para uma proposta com o escopo fechado.</p></details>
         <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Preciso entender de tecnologia?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Não. Cuidamos da parte técnica e explicamos tudo em linguagem simples, com exemplos do seu dia a dia.</p></details>
         <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Posso contratar só uma solução?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Pode. Cada solução funciona sozinha e se integra às outras quando você quiser crescer.</p></details>
       </div>
@@ -2053,14 +2036,6 @@
 
 
   <!-- LUGARES RESERVADOS — escondidos até decisão do André (adendo 1 openbot-020). Não publicar sem OK. -->
-
-  <section id="fundador" class="py-16 bg-emerald-50 border-b border-emerald-100" aria-label="Cliente fundador">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Cliente fundador: −25% nos primeiros clientes</h2>
-      <p class="text-sm text-slate-700 mb-4">Os primeiros 3 a 5 clientes de cada solução pagam <strong>25% a menos</strong> no nível Simples (nas soluções só mensais, nos primeiros 6 meses). Em troca: um depoimento em vídeo e um caso real com números, com autorização de uso. É assim que construímos prova real, sem inventar resultado.</p>
-      <p class="text-sm text-slate-700"><strong>Pacote de entrada "Presença Local"</strong> (site 1 página + CRM + WhatsApp FAQ): <strong>R$ 1.297 + R$ 197/mês</strong> no Brasil · <strong>€ 695 + € 129/mês</strong> em Portugal. Fundador: R$ 972 + R$ 148/mês por 6 meses · € 521 + € 97/mês.</p>
-    </div>
-  </section>
 
   <section id="garantia" class="py-16 bg-white border-b border-slate-200/80" aria-label="Garantia">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
