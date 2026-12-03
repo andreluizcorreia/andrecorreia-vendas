@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/imperio-chat.css">
   <script src="/assets/site.js" defer></script>
   <script src="/imperio-chat.js" defer></script>
+  <script src="/assets/moeda.js" defer></script>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 <!-- TOPO:INICIO -->
@@ -21,7 +22,13 @@
       <span>Vagas abertas para novos projetos no Brasil e em Portugal</span>
     </span>
     <span class="hidden sm:inline text-slate-500">•</span>
-    <span>Entrega em até 48h</span>
+    <span>Você vê funcionando antes de pagar</span>
+    <span class="text-slate-500">•</span>
+    <label class="inline-flex items-center gap-1"><span class="sr-only">Moeda dos preços</span>
+      <select data-moeda-sel class="bg-slate-800 text-white text-xs rounded-md border border-slate-600 px-1.5 py-0.5 cursor-pointer" aria-label="Moeda dos preços">
+        <option value="BRL">🇧🇷 R$</option><option value="EUR">🇵🇹 €</option><option value="USD">🇺🇸 US$</option>
+      </select>
+    </label>
   </div>
 
   <!-- NAVEGAÇÃO -->
@@ -173,7 +180,7 @@
               <input type="number" name="horas_num" min="1" max="80" step="1" value="10" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Horas por semana em planilha/retrabalho (digitar)">
             </span>
           </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (<span data-simbolo>R$</span>)
             <span class="flex items-center gap-3">
               <input type="range" name="custo" min="10" max="300" step="5" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Custo da hora de quem faz (R$) (arraste)">
               <input type="number" name="custo_num" min="10" max="300" step="5" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Custo da hora de quem faz (R$) (digitar)">
@@ -189,7 +196,7 @@
   <script>
     (function () {
       var form = document.getElementById('calc-sol'), saida = document.getElementById('calc-resultado');
-      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      var fmt = { format: function (n) { return window.Moeda ? Moeda.fmt(n) : 'R$ ' + Math.round(n).toLocaleString('pt-BR'); } };
       function calc() {
         var d = new FormData(form);
         var perda = (+d.get('horas')) * 4.33 * (+d.get('custo'));
@@ -240,9 +247,9 @@
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Preços: 3 níveis, sem surpresa</h2>
       <p class="text-sm text-slate-600 mb-6">Valores "a partir de". O escopo de cada nível é fechado por escrito antes de começar.</p>
       <div class="grid md:grid-cols-3 gap-4">
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 2.997</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 1.495</p><p class="text-sm text-slate-600">1 sistema simples (agendamento, pedidos ou cadastro)</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 5.997</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 3.995</p><p class="text-sm text-slate-600">aplicação web ou app com login, painel e área do cliente</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 12.000</p><p class="text-xs text-slate-500 mb-2">Portugal: a partir de € 8.000</p><p class="text-sm text-slate-600">sistema sob medida, integrado aos seus outros sistemas</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="5997|997|1097">R$ 5.997</span></p><p class="text-sm text-slate-600">1 sistema simples (agendamento, pedidos ou cadastro)</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="11997|1997|2197">R$ 11.997</span></p><p class="text-sm text-slate-600">aplicação web ou app com login, painel e área do cliente</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="23997|3997|4397">R$ 23.997</span></p><p class="text-sm text-slate-600">sistema sob medida, integrado aos seus outros sistemas</p></div>
       </div>
       <p class="text-sm text-slate-700 mt-4"><strong>Mensalidade:</strong> Hospedagem e licenças ficam no seu nome e são pagas direto por você; manutenção é combinada na proposta.</p>
     </div>

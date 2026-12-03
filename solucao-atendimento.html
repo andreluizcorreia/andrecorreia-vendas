@@ -34,9 +34,9 @@
     "provider": { "@type": "ProfessionalService", "name": "André Correia — Soluções Digitais & IA", "url": "https://agencia.andrecorreia01.com.br/" },
     "areaServed": [{ "@type": "Country", "name": "Brasil" }, { "@type": "Country", "name": "Portugal" }],
     "offers": [
-      { "@type": "Offer", "name": "Simples", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "BRL", "minPrice": 497 } },
-      { "@type": "Offer", "name": "Intermediário", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "BRL", "minPrice": 997 } },
-      { "@type": "Offer", "name": "Completo", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "BRL", "minPrice": 1997 } }
+      { "@type": "Offer", "name": "Simples", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "BRL", "minPrice": 1197 } },
+      { "@type": "Offer", "name": "Intermediário", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "BRL", "minPrice": 1797 } },
+      { "@type": "Offer", "name": "Completo", "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "BRL", "minPrice": 4197 } }
     ]
   }
   </script>
@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="/imperio-chat.css">
   <script src="/assets/site.js" defer></script>
   <script src="/imperio-chat.js" defer></script>
+  <script src="/assets/moeda.js" defer></script>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 <!-- TOPO:INICIO -->
@@ -54,7 +55,13 @@
       <span>Vagas abertas para novos projetos no Brasil e em Portugal</span>
     </span>
     <span class="hidden sm:inline text-slate-500">•</span>
-    <span>Entrega em até 48h</span>
+    <span>Você vê funcionando antes de pagar</span>
+    <span class="text-slate-500">•</span>
+    <label class="inline-flex items-center gap-1"><span class="sr-only">Moeda dos preços</span>
+      <select data-moeda-sel class="bg-slate-800 text-white text-xs rounded-md border border-slate-600 px-1.5 py-0.5 cursor-pointer" aria-label="Moeda dos preços">
+        <option value="BRL">🇧🇷 R$</option><option value="EUR">🇵🇹 €</option><option value="USD">🇺🇸 US$</option>
+      </select>
+    </label>
   </div>
 
   <!-- NAVEGAÇÃO -->
@@ -390,7 +397,7 @@
       <div class="rolar"><table class="tabela bg-white">
         <thead><tr><th>Critério</th><th>Fazer sozinho (WhatsApp Business + respostas rápidas)</th><th>Freelancer ou robô de menu ("digite 1, 2, 3")</th><th>Nossa agência</th></tr></thead>
         <tbody>
-          <tr><td>Custo inicial</td><td>Zero</td><td>Baixo a médio</td><td>A partir de R$ 497 (€ 490)</td></tr>
+          <tr><td>Custo inicial</td><td>Zero</td><td>Baixo a médio</td><td>A partir de <span data-p="1197|197|217">R$ 1.197</span></td></tr>
           <tr><td>Fora do horário</td><td>Só mensagem de ausência</td><td>Sim, preso ao menu</td><td>Sim, entendendo a pergunta</td></tr>
           <tr><td>Entende pergunta livre</td><td>Não, você responde</td><td>Não, o cliente escolhe números</td><td>Sim</td></tr>
           <tr><td>Agenda sozinho</td><td>Não</td><td>Às vezes, com limites</td><td>Sim, ligado à sua agenda</td></tr>
@@ -486,7 +493,7 @@
               <input type="number" name="fecham_num" min="0" max="10" step="0.5" value="3" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="De cada 10, quantos fecham (digitar)">
             </span>
           </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Quanto vale, em média, um cliente (R$)
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Quanto vale, em média, um cliente (<span data-simbolo>R$</span>)
             <span class="flex items-center gap-3">
               <input type="range" name="valor" min="10" max="5000" step="10" value="150" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Valor médio de um cliente (arraste)">
               <input type="number" name="valor_num" min="10" max="5000" step="10" value="150" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Valor médio de um cliente (digitar)">
@@ -496,13 +503,13 @@
         </form>
         <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4"></div>
       </div>
-      <p class="text-[11px] text-slate-500 mt-4">Estimativa feita com os números que você informou, não promessa de resultado. 4,33 semanas por mês (média do calendário). Mensalidade comparada: plano Simples (R$ 147/mês).</p>
+      <p class="text-[11px] text-slate-500 mt-4">Estimativa feita com os números que você informou, não promessa de resultado. 4,33 semanas por mês (média do calendário). Mensalidade comparada: plano Simples (<span data-p="297|49|54">R$ 297</span>/mês).</p>
     </div>
   </section>
   <script>
     (function () {
       var form = document.getElementById('calc-sol'), saida = document.getElementById('calc-resultado');
-      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      var fmt = { format: function (n) { return window.Moeda ? Moeda.fmt(n) : 'R$ ' + Math.round(n).toLocaleString('pt-BR'); } };
       var usou = false;
       function calc() {
         var d = new FormData(form);
@@ -510,11 +517,11 @@
         var clientes = escapam * ((+d.get('fecham')) / 10);
         var perda = clientes * (+d.get('valor'));
         if (!isFinite(perda) || perda < 0) return;
-        var vezes = perda / 147;
+        var vezes = perda / (window.Moeda ? Moeda.conv(147) : 297);
         saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
           '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
           '<ul class="text-sm text-slate-300 grid gap-1"><li>• ' + Math.round(escapam) + ' contatos por mês sem resposta rápida</li>' +
-          '<li>• cerca de ' + clientes.toFixed(1) + ' clientes que poderiam ter fechado</li>' +
+          '<li>• cerca de ' + clientes.toFixed(1).replace('.', ',') + ' clientes que poderiam ter fechado</li>' +
           '<li>• ' + (vezes >= 1 ? 'isso é ' + vezes.toFixed(1).replace('.', ',') + ' vezes a mensalidade do plano Simples' : 'menos que a mensalidade do plano Simples: talvez você ainda não precise da IA') + '</li></ul>' +
           '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero minha demonstração no WhatsApp →</a>' +
           '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
@@ -538,9 +545,9 @@
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Preços: 3 níveis, sem surpresa</h2>
       <p class="text-sm text-slate-600 mb-6">O primeiro valor é a implantação (paga uma vez). O segundo é a mensalidade: IA funcionando, suporte e atualização das suas informações.</p>
       <div class="grid md:grid-cols-3 gap-4">
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de R$ 497</p><p class="font-bold text-slate-700">+ R$ 147/mês</p><p class="text-xs text-slate-500 mb-2">Portugal: € 490 + € 129/mês</p><p class="text-sm text-slate-600">IA no WhatsApp, respostas às perguntas frequentes. Sem limite de conversas: o consumo é pago à parte, a preço de custo.</p></div>
-        <div class="p-5 rounded-2xl bg-white border-2 border-emerald-600 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">R$ 997</p><p class="font-bold text-slate-700">+ R$ 297/mês</p><p class="text-xs text-slate-500 mb-2">Portugal: € 990 + € 179/mês</p><p class="text-sm text-slate-600">Tudo do Simples + 3 canais (WhatsApp, Instagram e Facebook) + transferência para um atendente.</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">R$ 1.997</p><p class="font-bold text-slate-700">+ R$ 597/mês</p><p class="text-xs text-slate-500 mb-2">Portugal: € 1.790 + € 349/mês</p><p class="text-sm text-slate-600">Tudo do Intermediário + atendente de voz no telefone. Minutos de voz pagos à parte, a preço de custo.</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="1197|197|217">R$ 1.197</span></p><p class="font-bold text-slate-700">+ <span data-p="297|49|54">R$ 297</span>/mês</p><p class="text-sm text-slate-600">IA no WhatsApp, respostas às perguntas frequentes. Sem limite de conversas: o consumo é pago à parte, a preço de custo.</p></div>
+        <div class="p-5 rounded-2xl bg-white border-2 border-emerald-600 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700"><span data-p="1797|297|327">R$ 1.797</span></p><p class="font-bold text-slate-700">+ <span data-p="597|99|109">R$ 597</span>/mês</p><p class="text-sm text-slate-600">Tudo do Simples + 3 canais (WhatsApp, Instagram e Facebook) + transferência para um atendente.</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700"><span data-p="4197|697|767">R$ 4.197</span></p><p class="font-bold text-slate-700">+ <span data-p="1197|197|217">R$ 1.197</span>/mês</p><p class="text-sm text-slate-600">Tudo do Intermediário + atendente de voz no telefone. Minutos de voz pagos à parte, a preço de custo.</p></div>
       </div>
     </div>
   </section>

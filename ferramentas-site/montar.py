@@ -78,6 +78,8 @@ def montar():
         t = re.sub(r"<!-- RODAPE:INICIO -->.*?<!-- RODAPE:FIM -->", lambda m: "<!-- RODAPE:INICIO -->\n" + rod + "<!-- RODAPE:FIM -->", t, flags=re.S)
         if "/assets/site.js" not in t:
             t = t.replace("</head>", CABECA + "</head>", 1)
+        if "/assets/moeda.js" not in t:
+            t = t.replace("</head>", '  <script src="/assets/moeda.js" defer></script>\n</head>', 1)
         if "painel-retencao/retencao.js" not in t:
             t = t.replace("</body>", '  <script>window.RETENCAO_URL = "https://imperio-retencao.andreluizlimacorreia.workers.dev";</script>\n  <script src="painel-retencao/retencao.js" defer></script>\n</body>', 1)
         assert t.count("<header") == 1 and t.count("<footer") == 1, (nome, t.count("<header"), t.count("<footer"))
