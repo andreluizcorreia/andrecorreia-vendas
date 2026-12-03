@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calculadoras — quanto você perde hoje | André Correia</title>
-  <meta name="description" content="9 calculadoras com os números do seu negócio: WhatsApp, sites, atendimento, automações, e-mail, anúncios, vídeos, Google e CRM. Estimativas marcadas, nenhuma média inventada.">
+  <meta name="description" content="10 calculadoras com os números do seu negócio: WhatsApp, sites, atendimento, automações, e-mail, anúncios, vídeos, Google, CRM e Banco de dados. Estimativas marcadas, nenhuma média inventada.">
   <link rel="canonical" href="https://agencia.andrecorreia01.com.br/calculadoras.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Cpath d='M10 22l6-12 6 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/tw.css">
@@ -16,7 +16,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
       <a href="index.html" class="font-extrabold text-slate-900">André Correia<span class="text-emerald-600">.</span></a>
       <nav class="flex items-center gap-4 text-sm font-semibold text-slate-600" aria-label="Principal">
-        <a href="index.html#solucoes" class="hover:text-emerald-700">As 9 Soluções</a>
+        <a href="index.html#solucoes" class="hover:text-emerald-700">As 10 Soluções</a>
         <a href="index.html#faq" class="hover:text-emerald-700">FAQ</a>
         <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9!" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-emerald-700 text-white font-bold">WhatsApp</a>
       </nav>
@@ -35,7 +35,8 @@
         <a href="#calc-6" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">6. Anúncios & Rastreamento</a>
         <a href="#calc-7" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">7. Vídeos + Retenção</a>
         <a href="#calc-8" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">8. Google & IAs</a>
-        <a href="#calc-9" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">9. CRM & Banco de dados</a>
+        <a href="#calc-9" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">9. CRM</a>
+        <a href="#calc-10" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-emerald-50">10. Dados & Painéis</a>
       </div>
     </div>
   </section>
@@ -450,6 +451,56 @@
     })();
   </script>
       <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-crm.html">Ver a solução completa →</a></p>
+<section id="calc-10" class="py-16 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">10. Quanto você perde hoje: Banco de dados & Painéis</h2>
+      <p class="text-slate-600 text-sm mb-8">Horas montando relatório à mão + decisões tomadas sem número. Digite os números do seu negócio.</p>
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <form id="calc-form-10" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana montando relatório à mão
+            <input required min="0" step="any" type="number" name="horas" placeholder="ex.: 6" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem monta (R$)
+            <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Decisões de negócio por mês
+            <input required min="0" step="any" type="number" name="decisoes" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">% delas tomadas sem número (sua estimativa)
+            <input required min="0" step="any" type="number" name="semnumero" placeholder="ex.: 50" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo médio de uma decisão errada (R$)
+            <input required min="0" step="any" type="number" name="erro" placeholder="ex.: 500" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm">Calcular minha perda</button>
+        </form>
+        <div id="calc-res-10" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
+          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
+          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">4,33 semanas/mês (média do calendário). Horas, decisões e custos são seus; o % sem número é a sua estimativa (sem fonte pública para o seu nicho).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var form = document.getElementById('calc-form-10'), saida = document.getElementById('calc-res-10');
+      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        var perda = (+d.get('horas')) * 4.33 * (+d.get('custo')) + (+d.get('decisoes')) * ((+d.get('semnumero'))/100) * (+d.get('erro'));
+        if (!isFinite(perda) || perda < 0) return;
+        saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
+          '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
+          '<a id="calc-wa-10" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+        var msg = 'Olá André! Calculei na página Banco de dados & Painéis: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+        document.getElementById('calc-wa-10').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-dados', 0, 'calculadora');
+      });
+    })();
+  </script>
+      <p class="text-sm mt-4"><a class="text-blue-600 font-bold underline underline-offset-4" href="solucao-dados.html">Ver a solução completa →</a></p>
   <footer class="py-10 bg-slate-900 text-slate-300 text-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
       <span>André Correia — Soluções Digitais & IA · Brasil e Portugal</span>
