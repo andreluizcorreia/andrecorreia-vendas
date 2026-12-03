@@ -2507,9 +2507,17 @@
             var pedido = { midia: m, caixa: m.getBoundingClientRect() };
             if (document.fullscreenEnabled && m.requestFullscreen) {
               pedidoTelaCheia = pedido;
-              m.requestFullscreen().catch(function () {
+              function abrirAlternativa() {
+                if (pedidoTelaCheia !== pedido || document.fullscreenElement) return;
                 pedidoTelaCheia = null;
                 expandirNaPagina(pedido);
+              }
+              var prazo = setTimeout(abrirAlternativa, 450);
+              m.requestFullscreen().then(function () {
+                if (document.fullscreenElement) clearTimeout(prazo);
+              }, function () {
+                clearTimeout(prazo);
+                abrirAlternativa();
               });
             } else if (v.webkitEnterFullscreen) {
               v.webkitEnterFullscreen();
@@ -2532,6 +2540,11 @@
       document.addEventListener('fullscreenchange', function () {
         var pedido = pedidoTelaCheia;
         pedidoTelaCheia = null;
+        if (document.fullscreenElement && telaExpandida) {
+          telaExpandida.midia.classList.remove('pilar-expandido');
+          telaExpandida.espaco.remove();
+          telaExpandida = null;
+        }
         atualizarTelaCheia(document.fullscreenElement, pedido);
       });
       document.addEventListener('visibilitychange', function () {
