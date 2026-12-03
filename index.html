@@ -321,7 +321,7 @@
     /* MODO FOCO: holofote por box-shadow (sombra não recebe cliques nem bloqueia rolagem).
        Celular: escurece em volta do vídeo (~75%). Computador: em volta do bloco inteiro (~55%),
        para o texto ao lado continuar legível. Sem exceção de prefers-reduced-motion (decisão do André). */
-    .pilar-media { transition: box-shadow .35s ease, transform .35s ease; }
+    .pilar-media { aspect-ratio: 16 / 9; transition: box-shadow .35s ease, transform .35s ease; }
     .pilar-bloco { transition: box-shadow .35s ease; }
     .pilar-media.foco-video { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
     .pilar-bloco.foco-bloco { position: relative; z-index: 30; box-shadow: 0 0 0 100vmax rgba(2, 6, 23, var(--foco, 0)); }
@@ -2655,7 +2655,12 @@
 
       // Holofote contínuo: a força do escurecimento acompanha a posição do vídeo na tela.
       var desktop = window.matchMedia('(min-width: 768px)');
-      function pintaFoco() {
+      var ultimoAlpha = new Map();
+      var ultimoPaint = 0;
+      function pintaFoco(ts) {
+        requestAnimationFrame(pintaFoco);
+        if (ts - ultimoPaint < 33) return; // ~30 fps: menos trabalho de layout por quadro
+        ultimoPaint = ts;
         var alvo = null, forca = 0;
         if (!telaCheia) {
           blocos.forEach(function (b) {
@@ -2673,18 +2678,21 @@
         blocos.forEach(function (b) {
           var m = b.querySelector('.pilar-media');
           var eAlvo = b === alvo && forca > 0.05;
-          var a = eAlvo ? (base * forca).toFixed(3) : '0';
+          var a = eAlvo ? Math.round(base * forca * 100) / 100 : 0;
+          var ant = ultimoAlpha.get(b);
+          if (ant && ant.a === a && ant.alvo === eAlvo && ant.desktop === desktop.matches) return;
+          ultimoAlpha.set(b, { a: a, alvo: eAlvo, desktop: desktop.matches });
+          var txt = String(a);
           if (desktop.matches) {
             b.classList.toggle('foco-bloco', eAlvo);
-            b.style.setProperty('--foco', a);
+            b.style.setProperty('--foco', txt);
             if (m) { m.classList.remove('foco-video'); m.style.setProperty('--foco', '0'); }
           } else {
             b.classList.remove('foco-bloco');
             b.style.setProperty('--foco', '0');
-            if (m) { m.classList.toggle('foco-video', eAlvo); m.style.setProperty('--foco', a); }
+            if (m) { m.classList.toggle('foco-video', eAlvo); m.style.setProperty('--foco', txt); }
           }
         });
-        requestAnimationFrame(pintaFoco);
       }
       requestAnimationFrame(pintaFoco);
 
