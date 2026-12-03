@@ -1,5 +1,5 @@
 (() => {
-  const endpoint = 'https://imperio-atendimento-piloto.andreluizlimacorreia.workers.dev/web';
+  const endpoint = 'https://agencia-chat-previa.andreluizlimacorreia.workers.dev/web';
   const booking = 'https://cal.com/andre-luiz-lima-correia-v9ukuc/demonstracao-gratuita-diagnostico-digital-30-min';
   const fotoAndre = '/andre_perfil-96.webp';
   const session = crypto.randomUUID();
@@ -89,7 +89,7 @@
     submit.textContent = 'Enviando…';
     try {
       const resposta = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: session, text }), signal: AbortSignal.timeout(25000) });
+        body: JSON.stringify({ id: session, text, pagina: location.pathname }), signal: AbortSignal.timeout(25000) });
       if (!resposta.ok) throw new Error('Resposta indisponível');
       const { reply } = await resposta.json();
       if (typeof reply !== 'string' || !reply.trim()) throw new Error('Resposta indisponível');
