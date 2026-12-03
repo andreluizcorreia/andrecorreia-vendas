@@ -18,106 +18,8 @@
   <!-- RASTREAMENTO OFICIAL: GTM, PIXELS & ANALYTICS  -->
   <!-- ============================================== -->
   
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-M85CFPCR');</script>
-  <!-- End Google Tag Manager -->
-
-  <!-- Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZMHVR96BK0"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZMHVR96BK0', { 'anonymize_ip': true });
-  </script>
-
-  <!-- Meta Pixel (Facebook & Instagram) -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '4561990923947515');
-    fbq('track', 'PageView');
-  </script>
-
-  <!-- TikTok Pixel -->
-  <script>
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-      var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-      ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-
-      ttq.load('DAATUBBC77UES974B8VG');
-      ttq.page();
-    }(window, document, 'ttq');
-  </script>
-
-  <!-- Microsoft Clarity (Mapas de Calor & Gravação de Sessões) -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y3j0otxoq6");
-  </script>
-
-  <!-- Disparo Automático de Conversão (Lead / Contact) ao Clicar no WhatsApp -->
-  <script>
-    document.addEventListener('click', function(e) {
-      var target = e.target.closest('a');
-      if (target && target.href && (target.href.includes('wa.me') || target.href.includes('whatsapp.com'))) {
-        if (window.fbq) {
-          fbq('track', 'Contact', { content_name: 'Clique WhatsApp André Correia' });
-          fbq('track', 'Lead', { content_name: 'Lead WhatsApp Portugal' });
-        }
-        if (window.ttq) {
-          ttq.track('Contact', { content_name: 'Clique WhatsApp André Correia' });
-        }
-      }
-    });
-  </script>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            }
-          },
-          animation: {
-            'marquee': 'marquee 18s linear infinite',
-            'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          },
-          keyframes: {
-            marquee: {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/tw.css">
+  <script src="assets/terceiros.js" defer></script>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -412,7 +314,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-emerald-600 shadow-sm shrink-0">
-          <img src="andre_perfil.jpg" alt="André Correia" class="w-full h-full object-cover" />
+          <img src="andre_perfil.webp" alt="André Correia" class="w-full h-full object-cover" />
         </div>
         <div class="min-w-0">
           <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap block">André Correia<span class="text-emerald-600">.</span></span>
@@ -420,60 +322,44 @@
         </div>
       </div>
       
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <!-- MENU DROPDOWN 4 PILARES -->
-        <div class="relative group">
-          <button class="inline-flex items-center gap-1 text-slate-900 hover:text-emerald-600 transition-colors py-2 font-bold cursor-pointer">
-            <span>As 9 Soluções</span>
-            <svg class="w-4 h-4 text-emerald-600 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600" aria-label="Principal">
+        <div class="relative">
+          <button type="button" data-disclosure="dd-solucoes" aria-expanded="false" aria-controls="dd-solucoes" class="inline-flex items-center gap-1 text-slate-900 hover:text-emerald-700 transition-colors py-2 font-bold cursor-pointer">
+            <span>Soluções</span>
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div class="absolute top-full left-0 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-            <a href="solucao-sites.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 1: Sites & Google Maps</div>
-              <div class="text-[11px] text-slate-500">Site rápido e perfil no Google</div>
-            </a>
-            <a href="solucao-aplicativos.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 2: Aplicativos & Sistemas</div>
-              <div class="text-[11px] text-slate-500">Sistemas com a cara do seu negócio</div>
-            </a>
-            <a href="solucao-atendimento.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 3: Atendimento IA (WhatsApp e voz)</div>
-              <div class="text-[11px] text-slate-500">Resposta em segundos, 24/7</div>
-            </a>
-            <a href="solucao-automacoes.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 4: Automações</div>
-              <div class="text-[11px] text-slate-500">Tarefa repetida no automático</div>
-            </a>
-            <a href="solucao-email.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 5: E-mail marketing & Retargeting</div>
-              <div class="text-[11px] text-slate-500">Lembrar quem não comprou</div>
-            </a>
-            <a href="solucao-anuncios.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 6: Anúncios locais & Rastreamento</div>
-              <div class="text-[11px] text-slate-500">Anúncios no seu bairro, medidos</div>
-            </a>
-            <a href="solucao-videos.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 7: Vídeos + análise de retenção</div>
-              <div class="text-[11px] text-slate-500">Vídeos que prendem até o fim</div>
-            </a>
-            <a href="solucao-google-ias.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 8: Visibilidade no Google & nas IAs</div>
-              <div class="text-[11px] text-slate-500">Encontrado no Google e nas IAs</div>
-            </a>
-            <a href="solucao-crm.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors">
-              <div class="text-xs font-bold text-slate-900">Solução 9: CRM & Banco de dados</div>
-              <div class="text-[11px] text-slate-500">Clientes organizados num só lugar</div>
-            </a>
+          <div id="dd-solucoes" hidden class="absolute top-full left-0 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 z-50">
+              <a href="solucao-sites.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">1. Sites & Google Maps</span></a>
+              <a href="solucao-aplicativos.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">2. Aplicativos & Sistemas</span></a>
+              <a href="solucao-atendimento.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">3. Atendimento IA</span></a>
+              <a href="solucao-automacoes.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">4. Automações</span></a>
+              <a href="solucao-email.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">5. E-mail & Retargeting</span></a>
+              <a href="solucao-anuncios.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">6. Anúncios & Rastreamento</span></a>
+              <a href="solucao-videos.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">7. Vídeos + Retenção</span></a>
+              <a href="solucao-google-ias.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">8. Google & IAs</span></a>
+              <a href="solucao-crm.html" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">9. CRM & Banco de dados</span></a>
           </div>
         </div>
-        <a href="#servicos" class="hover:text-emerald-600 transition-colors">Serviços</a>
-        <a href="#demonstracao" class="hover:text-emerald-600 transition-colors">Simulador IA</a>
-        <a href="#como-funciona" class="hover:text-emerald-600 transition-colors">Como Funciona</a>
-        <a href="#sobre" class="hover:text-emerald-600 transition-colors">Sobre Mim</a>
-        <a href="blog.html" class="inline-flex items-center gap-1.5 hover:text-emerald-600 transition-colors text-emerald-700 font-bold">
-          <span>Blog</span>
-          <span class="text-[10px] bg-emerald-100 text-emerald-800 font-extrabold px-1.5 py-0.2 rounded-full uppercase">Dicas</span>
-        </a>
+        <div class="relative">
+          <button type="button" data-disclosure="dd-calculadoras" aria-expanded="false" aria-controls="dd-calculadoras" class="inline-flex items-center gap-1 text-slate-900 hover:text-emerald-700 transition-colors py-2 font-bold cursor-pointer">
+            <span>Calculadoras</span>
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="dd-calculadoras" hidden class="absolute top-full left-0 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 z-50">
+              <a href="calculadoras.html#calc-1" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">1. Sites & Google Maps</span></a>
+              <a href="calculadoras.html#calc-2" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">2. Aplicativos & Sistemas</span></a>
+              <a href="calculadoras.html#calc-3" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">3. Atendimento IA</span></a>
+              <a href="calculadoras.html#calc-4" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">4. Automações</span></a>
+              <a href="calculadoras.html#calc-5" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">5. E-mail & Retargeting</span></a>
+              <a href="calculadoras.html#calc-6" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">6. Anúncios & Rastreamento</span></a>
+              <a href="calculadoras.html#calc-7" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">7. Vídeos + Retenção</span></a>
+              <a href="calculadoras.html#calc-8" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">8. Google & IAs</span></a>
+              <a href="calculadoras.html#calc-9" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">9. CRM & Banco de dados</span></a>
+          </div>
+        </div>
+        <a href="#como-funciona" class="hover:text-emerald-700 transition-colors">Como funciona</a>
+        <a href="#sobre" class="hover:text-emerald-700 transition-colors">Sobre</a>
+        <a href="blog.html" class="hover:text-emerald-700 transition-colors text-emerald-700 font-bold">Blog</a>
       </nav>
 
       <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9,%20gostaria%20de%20saber%20mais%20sobre%20as%20solu%C3%A7%C3%B5es%20digitais%20para%20o%20meu%20neg%C3%B3cio" 
@@ -494,18 +380,36 @@
     </div>
 
     <!-- MENU DE NAVEGAÇÃO DO CELULAR -->
-    <div id="menu-mobile" class="lg:hidden hidden border-t border-slate-200 bg-white">
-      <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-sm font-semibold text-slate-700" aria-label="Menu do celular">
-        <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">As 9 Soluções</a>
-        <a href="#servicos" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Serviços</a>
-        <a href="#solucoes" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">As 9 Soluções</a>
-        <a href="#demonstracao" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Simulador IA</a>
-        <a href="#como-funciona" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Como Funciona</a>
-        <a href="#sobre" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors">Sobre Mim</a>
-        <a href="blog.html" class="py-3 px-2 rounded-lg hover:bg-emerald-50 transition-colors text-emerald-700">Blog &amp; Dicas</a>
-      </nav>
-    </div>
-  </header>
+    <div id="menu-mobile" class="lg:hidden hidden border-t border-slate-200 bg-white px-4 py-3 grid gap-1">
+        <button type="button" data-disclosure="mb-solucoes" aria-expanded="false" aria-controls="mb-solucoes" class="flex items-center justify-between py-2 px-2 rounded-lg hover:bg-emerald-50 font-bold text-slate-900">Soluções <span aria-hidden="true">▾</span></button>
+        <div id="mb-solucoes" hidden class="grid gap-0.5 pb-2">
+            <a href="solucao-sites.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">1. Sites & Google Maps</a>
+            <a href="solucao-aplicativos.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">2. Aplicativos & Sistemas</a>
+            <a href="solucao-atendimento.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">3. Atendimento IA</a>
+            <a href="solucao-automacoes.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">4. Automações</a>
+            <a href="solucao-email.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">5. E-mail & Retargeting</a>
+            <a href="solucao-anuncios.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">6. Anúncios & Rastreamento</a>
+            <a href="solucao-videos.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">7. Vídeos + Retenção</a>
+            <a href="solucao-google-ias.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">8. Google & IAs</a>
+            <a href="solucao-crm.html" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">9. CRM & Banco de dados</a>
+        </div>
+        <button type="button" data-disclosure="mb-calculadoras" aria-expanded="false" aria-controls="mb-calculadoras" class="flex items-center justify-between py-2 px-2 rounded-lg hover:bg-emerald-50 font-bold text-slate-900">Calculadoras <span aria-hidden="true">▾</span></button>
+        <div id="mb-calculadoras" hidden class="grid gap-0.5 pb-2">
+            <a href="calculadoras.html#calc-1" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">1. Sites & Google Maps</a>
+            <a href="calculadoras.html#calc-2" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">2. Aplicativos & Sistemas</a>
+            <a href="calculadoras.html#calc-3" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">3. Atendimento IA</a>
+            <a href="calculadoras.html#calc-4" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">4. Automações</a>
+            <a href="calculadoras.html#calc-5" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">5. E-mail & Retargeting</a>
+            <a href="calculadoras.html#calc-6" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">6. Anúncios & Rastreamento</a>
+            <a href="calculadoras.html#calc-7" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">7. Vídeos + Retenção</a>
+            <a href="calculadoras.html#calc-8" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">8. Google & IAs</a>
+            <a href="calculadoras.html#calc-9" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">9. CRM & Banco de dados</a>
+        </div>
+        <a href="#como-funciona" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-slate-700">Como funciona</a>
+        <a href="#sobre" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-slate-700">Sobre</a>
+        <a href="blog.html" class="py-2 px-2 rounded-lg hover:bg-emerald-50 font-semibold text-emerald-700">Blog</a>
+      </div>
+      </header>
 
   <!-- HERO SECTION (Fundo Branco com Rede Neural Interativa) -->
   <section id="hero-section" class="pt-16 pb-20 sm:pt-24 sm:pb-28 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white bg-grid-pattern">
@@ -699,7 +603,7 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-01-sites-4k-v2.mp4" poster="posts/solucao-01-sites.jpg" title="Vídeo — Páginas Web & Google Maps" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-01-sites-4k-v2.mp4" poster="posts/solucao-01-sites.webp" title="Vídeo — Páginas Web & Google Maps" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -735,7 +639,7 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-02-aplicativos-4k-v2.mp4" poster="posts/solucao-02-aplicativos.jpg" title="Vídeo — Aplicativos & Sistemas sob Medida" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-02-aplicativos-4k-v2.mp4" poster="posts/solucao-02-aplicativos.webp" title="Vídeo — Aplicativos & Sistemas sob Medida" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -776,7 +680,7 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-03-atendimento-4k-v2.mp4" poster="posts/solucao-03-atendimento.jpg" title="Vídeo — Atendimento IA por mensagem e voz" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-03-atendimento-4k-v2.mp4" poster="posts/solucao-03-atendimento.webp" title="Vídeo — Atendimento IA por mensagem e voz" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -812,7 +716,7 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-04-automacoes-4k-v2.mp4" poster="posts/solucao-04-automacoes.jpg" title="Vídeo — Automações para a rotina" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-04-automacoes-4k-v2.mp4" poster="posts/solucao-04-automacoes.webp" title="Vídeo — Automações para a rotina" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -851,7 +755,7 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-05-email-4k-v2.mp4" poster="posts/solucao-05-email.jpg" title="Vídeo — E-mail marketing e retargeting" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-05-email-4k-v2.mp4" poster="posts/solucao-05-email.webp" title="Vídeo — E-mail marketing e retargeting" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -891,7 +795,7 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-06-anuncios-4k-v2.mp4" poster="posts/solucao-06-anuncios.jpg" title="Vídeo — Anúncios locais e rastreamento" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-06-anuncios-4k-v2.mp4" poster="posts/solucao-06-anuncios.webp" title="Vídeo — Anúncios locais e rastreamento" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -927,7 +831,7 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-07-videos-4k-v2.mp4" poster="posts/solucao-07-videos.jpg" title="Vídeo — Vídeos de marketing" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-07-videos-4k-v2.mp4" poster="posts/solucao-07-videos.webp" title="Vídeo — Vídeos de marketing" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -963,7 +867,7 @@
           </div>
           <div class="md:order-first">
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-08-google-4k-v2.mp4" poster="posts/solucao-08-google.jpg" title="Vídeo — Visibilidade no Google e nas IAs" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
+              <video data-src="https://pub-54356e37d0c44c4eb2913cef68b73921.r2.dev/agencia/solucao-08-google-4k-v2.mp4" poster="posts/solucao-08-google.webp" title="Vídeo — Visibilidade no Google e nas IAs" class="w-full h-full object-contain bg-[#0b1a20]" muted playsinline controlsList="nodownload noplaybackrate noremoteplayback" disablepictureinpicture preload="none"></video>
               <button type="button" class="pilar-replay absolute inset-0 m-auto hidden h-16 w-44 flex items-center justify-center gap-2 rounded-2xl bg-emerald-600/95 text-lg font-extrabold text-white shadow-xl" aria-label="Ver de novo o vídeo">▶ Ver de novo</button>
               <span class="pilar-mudo absolute right-2 top-2 hidden rounded-full bg-slate-900/70 p-1.5 text-white" aria-hidden="true"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg></span>
               <div class="pilar-bar absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 bg-gradient-to-t from-slate-900/85 to-transparent px-2 pb-1.5 pt-6">
@@ -1000,7 +904,7 @@
           </div>
           <div>
             <div class="pilar-media relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#142c35] aspect-video">
-              <img src="posts/solucao-09-crm.jpg" alt="Capa ilustrativa da solução CRM e Banco de dados" class="w-full h-full object-cover">
+              <img src="posts/solucao-09-crm.webp" alt="Capa ilustrativa da solução CRM e Banco de dados" class="w-full h-full object-cover">
             </div>
           </div>
         </article>
@@ -1201,7 +1105,7 @@
 
             <!-- Barra de Mensagem do WhatsApp -->
             <div class="bg-[#f0f2f5] p-2.5 flex items-center gap-2 border-t border-slate-200 shrink-0">
-              <div class="bg-white flex-1 py-1.5 px-3 rounded-full text-slate-400 text-[10px] border border-slate-200/60 shadow-inner flex items-center justify-between">
+              <div class="bg-white flex-1 py-1.5 px-3 rounded-full text-slate-600 text-[10px] border border-slate-200/60 shadow-inner flex items-center justify-between">
                 <span>Mensagem respondida em 1.8s...</span>
                 <span class="text-emerald-600 font-bold text-xs">⚡</span>
               </div>
@@ -1733,7 +1637,7 @@
       <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center gap-8 shadow-sm">
         
         <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-emerald-500/50 flex-shrink-0 shadow-lg">
-          <img src="andre_perfil.jpg" alt="André Correia" class="w-full h-full object-cover" />
+          <img src="andre_perfil.webp" alt="André Correia" class="w-full h-full object-cover" />
         </div>
 
         <div>
@@ -1755,7 +1659,7 @@
 
           <!-- Redes Sociais Oficiais -->
           <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center gap-2.5">
-            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Canais:</span>
+            <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mr-1">Canais:</span>
             <!-- WhatsApp -->
             <a href="https://wa.me/351933303995" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-white hover:bg-emerald-600 hover:border-emerald-600 flex items-center justify-center transition-all shadow-xs" title="WhatsApp (+351 933 303 995)">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1816,7 +1720,7 @@
               <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> WhatsApp & IA
               </span>
-              <span class="text-slate-400">• 4 min</span>
+              <span class="text-slate-600">• 4 min</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-3 leading-snug">
               Por que Negócios no Brasil e em Portugal Perdem 30% dos Clientes no WhatsApp
@@ -1837,7 +1741,7 @@
               <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/60 flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Google Maps
               </span>
-              <span class="text-slate-400">• 5 min</span>
+              <span class="text-slate-600">• 5 min</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-3 leading-snug">
               Como Colocar Sua Empresa no Topo do Google Maps na Sua Cidade
@@ -1858,7 +1762,7 @@
               <span class="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200/60 flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Voz com IA
               </span>
-              <span class="text-slate-400">• 3 min</span>
+              <span class="text-slate-600">• 3 min</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors mb-3 leading-snug">
               Atendente de Telefone com IA: Como Funciona no Dia a Dia
@@ -1910,7 +1814,7 @@
         <span>Falar com André no WhatsApp</span>
       </a>
       
-      <p class="text-xs text-slate-400 mt-4">Resposta rápida • Sem contratos obrigatórios de longo prazo</p>
+      <p class="text-xs text-slate-600 mt-4">Resposta rápida • Sem contratos obrigatórios de longo prazo</p>
 
     </div>
   </section>
@@ -2026,6 +1930,27 @@
     </div>
   </section>
 
+
+  <!-- LUGARES RESERVADOS — escondidos até decisão do André (adendo 1 openbot-020). Não publicar sem OK. -->
+  <section id="precos" hidden aria-label="Preços (pendente de decisão)">
+    <div class="max-w-4xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Preços</h2>
+      <p class="text-sm text-slate-600">A PREENCHER: valores virão da pesquisa de mercado em andamento (openbot-021). Não inventar números.</p>
+    </div>
+  </section>
+  <section id="garantia" hidden aria-label="Garantia (pendente de decisão)">
+    <div class="max-w-4xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Garantia</h2>
+      <p class="text-sm text-slate-600">A PREENCHER: texto da garantia só entra com a decisão do André.</p>
+    </div>
+  </section>
+  <section id="video-apresentacao" hidden aria-label="Vídeo de apresentação (pendente)">
+    <div class="max-w-4xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Conheça o André em 30 segundos</h2>
+      <video controls preload="none" class="w-full rounded-2xl bg-slate-900" aria-label="Vídeo de apresentação do André (a preencher)"></video>
+      <p class="text-sm text-slate-600 mt-2">A PREENCHER: src só entra com o vídeo aprovado pelo André.</p>
+    </div>
+  </section>
   <!-- FOOTER RICO & ESTRUTURADO -->
   <footer class="bg-slate-900 text-slate-300 pt-16 pb-24 sm:pb-12 border-t border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -2036,7 +1961,7 @@
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-500 shadow-sm">
-              <img src="andre_perfil.jpg" alt="André Correia" class="w-full h-full object-cover" />
+              <img src="andre_perfil.webp" alt="André Correia" class="w-full h-full object-cover" />
             </div>
             <div>
               <span class="font-bold text-base text-white">André Correia<span class="text-emerald-400">.</span></span>
@@ -2578,5 +2503,29 @@
   <link rel="stylesheet" href="/imperio-chat.css">
 <script src="/imperio-chat.js" defer></script>
 
+
+  <script>
+    // Menus suspensos acessíveis (adendo 1 openbot-020): clique/teclado, Escape fecha, clique fora fecha.
+    (function () {
+      var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-disclosure]'));
+      function fecha(todos) {
+        botoes.forEach(function (b) {
+          var alvo = document.getElementById(b.getAttribute('data-disclosure'));
+          if (alvo && (todos || alvo !== todos)) { alvo.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+      botoes.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var alvo = document.getElementById(b.getAttribute('data-disclosure'));
+          var abrir = alvo.hidden;
+          fecha();
+          alvo.hidden = !abrir;
+          b.setAttribute('aria-expanded', String(abrir));
+        });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('[data-disclosure]') && !e.target.closest('#dd-solucoes,#dd-calculadoras,#mb-solucoes,#mb-calculadoras')) fecha(); });
+    })();
+  </script>
 </body>
 </html>
