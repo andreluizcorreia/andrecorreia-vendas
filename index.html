@@ -445,19 +445,15 @@
   <!-- HERO SECTION (Fundo Branco com Rede Neural Interativa) -->
   <section id="hero-section" class="pt-16 pb-20 sm:pt-24 sm:pb-28 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white bg-grid-pattern">
     <!-- CANVAS DE REDE NEURAL DE IA INTERATIVO -->
-    <canvas id="neural-canvas" class="absolute inset-0 pointer-events-none z-0 opacity-75"></canvas>
+    <canvas id="neural-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
     
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
       
       <div class="text-center max-w-3xl mx-auto">
         
         <!-- BADGE COM ANIMAÇÃO -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-8 shadow-sm badge-shimmer">
-          <span class="flex h-2.5 w-2.5 relative">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
-          </span>
-          Modernização Digital para Negócios no Brasil e em Portugal
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-8 shadow-sm">
+          Soluções digitais para negócios no Brasil e em Portugal
         </div>
 
         <!-- TÍTULO PRINCIPAL -->
@@ -2061,115 +2057,76 @@
 <!-- RODAPE:FIM -->
 
   <script>
-    /* 1. Rede Neural de Partículas Interativas no Hero (Canvas Constellation) */
-    (function initNeuralCanvas() {
+    /* 1. Rede leve de pontos. Fora da dobra, a animação para. */
+    (function () {
       const canvas = document.getElementById('neural-canvas');
-      const section = document.getElementById('hero-section');
-      if (!canvas || !section) return;
-      
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width, height;
-      let mouse = { x: null, y: null, maxDist: 140 };
-      let particles = [];
-      const particleCount = window.innerWidth < 768 ? 18 : 38;
-
-      function resize() {
-        width = canvas.width = section.offsetWidth;
-        height = canvas.height = section.offsetHeight;
+      if (!ctx) return;
+      const section = canvas.parentElement;
+      const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
+      let pontos = [], largura = 0, altura = 0, visivel = true, frame, anterior = 0;
+      function ajustar() {
+        largura = section.clientWidth;
+        altura = section.clientHeight;
+        const escala = Math.min(devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(largura * escala);
+        canvas.height = Math.round(altura * escala);
+        ctx.setTransform(escala, 0, 0, escala, 0, 0);
+        const colunas = largura < 600 ? 5 : 10;
+        const linhas = Math.max(4, Math.min(7, Math.round(altura / 115)));
+        pontos = Array.from({ length: colunas * linhas }, (_, i) => ({
+          x: ((i % colunas) + .18 + Math.random() * .64) * largura / colunas,
+          y: (Math.floor(i / colunas) + .12 + Math.random() * .75) * altura / linhas,
+          raio: 1.2 + Math.random() * 1.9,
+          vx: (Math.random() - .5) * .44, vy: (Math.random() - .5) * .44,
+        }));
+        desenhar(false);
       }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-
-      section.addEventListener('mousemove', (e) => {
-        const rect = section.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      }, { passive: true });
-
-      section.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-      }, { passive: true });
-
-      class Particle {
-        constructor() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.vx = (Math.random() - 0.5) * 0.6;
-          this.vy = (Math.random() - 0.5) * 0.6;
-          this.radius = Math.random() * 1.5 + 1.2;
-        }
-        update() {
-          this.x += this.vx;
-          this.y += this.vy;
-          if (this.x < 0 || this.x > width) this.vx *= -1;
-          if (this.y < 0 || this.y > height) this.vy *= -1;
-        }
-        draw() {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(16, 185, 129, 0.65)';
-          ctx.fill();
-        }
-      }
-
-      for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-      }
-
-      let isVisible = true;
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-          isVisible = entry.isIntersecting;
-        }, { threshold: 0.05 });
-        observer.observe(section);
-      }
-
-      function animate() {
-        if (isVisible) {
-          ctx.clearRect(0, 0, width, height);
-
-          // Conectar partículas entre si
-          const maxDist = 110;
-          for (let i = 0; i < particles.length; i++) {
-            particles[i].update();
-            particles[i].draw();
-
-            for (let j = i + 1; j < particles.length; j++) {
-              const dx = particles[i].x - particles[j].x;
-              const dy = particles[i].y - particles[j].y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < maxDist) {
-                const alpha = (1 - dist / maxDist) * 0.25;
-                ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.stroke();
-              }
-            }
-
-            // Conectar partículas ao rato
-            if (mouse.x !== null && mouse.y !== null) {
-              const dx = particles[i].x - mouse.x;
-              const dy = particles[i].y - mouse.y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < mouse.maxDist) {
-                const alpha = (1 - dist / mouse.maxDist) * 0.45;
-                ctx.strokeStyle = `rgba(5, 150, 105, ${alpha})`;
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(mouse.x, mouse.y);
-                ctx.stroke();
-              }
-            }
+      function desenhar(mover) {
+        ctx.clearRect(0, 0, largura, altura);
+        pontos.forEach((p, i) => {
+          if (mover) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > largura) p.vx *= -1;
+            if (p.y < 0 || p.y > altura) p.vy *= -1;
           }
-        }
-        requestAnimationFrame(animate);
+          for (let j = i + 1; j < pontos.length; j += 1) {
+            const outro = pontos[j];
+            const d = Math.hypot(p.x - outro.x, p.y - outro.y);
+            const limite = largura < 600 ? 93 : 133;
+            if (d >= limite) continue;
+            ctx.strokeStyle = 'rgba(27,109,91,' + ((1 - d / limite) * .32) + ')';
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(outro.x, outro.y);
+            ctx.stroke();
+          }
+          ctx.fillStyle = i % 4 === 0 ? 'rgba(17,107,115,.65)' : 'rgba(36,124,94,.52)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+          ctx.fill();
+        });
       }
-      requestAnimationFrame(animate);
+      function animar(ts) {
+        if (ts - anterior >= 41) { desenhar(true); anterior = ts; }
+        frame = requestAnimationFrame(animar);
+      }
+      function sincronizar() {
+        cancelAnimationFrame(frame);
+        if (visivel && !document.hidden && !reduzir.matches) frame = requestAnimationFrame(animar);
+      }
+      ajustar();
+      if ('ResizeObserver' in window) new ResizeObserver(ajustar).observe(section);
+      else window.addEventListener('resize', ajustar, { passive: true });
+      if ('IntersectionObserver' in window) new IntersectionObserver(([atual]) => {
+        visivel = atual.isIntersecting;
+        sincronizar();
+      }).observe(section);
+      reduzir.addEventListener('change', sincronizar);
+      document.addEventListener('visibilitychange', sincronizar);
+      sincronizar();
     })();
 
     /* 2. Efeito 3D Tilt Holográfico no Smartphone do Simulador */
