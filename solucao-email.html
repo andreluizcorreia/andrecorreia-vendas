@@ -15,6 +15,7 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .mono { font-family: 'JetBrains Mono', monospace; }
   </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Cpath d='M10 22l6-12 6 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
 
@@ -164,5 +165,63 @@
     </div>
   </footer>
 
+
+  <section id="calculadora" class="py-16 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Quanto você perde hoje: E-mail marketing & Retargeting</h2>
+      <p class="text-slate-600 text-sm mb-8">Digite os números do seu negócio. Nenhuma média inventada: o que for estimativa está marcado.</p>
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <form id="calc-sol" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Contatos por mês que não compram na hora
+            <input required min="0" step="any" type="number" name="leads" placeholder="ex.: 120" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">% recuperável com sequência (sua estimativa)
+            <input required min="0" step="any" type="number" name="recup" placeholder="ex.: 15" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
+            <input required min="0" step="any" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
+            <input required min="0" step="any" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">Calcular minha perda</button>
+        </form>
+        <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
+          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
+          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">O % recuperável é a sua estimativa (sem fonte pública para o seu nicho).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var form = document.getElementById('calc-sol'), saida = document.getElementById('calc-resultado');
+      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        var perda = (+d.get('leads')) * ((+d.get('recup'))/100) * ((+d.get('taxa'))/100) * (+d.get('ticket'));
+        if (!isFinite(perda) || perda < 0) return;
+        saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
+          '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+        var msg = 'Olá André! Calculei na página E-mail marketing & Retargeting: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+        document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-5', 0, 'calculadora');
+      });
+    })();
+  </script>
+
+  <section id="faq" class="py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">Perguntas frequentes desta solução</h2>
+      <div class="grid gap-3">
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Isso é spam?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Não: só contatos com consentimento, com descadastro fácil em todo e-mail.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Funciona para negócio local?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Sim: lista pequena e bem cuidada rende mais que lista grande e fria.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Quem escreve os e-mails?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Nós, com a sua aprovação antes de enviar.</p></details>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

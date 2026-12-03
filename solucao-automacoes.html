@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automações — André Correia Soluções Digitais & IA</title>
+  <meta name="description" content="Automações: processo passo a passo, o que você recebe e calculadora de quanto você perde hoje.">
+  <link rel="canonical" href="https://agencia.andrecorreia01.com.br/solucao-automacoes.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Cpath d='M10 22l6-12 6 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <header class="border-b border-slate-200 bg-white/95 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="font-extrabold text-slate-900">André Correia<span class="text-emerald-600">.</span></a>
+      <nav class="flex items-center gap-4 text-sm font-semibold text-slate-600">
+        <a href="index.html#solucoes" class="hover:text-emerald-600">As 9 Soluções</a>
+        <a href="index.html#faq" class="hover:text-emerald-600">FAQ</a>
+        <a href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9!" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-bold">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <section class="py-16 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <span class="text-xs font-extrabold px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full">Solução 04</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4">Automações</h1>
+      <p class="text-slate-600 mt-4">O processo que fazemos, o que você recebe e a conta de quanto você perde hoje — com os seus números.</p>
+    </div>
+  </section>
+  <section class="py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900 mb-4">Processo passo a passo</h2>
+        <ol class="grid gap-3 text-sm text-slate-700 list-none">
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">1</span>Mapa da rotina: o que se repete todo dia/semana</li>
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">2</span>Ligação entre os sistemas que você já usa</li>
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">3</span>Avisos automáticos (cliente, equipe, você)</li>
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">4</span>Testes com casos reais e plano de fallback</li>
+          <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">5</span>Monitoramento: se algo falhar, você sabe na hora</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900 mb-4">O que você recebe</h2>
+        <ul class="grid gap-3 text-sm text-slate-700 list-none">
+          <li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span>Rotinas repetidas rodando sozinhas</li>
+          <li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span>Avisos de erro e de tarefa concluída</li>
+          <li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span>Documentação curta do que cada automação faz</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadora" class="py-16 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Quanto você perde hoje: Automações</h2>
+      <p class="text-slate-600 text-sm mb-8">Digite os números do seu negócio. Nenhuma média inventada: o que for estimativa está marcado.</p>
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <form id="calc-sol" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Horas por semana em tarefa repetida
+            <input required min="0" step="any" type="number" name="horas" placeholder="ex.: 8" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <label class="grid gap-1 text-sm font-semibold text-slate-700">Custo da hora de quem faz (R$)
+            <input required min="0" step="any" type="number" name="custo" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+          </label>
+          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">Calcular minha perda</button>
+        </form>
+        <div id="calc-resultado" class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
+          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa.</p>
+          <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-4">4,33 semanas/mês (média do calendário). Horas e custo/hora são seus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var form = document.getElementById('calc-sol'), saida = document.getElementById('calc-resultado');
+      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        var perda = (+d.get('horas')) * 4.33 * (+d.get('custo'));
+        if (!isFinite(perda) || perda < 0) return;
+        saida.innerHTML = '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
+          '<div class="text-3xl font-extrabold">' + fmt.format(perda) + '<span class="text-base text-slate-400"> /mês</span></div>' +
+          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm" href="#">Quero resolver isso no WhatsApp →</a>' +
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa.</p>';
+        var msg = 'Olá André! Calculei na página Automações: perco cerca de ' + fmt.format(perda) + '/mês. Quero entender como resolver.';
+        document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
+        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-4', 0, 'calculadora');
+      });
+    })();
+  </script>
+
+  <section id="faq" class="py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">Perguntas frequentes desta solução</h2>
+      <div class="grid gap-3">
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">E se uma automação falhar?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Você recebe aviso e existe plano manual de contingência até corrigir.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Preciso trocar meus sistemas?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Não: ligamos os que você já usa.</p></details>
+        <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">Quem mantém depois?<span class="text-emerald-600 group-open:rotate-45 transition-transform text-xl">+</span></summary><p class="text-sm text-slate-600 mt-3">Nós, com suporte e ajustes no combinado.</p></details>
+      </div>
+    </div>
+  </section>
