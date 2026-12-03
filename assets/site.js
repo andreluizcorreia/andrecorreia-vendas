@@ -53,3 +53,53 @@
     }, true);
   });
 })();
+
+/* Compartilhada entre a home e as páginas de solução. */
+(function () {
+  var movimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-rotator]').forEach(function (rotator) {
+    var palavras = rotator.dataset.termos.split(' | ').map(function (palavra) { return Array.from(palavra); });
+    var texto = rotator.querySelector('.agency-rotator-word');
+    var botao = rotator.closest('.agency-heading-main, .agency-heading-line').querySelector('.agency-rotator-control');
+    var atual = 0, tamanho = palavras[0].length, apagando = true, ativo = true, visivel = true, timer;
+    function desenhar() { texto.textContent = palavras[atual].slice(0, tamanho).join(''); }
+    function agendar(atraso) {
+      clearTimeout(timer);
+      if (ativo && visivel && !movimento.matches && !document.hidden) timer = setTimeout(passo, atraso);
+    }
+    function passo() {
+      if (apagando) {
+        if (tamanho > 0) { tamanho -= 1; desenhar(); agendar(30); return; }
+        atual = (atual + 1) % palavras.length;
+        apagando = false;
+      }
+      tamanho += 1;
+      desenhar();
+      apagando = tamanho === palavras[atual].length;
+      agendar(apagando ? 2100 : 55);
+    }
+    function atualizar() {
+      botao.hidden = movimento.matches;
+      if (movimento.matches) { atual = 0; tamanho = palavras[0].length; apagando = true; desenhar(); }
+      var animando = ativo && !movimento.matches;
+      rotator.toggleAttribute('data-ativa', animando);
+      botao.setAttribute('aria-label', ativo ? 'Pausar animação do título' : 'Retomar animação do título');
+      botao.firstElementChild.textContent = ativo ? 'Ⅱ' : '▶';
+      agendar(2100);
+    }
+    botao.addEventListener('click', function () {
+      ativo = !ativo;
+      if (!ativo) { tamanho = palavras[atual].length; apagando = true; desenhar(); }
+      atualizar();
+    });
+    movimento.addEventListener('change', atualizar);
+    document.addEventListener('visibilitychange', atualizar);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        visivel = entradas[0].isIntersecting;
+        agendar(2100);
+      }).observe(rotator);
+    }
+    atualizar();
+  });
+})();

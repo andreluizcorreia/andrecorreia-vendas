@@ -1,3 +1,54 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Títulos rotativos: espaço reservado para manter o conteúdo abaixo estável. */
+.agency-heading-main { position: relative; }
+.agency-heading-home {
+  margin: 0 0 1.45rem;
+  font-size: clamp(2.15rem, 5.2vw, 3.65rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.055em;
+  color: #10232b;
+}
+.agency-rotator { position: relative; display: block; min-inline-size: 0; color: #14624d; }
+.agency-heading-home .agency-rotator { min-block-size: 2.25em; padding-top: .13em; }
+.agency-rotator-word { overflow-wrap: anywhere; }
+.agency-rotator[data-ativa] .agency-rotator-word::after {
+  content: "";
+  display: inline-block;
+  vertical-align: -.1em;
+  border-inline-end: .075em solid currentColor;
+  margin-inline-start: .07em;
+  block-size: .83em;
+}
+.agency-heading-line {
+  display: flex;
+  align-items: start;
+  gap: .55rem;
+  margin-top: .65rem;
+  color: #14624d;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.agency-heading-line .agency-rotator { min-block-size: 1.7em; }
+.agency-heading-dark + .agency-heading-line .agency-rotator { color: #b7f4df; }
+.agency-rotator-control {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 28px;
+  min-block-size: 28px;
+  border: 1px solid currentColor;
+  border-radius: 9px;
+  color: #246653;
+  background: #f3fbf7;
+  font: 800 .85rem/1 system-ui, sans-serif;
+}
+.agency-rotator-control[hidden] { display: none; }
+.agency-heading-main .agency-rotator-control { position: absolute; right: 0; bottom: -.1rem; }
+.agency-rotator-control:focus-visible { outline: 3px solid #144a3d; outline-offset: 3px; }
+
+@media (min-width: 700px) {
+  .agency-heading-home .agency-rotator { min-block-size: 1.32em; }
+}
