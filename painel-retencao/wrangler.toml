@@ -1,0 +1,8 @@
+name = "imperio-retencao"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "imperio-retencao-db"
+database_id = "PREENCHER_APOS_wrangler_d1_create"
