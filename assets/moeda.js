@@ -61,6 +61,7 @@
     });
     // recalcula as calculadoras na moeda nova
     document.querySelectorAll('form input[type=range]').forEach(function (r) { r.dispatchEvent(new Event('input', { bubbles: true })); });
+    document.dispatchEvent(new CustomEvent('moeda:alterada', { detail: atual }));
   }
 
   function iniciar() {

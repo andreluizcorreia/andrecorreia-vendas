@@ -308,6 +308,7 @@
   <script src="/assets/site.js" defer></script>
   <script src="/imperio-chat.js" defer></script>
   <script src="/assets/moeda.js" defer></script>
+  <script src="/assets/calculadora-geral.js" defer></script>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
   <!-- Google Tag Manager (noscript) -->
@@ -378,6 +379,7 @@
             <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div id="dd-calculadoras" hidden class="absolute top-full left-0 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 z-50">
+              <a href="index.html#calculadora" class="block p-2.5 rounded-xl hover:bg-emerald-50 text-xs font-bold text-slate-900">Calculadora geral</a>
               <a href="calculadoras.html#calc-1" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">1. Sites & Google Maps</span></a>
               <a href="calculadoras.html#calc-2" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">2. Aplicativos, Sistemas e Aplicações Web</span></a>
               <a href="calculadoras.html#calc-3" class="block p-2.5 rounded-xl hover:bg-emerald-50 transition-colors"><span class="block text-xs font-bold text-slate-900">3. Atendimento IA</span></a>
@@ -429,6 +431,7 @@
         </div>
         <button type="button" data-disclosure="mb-calculadoras" aria-expanded="false" aria-controls="mb-calculadoras" class="flex items-center justify-between py-2 px-2 rounded-lg hover:bg-emerald-50 font-bold text-slate-900">Calculadoras <span aria-hidden="true">▾</span></button>
         <div id="mb-calculadoras" hidden class="grid gap-0.5 pb-2">
+            <a href="index.html#calculadora" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-bold text-slate-900">Calculadora geral</a>
             <a href="calculadoras.html#calc-1" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">1. Sites & Google Maps</a>
             <a href="calculadoras.html#calc-2" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">2. Aplicativos, Sistemas e Aplicações Web</a>
             <a href="calculadoras.html#calc-3" class="block py-2 px-3 rounded-lg hover:bg-emerald-50 text-sm font-semibold text-slate-700">3. Atendimento IA</a>
@@ -1812,98 +1815,116 @@
     </div>
   </section>
 
-  <!-- CALCULadora DO WHATSAPP: quanto você perde por mês -->
-  <section id="calculadora" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-block text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider mb-3">Conta com os seus números</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Quanto o WhatsApp lento custa por mês?</h2>
-        <p class="text-slate-600 mt-4">Digite os números do seu negócio. A conta usa só o que você informar — nenhuma média inventada.</p>
+  <!-- CALCULADORA DAS 10 SOLUÇÕES -->
+  <section id="calculadora" class="agency-calc py-16 sm:py-24" aria-labelledby="agency-calc-title">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="agency-calc-intro">
+        <h2 id="agency-calc-title" class="agency-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Quanto vale o que falta no seu negócio?</h2>
+        <p>Marque o que você já usa. Nas soluções que faltam, estime quantos pedidos a mais e quantas horas você poderia ganhar por mês.</p>
       </div>
-      <div class="grid md:grid-cols-2 gap-8 items-start">
-        <form id="calc-whats" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4" onsubmit="return false">
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Mensagens de clientes por dia
-            <span class="flex items-center gap-3">
-              <input type="range" name="msgs" min="1" max="500" step="1" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Mensagens de clientes por dia (arraste)">
-              <input type="number" name="msgs_num" min="1" max="500" step="1" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Mensagens de clientes por dia (digitar)">
-            </span>
-          </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Tempo médio de resposta hoje (minutos)
-            <span class="flex items-center gap-3">
-              <input type="range" name="tempo" min="1" max="1440" step="1" value="120" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Tempo médio de resposta hoje (minutos) (arraste)">
-              <input type="number" name="tempo_num" min="1" max="1440" step="1" value="120" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Tempo médio de resposta hoje (minutos) (digitar)">
-            </span>
-          </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (<span data-simbolo>R$</span>)
-            <span class="flex items-center gap-3">
-              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
-              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
-            </span>
-          </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <span class="flex items-center gap-3">
-              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
-              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
-            </span>
-          </label>
-          <label class="grid gap-1 text-sm font-semibold text-slate-700">Clientes que desistem por demora (%)
-            <span class="flex items-center gap-3">
-              <input type="range" name="desistem" min="0" max="100" step="1" value="30" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Clientes que desistem por demora (%) (arraste)">
-              <input type="number" name="desistem_num" min="0" max="100" step="1" value="30" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Clientes que desistem por demora (%) (digitar)">
-            </span>
-            <span class="text-[11px] font-normal text-slate-500">Não existe fonte pública confiável para o seu nicho: use a sua estimativa (ex.: quantos de cada 100 somem quando a resposta demora).</span>
-          </label>
-          <p class="text-[11px] text-slate-500">Arraste as barras ou toque no número para digitar: o resultado muda na hora.</p>
-        </form>
-        <div id="calc-resultado" class="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
-          <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa de perda mensal.</p>
-          <div class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-700 pt-4">
-            Como a conta é feita: mensagens/dia × 30 dias × % que desistem × sua taxa de fechamento × ticket médio.
-            Referência de mercado (contexto, não entra na conta): estudo Harvard Business Review/InsideSales (2011) — contatar um lead em até 5 minutos dá ~21× mais chance de qualificá-lo do que em 30 minutos.
-            <a class="text-emerald-400 underline" href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Fonte: HBR, The Short Life of Online Sales Leads</a>.
+      <form class="agency-calc-grid" id="calc-solucoes">
+        <fieldset class="agency-calc-table">
+          <legend class="sr-only">Soluções que você já usa e impacto das demais</legend>
+          <div class="agency-calc-table-heading" aria-hidden="true"><span>Já uso</span><span>Pedidos extras</span><span>Horas poupadas</span></div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-1" aria-label="Já uso Sites &amp; Google Maps">
+                <span>Sites &amp; Google Maps</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Sites &amp; Google Maps</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Sites &amp; Google Maps</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-2" aria-label="Já uso Aplicativos Android/iOS">
+                <span>Aplicativos Android/iOS</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Aplicativos Android/iOS</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Aplicativos Android/iOS</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-3" aria-label="Já uso Atendimento IA no WhatsApp">
+                <span>Atendimento IA no WhatsApp</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Atendimento IA no WhatsApp</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Atendimento IA no WhatsApp</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-4" aria-label="Já uso Automações">
+                <span>Automações</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Automações</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Automações</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-5" aria-label="Já uso E-mail marketing">
+                <span>E-mail marketing</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com E-mail marketing</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com E-mail marketing</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-6" aria-label="Já uso Gestão de tráfego">
+                <span>Gestão de tráfego</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Gestão de tráfego</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Gestão de tráfego</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-7" aria-label="Já uso Vídeos de marketing">
+                <span>Vídeos de marketing</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Vídeos de marketing</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Vídeos de marketing</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-8" aria-label="Já uso Visibilidade no Google e nas IAs">
+                <span>Visibilidade no Google e nas IAs</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Visibilidade no Google e nas IAs</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Visibilidade no Google e nas IAs</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-9" aria-label="Já uso CRM">
+                <span>CRM</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com CRM</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com CRM</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+            <div class="agency-calc-row" data-solucao>
+              <label class="agency-calc-check">
+                <input type="checkbox" name="uso-10" aria-label="Já uso Banco de dados e painéis">
+                <span>Banco de dados e painéis</span>
+              </label>
+              <label><span class="sr-only">Pedidos extras por mês com Banco de dados e painéis</span><input type="number" min="0" max="100000" inputmode="numeric" placeholder="0" data-pedidos></label>
+              <label><span class="sr-only">Horas poupadas por mês com Banco de dados e painéis</span><input type="number" min="0" max="10000" inputmode="decimal" step="any" placeholder="0" data-horas></label>
+            </div>
+        </fieldset>
+        <div class="agency-calc-side">
+          <fieldset class="agency-calc-params">
+            <legend>Seus números</legend>
+            <label>Pedidos que viram vendas (%)<input type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0" name="conversao"></label>
+            <label>Lucro por venda (<span data-simbolo>R$</span>)<input type="number" min="0" max="1000000" step="any" inputmode="decimal" placeholder="0" name="lucro" data-valor></label>
+            <label>Valor da hora (<span data-simbolo>R$</span>)<input type="number" min="0" max="1000000" step="any" inputmode="decimal" placeholder="0" name="hora" data-valor></label>
+            <label>Investimento mensal (<span data-simbolo>R$</span>)<input type="number" min="0" max="1000000" step="any" inputmode="decimal" placeholder="0" name="custo" data-valor></label>
+          </fieldset>
+          <div class="agency-calc-result" role="status" aria-atomic="true">
+            <p><span>Oportunidade sem as soluções</span><strong data-perda>R$ 0</strong><small>por mês</small></p>
+            <p><span>Ganho líquido se você implantar</span><strong data-ganho>R$ 0</strong><small>por mês</small></p>
           </div>
+          <p class="agency-calc-note" id="calc-note">Estimativa com seus números. Some lucro e tempo poupado sem repetir os mesmos pedidos ou horas. O ganho líquido desconta o investimento informado.</p>
+          <noscript><p>Ative o JavaScript para ver os resultados da estimativa.</p></noscript>
         </div>
-      </div>
+      </form>
     </div>
   </section>
-  <script>
-    (function () {
-      var form = document.getElementById('calc-whats');
-      var saida = document.getElementById('calc-resultado');
-      if (!form || !saida) return;
-      var fmt = { format: function (n) { return window.Moeda ? Moeda.fmt(n) : 'R$ ' + Math.round(n).toLocaleString('pt-BR'); } };
-      function calc() {
-        var d = new FormData(form);
-        var msgs = +d.get('msgs'), tempo = +d.get('tempo'), ticket = +d.get('ticket'), taxa = +d.get('taxa'), desistem = +d.get('desistem');
-        if (![msgs, tempo, ticket, taxa, desistem].every(function (n) { return isFinite(n) && n >= 0; })) return;
-        var leads = msgs * 30;
-        var perdidos = leads * (desistem / 100);
-        var vendas = perdidos * (taxa / 100);
-        var perda = vendas * ticket;
-        saida.innerHTML =
-          '<div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Estimativa com os seus números</div>' +
-          '<div class="text-3xl sm:text-4xl font-extrabold text-white">' + fmt.format(perda) + '<span class="text-base font-bold text-slate-400"> /mês</span></div>' +
-          '<ul class="text-sm text-slate-300 grid gap-1">' +
-          '<li>• ' + Math.round(leads) + ' contatos/mês (' + msgs + '/dia × 30)</li>' +
-          '<li>• ' + Math.round(perdidos) + ' desistem por demora (' + desistem + '% — sua estimativa)</li>' +
-          '<li>• ' + vendas.toFixed(1) + ' vendas perdidas/mês (taxa ' + taxa + '%)</li>' +
-          '<li>• resposta hoje: ' + tempo + ' min</li></ul>' +
-          '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm transition-all" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
-        var msg = 'Olá André! Calculei no site: perco cerca de ' + fmt.format(perda) + '/mês no WhatsApp (' + msgs + ' mensagens/dia, resposta em ' + tempo + ' min, ticket ' + fmt.format(ticket) + ', fechamento ' + taxa + '%, desistência ' + desistem + '%). Quero entender como resolver.';
-        document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-      }
-      var usou = false;
-      form.addEventListener('input', function (e) {
-        var x = e.target;
-        if (x.type === 'range') { var n = form.querySelector('[name="' + x.name + '_num"]'); if (n) n.value = x.value; }
-        else if (x.type === 'number') { var r = form.querySelector('[name="' + x.name.replace(/_num$/, '') + '"]'); if (r) r.value = x.value; }
-        calc();
-        if (!usou && window.RetencaoVideos && window.RetencaoVideos.evento) { usou = true; window.RetencaoVideos.evento('calculadora-whatsapp', 0, 'calculadora'); }
-      });
-      calc();
-    })();
-  </script>
 
   <!-- PERGUNTAS FREQUENTES -->
   <section id="faq" class="py-20 sm:py-24 bg-white border-b border-slate-200/80">
