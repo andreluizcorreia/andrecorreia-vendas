@@ -1899,24 +1899,39 @@
         <p class="text-slate-600 mt-4">Digite os números do seu negócio. A conta usa só o que você informar — nenhuma média inventada.</p>
       </div>
       <div class="grid md:grid-cols-2 gap-8 items-start">
-        <form id="calc-whats" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4">
+        <form id="calc-whats" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm grid gap-4" onsubmit="return false">
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Mensagens de clientes por dia
-            <input required min="1" max="100000" step="1" type="number" name="msgs" placeholder="ex.: 40" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="msgs" min="1" max="500" step="1" value="40" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Mensagens de clientes por dia (arraste)">
+              <input type="number" name="msgs_num" min="1" max="500" step="1" value="40" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Mensagens de clientes por dia (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Tempo médio de resposta hoje (minutos)
-            <input required min="1" max="10080" step="1" type="number" name="tempo" placeholder="ex.: 120" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="tempo" min="1" max="1440" step="1" value="120" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Tempo médio de resposta hoje (minutos) (arraste)">
+              <input type="number" name="tempo_num" min="1" max="1440" step="1" value="120" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Tempo médio de resposta hoje (minutos) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Ticket médio (R$)
-            <input required min="1" max="1000000" step="0.01" type="number" name="ticket" placeholder="ex.: 350" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="ticket" min="10" max="5000" step="10" value="350" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Ticket médio (R$) (arraste)">
+              <input type="number" name="ticket_num" min="10" max="5000" step="10" value="350" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Ticket médio (R$) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Taxa de fechamento (%)
-            <input required min="0.1" max="100" step="0.1" type="number" name="taxa" placeholder="ex.: 20" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="taxa" min="1" max="100" step="1" value="20" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Taxa de fechamento (%) (arraste)">
+              <input type="number" name="taxa_num" min="1" max="100" step="1" value="20" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Taxa de fechamento (%) (digitar)">
+            </span>
           </label>
           <label class="grid gap-1 text-sm font-semibold text-slate-700">Clientes que desistem por demora (%)
-            <input required min="0" max="100" step="1" type="number" name="desistem" placeholder="a sua estimativa" class="px-3 py-2.5 rounded-xl border border-slate-300 font-normal text-slate-900">
+            <span class="flex items-center gap-3">
+              <input type="range" name="desistem" min="0" max="100" step="1" value="30" class="h-11 min-w-0 flex-1 cursor-pointer accent-emerald-600" aria-label="Clientes que desistem por demora (%) (arraste)">
+              <input type="number" name="desistem_num" min="0" max="100" step="1" value="30" class="h-11 w-24 rounded-xl border border-slate-300 px-2 text-right font-normal text-slate-900" aria-label="Clientes que desistem por demora (%) (digitar)">
+            </span>
             <span class="text-[11px] font-normal text-slate-500">Não existe fonte pública confiável para o seu nicho: use a sua estimativa (ex.: quantos de cada 100 somem quando a resposta demora).</span>
           </label>
-          <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm transition-all shadow-md">Calcular minha perda</button>
+          <p class="text-[11px] text-slate-500">Arraste as barras ou toque no número para digitar: o resultado muda na hora.</p>
         </form>
         <div id="calc-resultado" class="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-700 grid gap-4">
           <p class="text-sm text-slate-300">Preencha ao lado para ver a estimativa de perda mensal.</p>
@@ -1935,8 +1950,7 @@
       var saida = document.getElementById('calc-resultado');
       if (!form || !saida) return;
       var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
+      function calc() {
         var d = new FormData(form);
         var msgs = +d.get('msgs'), tempo = +d.get('tempo'), ticket = +d.get('ticket'), taxa = +d.get('taxa'), desistem = +d.get('desistem');
         if (![msgs, tempo, ticket, taxa, desistem].every(function (n) { return isFinite(n) && n >= 0; })) return;
@@ -1953,11 +1967,19 @@
           '<li>• ' + vendas.toFixed(1) + ' vendas perdidas/mês (taxa ' + taxa + '%)</li>' +
           '<li>• resposta hoje: ' + tempo + ' min</li></ul>' +
           '<a id="calc-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white font-extrabold text-sm transition-all" href="#">Quero resolver isso no WhatsApp →</a>' +
-          '<p class="text-[11px] text-slate-400">Estimativa, não promessa: depende dos números que você digitou.</p>';
+          '<p class="text-[11px] text-slate-400">Estimativa, não promessa. Mexa nas barras para ver outros cenários.</p>';
         var msg = 'Olá André! Calculei no site: perco cerca de ' + fmt.format(perda) + '/mês no WhatsApp (' + msgs + ' mensagens/dia, resposta em ' + tempo + ' min, ticket ' + fmt.format(ticket) + ', fechamento ' + taxa + '%, desistência ' + desistem + '%). Quero entender como resolver.';
         document.getElementById('calc-wa').href = 'https://wa.me/351933303995?text=' + encodeURIComponent(msg);
-        if (window.RetencaoVideos && window.RetencaoVideos.evento) window.RetencaoVideos.evento('calculadora-whatsapp', 0, 'calculadora');
+      }
+      var usou = false;
+      form.addEventListener('input', function (e) {
+        var x = e.target;
+        if (x.type === 'range') { var n = form.querySelector('[name="' + x.name + '_num"]'); if (n) n.value = x.value; }
+        else if (x.type === 'number') { var r = form.querySelector('[name="' + x.name.replace(/_num$/, '') + '"]'); if (r) r.value = x.value; }
+        calc();
+        if (!usou && window.RetencaoVideos && window.RetencaoVideos.evento) { usou = true; window.RetencaoVideos.evento('calculadora-whatsapp', 0, 'calculadora'); }
       });
+      calc();
     })();
   </script>
 
