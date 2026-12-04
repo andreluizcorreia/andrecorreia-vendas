@@ -92,7 +92,7 @@ export async function ligarDemo(em) {
   let ocupado = false;
   let preparandoAudio = false;
   let recorder, tempoGravacao, stream;
-  let chamada, tempoLigacao;
+  let chamada, tempoLigacao, microfoneChamada;
   let casoExemplo = false;
   const historico = [];
   const avisar = texto => { feedback.textContent = texto; };
@@ -292,6 +292,8 @@ export async function ligarDemo(em) {
   function encerrarLigacao(aviso) {
     const anterior = chamada;
     chamada = null;
+    microfoneChamada?.stop();
+    microfoneChamada = null;
     clearTimeout(tempoLigacao);
     chamar.textContent = "Falar com a atendente agora";
     if (aviso) avisar(aviso);
@@ -306,12 +308,13 @@ export async function ligarDemo(em) {
     try {
       avisar("Conectando o microfone…");
       const permissao = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-      permissao.getTracks().forEach(t => t.stop());
+      microfoneChamada = permissao.getAudioTracks()[0];
+      if (!microfoneChamada) throw Error();
       const modulo = await import(SDK_VAPI);
-      const Vapi = modulo.default;
+      const Vapi = modulo.default?.default ?? modulo.default;
       if (typeof Vapi?.prototype?.reconnect !== "function") throw Error();
       const reserva = await pedido("/voz", {});
-      const local = new Vapi("demo-browser");
+      const local = new Vapi("demo-browser", undefined, undefined, { audioSource: microfoneChamada });
       chamada = local;
       local.on("call-start", () => {
         if (chamada !== local) return;
@@ -331,7 +334,7 @@ export async function ligarDemo(em) {
   });
   window.addEventListener("pagehide", () => {
     stream?.getTracks().forEach(t => t.stop());
-    if (chamada) encerrarLigacao();
+    if (chamada || microfoneChamada) encerrarLigacao();
     fala?.cancel();
   });
 
