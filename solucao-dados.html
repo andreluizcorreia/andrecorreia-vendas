@@ -16,7 +16,7 @@
     .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     html { scroll-behavior: smooth; }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Banco de dados e painéis para pequenas empresas", "serviceType": "Painéis de indicadores e integração de dados", "provider": {"@type": "ProfessionalService", "name": "André Correia — Soluções Digitais & IA", "url": "https://agencia.andrecorreia01.com.br/"}, "areaServed": ["BR", "PT"], "offers": {"@type": "AggregateOffer", "priceCurrency": "BRL", "lowPrice": 1197, "highPrice": 5997}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Banco de dados e painéis para pequenas empresas", "serviceType": "Painéis de indicadores e integração de dados", "provider": {"@type": "ProfessionalService", "name": "André Correia — Soluções Digitais & IA", "url": "https://agencia.andrecorreia01.com.br/"}, "areaServed": ["BR", "PT"]}</script>
   <script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é um painel de dados, em palavras simples?", "acceptedAnswer": {"@type": "Answer", "text": "É uma tela com os números mais importantes do seu negócio, em gráficos fáceis de ler, que se atualiza sozinha. Em vez de montar planilha toda semana, você abre o painel e vê."}}, {"@type": "Question", "name": "Que números aparecem no painel?", "acceptedAnswer": {"@type": "Answer", "text": "Os que você usa para decidir: vendas, faturamento, de onde vêm os clientes, quanto custou cada cliente nos anúncios, visitas do site, conversas do WhatsApp, clientes que voltaram. Escolhemos juntos; menos é mais."}}, {"@type": "Question", "name": "Preciso trocar os sistemas que já uso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ligamos o que você já tem: planilhas, sistema de vendas, loja online, Google, anúncios, CRM. O painel junta tudo sem mudar a rotina da equipe."}}, {"@type": "Question", "name": "O painel se atualiza sozinho?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os dados chegam automaticamente, em geral de hora em hora ou uma vez por dia, conforme a fonte. Ninguém precisa copiar e colar números."}}, {"@type": "Question", "name": "Qual ferramenta vocês usam?", "acceptedAnswer": {"@type": "Answer", "text": "Para começar, normalmente o Looker Studio, do Google, que é gratuito. Quando há muitos dados ou várias fontes, montamos uma base central (um banco de dados) e ligamos o painel a ela."}}, {"@type": "Question", "name": "Tem custo de ferramenta além do vosso preço?", "acceptedAnswer": {"@type": "Answer", "text": "No plano Simples, em geral não: o Looker Studio é gratuito. Em projetos maiores pode haver custo pequeno de banco de dados ou de conectores, pago direto por você ao fornecedor, a preço de custo."}}, {"@type": "Question", "name": "Consigo ver no celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O painel abre no navegador do celular e do computador, e pode ser compartilhado só com quem você escolher."}}, {"@type": "Question", "name": "Quanto tempo leva?", "acceptedAnswer": {"@type": "Answer", "text": "Um painel com até 2 fontes fica pronto em cerca de 3 a 5 dias. Com 3 a 5 fontes, cerca de 7 a 10 dias. A base central com todos os sistemas, cerca de 15 a 30 dias."}}, {"@type": "Question", "name": "E se os meus dados estiverem bagunçados?", "acceptedAnswer": {"@type": "Answer", "text": "É o normal. Parte do trabalho é limpar: nomes repetidos, datas em formatos diferentes, vendas lançadas duas vezes. Mostramos o que encontramos antes de montar o painel."}}, {"@type": "Question", "name": "Os dados ficam seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os acessos são por pessoa, as contas ficam no seu nome e seguimos a LGPD (Brasil) e o RGPD (Portugal). Nos painéis, sempre que possível, mostramos totais e não dados pessoais de clientes."}}, {"@type": "Question", "name": "Vou depender de vocês para ler os números?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Fazemos um treino curto de leitura e deixamos uma explicação de cada número no próprio painel. A mensalidade cobre atualizações e ajustes."}}, {"@type": "Question", "name": "O que é o painel de retenção de vídeos?", "acceptedAnswer": {"@type": "Answer", "text": "É um exemplo do que fazemos: mostra quantas pessoas assistiram a cada segundo de um vídeo e onde desistiram. Ajuda a cortar a parte que faz as pessoas saírem. Veja em Vídeos de marketing."}}, {"@type": "Question", "name": "Serve para negócio pequeno?", "acceptedAnswer": {"@type": "Answer", "text": "Serve. Mesmo com poucos números, ver vendas, origem dos clientes e custo dos anúncios num lugar só já evita decisões no escuro. O plano Simples foi feito para isso."}}]}</script>
   <link rel="stylesheet" href="/imperio-chat.css">
   <script src="/assets/site.js" defer></script>
@@ -34,8 +34,8 @@
     <span class="hidden sm:inline text-slate-500">•</span>
     <span>Você vê funcionando antes de pagar</span>
     <span class="text-slate-500">•</span>
-    <label class="inline-flex items-center gap-1"><span class="sr-only">Moeda dos preços</span>
-      <select data-moeda-sel class="bg-slate-800 text-white text-xs rounded-md border border-slate-600 px-1.5 py-0.5 cursor-pointer" aria-label="Moeda dos preços">
+    <label class="inline-flex items-center gap-1"><span class="sr-only">Moeda</span>
+      <select data-moeda-sel class="bg-slate-800 text-white text-xs rounded-md border border-slate-600 px-1.5 py-0.5 cursor-pointer" aria-label="Moeda">
         <option value="BRL">🇧🇷 R$</option><option value="EUR">🇵🇹 €</option><option value="USD">🇺🇸 US$</option>
       </select>
     </label>
@@ -184,7 +184,7 @@
           <li><a href="#seguranca" class="underline underline-offset-4">Dados seguros</a></li>
           <li><a href="#combina" class="underline underline-offset-4">Combina com</a></li>
           <li><a href="#calculadora" class="underline underline-offset-4">Calculadora</a></li>
-          <li><a href="#precos" class="underline underline-offset-4">Preços e garantia</a></li>
+          <li><a href="#precos" class="underline underline-offset-4">Orçamento e garantia</a></li>
           <li><a href="#faq" class="underline underline-offset-4">Perguntas frequentes</a></li>
         </ol>
       </details>
@@ -344,7 +344,7 @@
       <div class="rolar"><table class="tabela bg-white">
         <thead><tr><th>Critério</th><th>Planilha à mão</th><th>Relatórios de cada ferramenta</th><th>Painel com a nossa equipe</th></tr></thead>
         <tbody>
-          <tr><td>Custo inicial</td><td>Zero</td><td>Zero</td><td>A partir de <span data-p="1197|197|217">R$ 1.197</span></td></tr>
+          <tr><td>Custo inicial</td><td>Zero</td><td>Zero</td><td>Sob orçamento, conforme o que você precisa</td></tr>
           <tr><td>Tempo da equipe</td><td>Horas por semana</td><td>Abrir várias telas</td><td>Abrir uma tela</td></tr>
           <tr><td>Tudo num lugar só</td><td>Se alguém juntar</td><td>Não</td><td>Sim</td></tr>
           <tr><td>Atualização</td><td>Quando alguém lembra</td><td>Automática, mas separada</td><td>Automática e junta</td></tr>
@@ -472,16 +472,17 @@
   </script>
 
   <!-- 15. PREÇOS -->
-  <section id="precos" class="py-16 bg-slate-50 border-b border-slate-200/80" aria-label="Preços">
+  <section id="precos" class="py-16 bg-slate-50 border-b border-slate-200/80" aria-label="Orçamento">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Preços: 3 níveis, sem surpresa</h2>
-      <p class="text-sm text-slate-600 mb-6">Implantação "a partir de", paga uma vez, mais a mensalidade de atualização. Custos de ferramentas, quando houver, são pagos direto por você ao fornecedor.</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Quanto custa? Orçamento sob medida</h2>
+      <p class="text-sm text-slate-600 mb-6">Cada negócio é diferente, por isso não temos tabela fixa. Conte o que você precisa e receba um orçamento sem compromisso, na moeda do seu país (Brasil, Portugal ou EUA). Os níveis abaixo ajudam a explicar o que você quer.</p>
       <div class="grid md:grid-cols-3 gap-4">
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="1197|197|217">R$ 1.197</span></p><p class="text-sm text-slate-600 mt-1">+ <span data-p="177|29|32">R$ 177</span>/mês · 1 painel, até 2 fontes</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="2397|397|437">R$ 2.397</span></p><p class="text-sm text-slate-600 mt-1">+ <span data-p="417|69|76">R$ 417</span>/mês · 3 a 5 fontes + painel de retenção de vídeos</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="5997|997|1097">R$ 5.997</span></p><p class="text-sm text-slate-600 mt-1">+ <span data-p="587|97|107">R$ 587</span>/mês · todos os sistemas + base central</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3></div>
       </div>
       <p class="text-sm text-slate-700 mt-4"><strong>Sem fidelidade:</strong> cancele quando quiser, com 30 dias de aviso. O painel e os dados continuam seus.</p>
+      <p class="mt-6"><a data-orcamento href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9%21%20Quero%20um%20or%C3%A7amento%20de%20Dados%20e%20pain%C3%A9is." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold">Pedir orçamento de Dados e painéis no WhatsApp →</a></p>
     </div>
   </section>
 

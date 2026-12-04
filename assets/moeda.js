@@ -69,7 +69,9 @@
       sel.addEventListener('change', function () { Moeda.definir(sel.value, true); });
     });
     // seletor junto de cada tabela de preços
+    // (04/12/2026) Sem tabela de preços no site: só aparece se alguma página voltar a ter valores [data-p].
     document.querySelectorAll('#precos h2').forEach(function (h) {
+      if (!h.closest('#precos').querySelector('[data-p]')) return;
       var d = document.createElement('div');
       d.className = 'flex flex-wrap items-center gap-2 mb-4 text-xs text-slate-600';
       d.innerHTML = '<span>Ver preços em:</span>' +

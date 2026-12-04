@@ -16,7 +16,7 @@
     .rolar { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     html { scroll-behavior: smooth; }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Automações de tarefas para pequenas empresas", "serviceType": "Automação de processos e integração entre sistemas", "provider": {"@type": "ProfessionalService", "name": "André Correia — Soluções Digitais & IA", "url": "https://agencia.andrecorreia01.com.br/"}, "areaServed": ["BR", "PT"], "offers": {"@type": "AggregateOffer", "priceCurrency": "BRL", "lowPrice": 597, "highPrice": 4197}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Automações de tarefas para pequenas empresas", "serviceType": "Automação de processos e integração entre sistemas", "provider": {"@type": "ProfessionalService", "name": "André Correia — Soluções Digitais & IA", "url": "https://agencia.andrecorreia01.com.br/"}, "areaServed": ["BR", "PT"]}</script>
   <script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é uma automação, em palavras simples?", "acceptedAnswer": {"@type": "Answer", "text": "É uma tarefa repetida que passa a acontecer sozinha. Exemplo: chegou um pedido no site, o cliente recebe a confirmação no WhatsApp, a venda entra na planilha e você recebe um aviso, sem ninguém copiar nada."}}, {"@type": "Question", "name": "Que tarefas dá para automatizar?", "acceptedAnswer": {"@type": "Answer", "text": "As que se repetem sempre do mesmo jeito: confirmar agendamento, lembrar consulta, passar dados do formulário para a planilha ou o CRM, emitir cobrança, mandar relatório, avisar a equipe, pedir avaliação no Google depois da venda."}}, {"@type": "Question", "name": "Preciso trocar os programas que já uso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ligamos o que você já tem: WhatsApp, e-mail, planilhas do Google, agenda, loja online, sistema de vendas, CRM. A automação trabalha entre eles."}}, {"@type": "Question", "name": "Quanto tempo leva?", "acceptedAnswer": {"@type": "Answer", "text": "Uma automação simples fica pronta em cerca de 1 a 3 dias. Até 3 automações ligadas entre si, cerca de 5 a 10 dias. Com IA e vários sistemas, cerca de 15 dias. Depois, 30 dias de ajustes grátis."}}, {"@type": "Question", "name": "E se uma automação falhar?", "acceptedAnswer": {"@type": "Answer", "text": "Você recebe um aviso na hora, com o que falhou. Cada automação tem um plano B (por exemplo: se o WhatsApp não enviar, vai por e-mail) e nós corrigimos dentro da mensalidade."}}, {"@type": "Question", "name": "Qual ferramenta vocês usam?", "acceptedAnswer": {"@type": "Answer", "text": "Escolhemos conforme o caso: ferramentas de automação conhecidas no mercado (como Make, Zapier ou n8n), scripts do Google e as ligações oficiais de cada programa. Sempre com a conta no seu nome."}}, {"@type": "Question", "name": "Tem custo de ferramenta além do vosso preço?", "acceptedAnswer": {"@type": "Answer", "text": "Muitas automações cabem em planos gratuitos. Quando o volume cresce, a ferramenta pode cobrar uma assinatura pequena, paga direto por você ao fornecedor, a preço de custo."}}, {"@type": "Question", "name": "A automação manda mensagem sozinha para o cliente?", "acceptedAnswer": {"@type": "Answer", "text": "Pode mandar mensagens combinadas, como confirmação, lembrete e pós-venda, sempre com o consentimento do cliente e com opção de sair da lista."}}, {"@type": "Question", "name": "O que muda com IA nas automações?", "acceptedAnswer": {"@type": "Answer", "text": "A IA lê e entende textos: separa pedidos de reclamações, resume conversas, preenche campos a partir de um e-mail ou de um PDF. Assim dá para automatizar tarefas que antes precisavam de uma pessoa a ler."}}, {"@type": "Question", "name": "Vou perder o controle do que está a acontecer?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você recebe um resumo do que rodou, e cada automação tem uma explicação curta por escrito. Pode pausar qualquer uma quando quiser."}}, {"@type": "Question", "name": "Os dados ficam seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Usamos acessos com o mínimo de permissão, as contas ficam no seu nome e seguimos a LGPD (Brasil) e o RGPD (Portugal)."}}, {"@type": "Question", "name": "Por que o plano Simples é por automação?", "acceptedAnswer": {"@type": "Answer", "text": "Porque muitas empresas só precisam de uma ou duas: por exemplo, confirmar agendamentos. Você paga só pelo que usa e pode juntar outras depois."}}, {"@type": "Question", "name": "Serve para negócio pequeno?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, é onde mais rende: numa equipe pequena, cada hora livre de tarefa repetida vira hora de atender e vender."}}]}</script>
   <link rel="stylesheet" href="/imperio-chat.css">
   <script src="/assets/site.js" defer></script>
@@ -34,8 +34,8 @@
     <span class="hidden sm:inline text-slate-500">•</span>
     <span>Você vê funcionando antes de pagar</span>
     <span class="text-slate-500">•</span>
-    <label class="inline-flex items-center gap-1"><span class="sr-only">Moeda dos preços</span>
-      <select data-moeda-sel class="bg-slate-800 text-white text-xs rounded-md border border-slate-600 px-1.5 py-0.5 cursor-pointer" aria-label="Moeda dos preços">
+    <label class="inline-flex items-center gap-1"><span class="sr-only">Moeda</span>
+      <select data-moeda-sel class="bg-slate-800 text-white text-xs rounded-md border border-slate-600 px-1.5 py-0.5 cursor-pointer" aria-label="Moeda">
         <option value="BRL">🇧🇷 R$</option><option value="EUR">🇵🇹 €</option><option value="USD">🇺🇸 US$</option>
       </select>
     </label>
@@ -183,7 +183,7 @@
           <li><a href="#seguranca" class="underline underline-offset-4">Segurança</a></li>
           <li><a href="#combina" class="underline underline-offset-4">Combina com</a></li>
           <li><a href="#calculadora" class="underline underline-offset-4">Calculadora</a></li>
-          <li><a href="#precos" class="underline underline-offset-4">Preços e garantia</a></li>
+          <li><a href="#precos" class="underline underline-offset-4">Orçamento e garantia</a></li>
           <li><a href="#faq" class="underline underline-offset-4">Perguntas frequentes</a></li>
         </ol>
       </details>
@@ -326,7 +326,7 @@
       <div class="rolar"><table class="tabela bg-white">
         <thead><tr><th>Critério</th><th>Fazer à mão</th><th>Montar sozinho</th><th>Com a nossa equipe</th></tr></thead>
         <tbody>
-          <tr><td>Custo inicial</td><td>Zero</td><td>Zero, mas o seu tempo</td><td>A partir de <span data-p="597|99|109">R$ 597</span></td></tr>
+          <tr><td>Custo inicial</td><td>Zero</td><td>Zero, mas o seu tempo</td><td>Sob orçamento, conforme o que você precisa</td></tr>
           <tr><td>Horas da equipe</td><td>Todas as semanas</td><td>Muitas no início</td><td>Quase nenhuma</td></tr>
           <tr><td>Erros de digitação</td><td>Frequentes</td><td>Menos</td><td>Menos, com conferência</td></tr>
           <tr><td>Aviso se algo falhar</td><td>—</td><td>Raramente configurado</td><td>Sim, na hora</td></tr>
@@ -455,16 +455,17 @@
   </script>
 
   <!-- 14. PREÇOS -->
-  <section id="precos" class="py-16 bg-white border-b border-slate-200/80" aria-label="Preços">
+  <section id="precos" class="py-16 bg-white border-b border-slate-200/80" aria-label="Orçamento">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Preços: 3 níveis, sem surpresa</h2>
-      <p class="text-sm text-slate-600 mb-6">Implantação "a partir de", paga uma vez, mais a mensalidade de acompanhamento e ajustes. Assinaturas de ferramentas, quando houver, são pagas direto por você ao fornecedor.</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Quanto custa? Orçamento sob medida</h2>
+      <p class="text-sm text-slate-600 mb-6">Cada negócio é diferente, por isso não temos tabela fixa. Conte o que você precisa e receba um orçamento sem compromisso, na moeda do seu país (Brasil, Portugal ou EUA). Os níveis abaixo ajudam a explicar o que você quer.</p>
       <div class="grid md:grid-cols-3 gap-4">
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="597|99|109">R$ 597</span></p><p class="text-sm text-slate-600 mt-1">por automação + <span data-p="177|29|32">R$ 177</span>/mês · ex.: formulário → planilha → aviso no WhatsApp</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="1797|297|327">R$ 1.797</span></p><p class="text-sm text-slate-600 mt-1">+ <span data-p="417|69|76">R$ 417</span>/mês · até 3 automações ligadas entre si</p></div>
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3><p class="text-2xl font-extrabold text-emerald-700">a partir de <span data-p="4197|697|767">R$ 4.197</span></p><p class="text-sm text-slate-600 mt-1">+ <span data-p="587|97|107">R$ 587</span>/mês · automações com IA e integração entre sistemas</p></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Simples</h3></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Intermediário</h3></div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-900 mb-1">Completo</h3></div>
       </div>
       <p class="text-sm text-slate-700 mt-4"><strong>Sem fidelidade:</strong> cancele quando quiser, com 30 dias de aviso. As automações e as contas continuam suas.</p>
+      <p class="mt-6"><a data-orcamento href="https://wa.me/351933303995?text=Ol%C3%A1%20Andr%C3%A9%21%20Quero%20um%20or%C3%A7amento%20de%20Automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold">Pedir orçamento de Automações no WhatsApp →</a></p>
     </div>
   </section>
 
