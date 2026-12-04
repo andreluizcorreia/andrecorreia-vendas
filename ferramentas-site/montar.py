@@ -82,7 +82,7 @@ def montar():
             t = t.replace("</head>", '  <script src="/assets/moeda.js" defer></script>\n</head>', 1)
         if "painel-retencao/retencao.js" not in t:
             t = t.replace("</body>", '  <script>window.RETENCAO_URL = "https://imperio-retencao.andreluizlimacorreia.workers.dev";</script>\n  <script src="painel-retencao/retencao.js" defer></script>\n</body>', 1)
-        assert t.count("<header") == 1 and t.count("<footer") == 1, (nome, t.count("<header"), t.count("<footer"))
+        assert t.count("<header class=\"sticky") == 1 and t.count("<footer") == 1, (nome, t.count("<header"), t.count("<footer"))
         gravar(p, t)
     print("montadas:", len(PAGINAS), "páginas")
 

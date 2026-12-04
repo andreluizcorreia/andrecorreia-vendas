@@ -85,6 +85,7 @@ export async function ligarDemo(em) {
   const enviar = buscar('button[type="submit"]');
   const feedback = buscar("[data-feedback]");
   const fala = window.speechSynthesis;
+  fala?.getVoices(); // Edge carrega a lista de vozes neurais de forma assíncrona
   const microfone = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext && window.OfflineAudioContext);
   let perfil = radios.find(r => r.checked).value;
   let sessao = crypto.randomUUID();
@@ -120,7 +121,7 @@ export async function ligarDemo(em) {
     foto.disabled = !ativo || ocupado || preparandoAudio || Boolean(recorder || chamada);
     campo.disabled = enviar.disabled = sugestao.disabled = foto.disabled;
     gravar.disabled = !ativo || ocupado || preparandoAudio || !microfone || Boolean(chamada);
-    chamar.disabled = ocupado || preparandoAudio || Boolean(recorder);
+    if (chamar) chamar.disabled = ocupado || preparandoAudio || Boolean(recorder);
   }
 
   function mensagem(texto, visitante = false, comVoz = false) {
@@ -135,7 +136,11 @@ export async function ligarDemo(em) {
       ouvir.className = "demo-escutar";
       ouvir.textContent = "Ouvir resposta";
       ouvir.onclick = () => {
-        const voz = fala.getVoices().find(v => v.localService && /^pt[-_]br$/i.test(v.lang));
+        // Preferência: vozes neurais da Microsoft (Edge) > Google > qualquer pt-BR do aparelho.
+        const masculina = /daniel|ant[oô]nio|donato|f[aá]bio|humberto|j[uú]lio|nicolau|val[eé]rio|felipe|ricardo|male\b/i;
+        const vozes = fala.getVoices().filter(v => /^pt[-_]br$/i.test(v.lang) && !masculina.test(v.name));
+        const preferida = [/thalita/i, /francisca/i, /natural/i, /google/i, /maria|luciana|vit[oó]ria|fernanda|female/i];
+        const voz = preferida.map(r => vozes.find(v => r.test(v.name))).find(Boolean) || vozes[0];
         if (!voz) {
           avisar("A voz brasileira não está disponível neste dispositivo. Você pode ler a resposta acima.");
           return;
@@ -295,12 +300,12 @@ export async function ligarDemo(em) {
     microfoneChamada?.stop();
     microfoneChamada = null;
     clearTimeout(tempoLigacao);
-    chamar.textContent = "Falar com a atendente agora";
+    if (chamar) chamar.textContent = "Falar com a atendente agora";
     if (aviso) avisar(aviso);
     travar();
     if (anterior) void anterior.stop().catch(() => undefined);
   }
-  chamar.addEventListener("click", async () => {
+  chamar?.addEventListener("click", async () => {
     if (chamada) return encerrarLigacao("Chamada encerrada.");
     preparandoAudio = true;
     travar();
@@ -343,7 +348,7 @@ export async function ligarDemo(em) {
     const config = await pedido("/status");
     ativo = config.chat === true;
     casoExemplo = config.exemplo === true;
-    chamar.hidden = !(config.voz === true && navigator.mediaDevices?.getUserMedia);
+    if (chamar) chamar.hidden = !(config.voz === true && navigator.mediaDevices?.getUserMedia);
     if (casoExemplo) buscar("[data-modo]").textContent = "Conversa simulada · exemplo";
     abrirPerfil();
     if (!ativo) avisar("A demonstração está temporariamente indisponível.");
