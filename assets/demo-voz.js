@@ -1,6 +1,6 @@
 // Demo do Atendente de voz: o visitante escolhe um negócio e fala com a atendente pelo microfone (até 1 min).
 const ROOT = "/api/demo-atendimento";
-const SDK_VAPI = "https://cdn.jsdelivr.net/npm/@vapi-ai/web@3.1.1/+esm";
+const SDK_VAPI = "/assets/vendor/vapi-web-3.1.1.js";
 const ERROS = {
   limite_diario: "A demonstração chegou ao limite de hoje. Volte amanhã.",
   limite_visitante: "Você já usou as ligações de teste de hoje.",
@@ -31,8 +31,11 @@ function iniciar(em) {
   opcoes.forEach(o => o.addEventListener("change", escolher));
 
   function fala(quem, texto) {
+    const classe = quem === "user" ? "voz-eu" : "voz-ia";
+    const ultimo = legenda.lastElementChild;
+    if (ultimo?.className === classe) { ultimo.textContent += " " + texto; return; }
     const p = document.createElement("p");
-    p.className = quem === "user" ? "voz-eu" : "voz-ia";
+    p.className = classe;
     p.textContent = (quem === "user" ? "Você: " : "Atendente: ") + texto;
     legenda.append(p);
     while (legenda.children.length > 4) legenda.firstChild.remove();
@@ -93,7 +96,8 @@ function iniciar(em) {
       fim = setTimeout(() => encerrar("Fim do teste de 1 minuto."), (reserva.segundos || 60) * 1000);
       await local.reconnect(reserva, { clientSideNoiseCancellationEnabled: false });
     } catch (erro) {
-      encerrar(ERROS[erro?.name] ?? ERROS[erro?.message] ?? ERROS.voz_indisponivel);
+      const codigo = erro?.name === "Error" ? erro?.message : erro?.name;
+      encerrar((ERROS[codigo] ?? ERROS.voz_indisponivel) + (codigo && !ERROS[codigo] ? " (código: " + codigo + ")" : ""));
     }
   });
 

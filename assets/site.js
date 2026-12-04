@@ -63,41 +63,42 @@
   });
 })();
 
-/* Compartilhada entre a home e as páginas de solução. */
+/* Compartilhada entre a home e as páginas de solução.
+   Sem botão de pausa (decisão do André, 04/12): a animação para sozinha depois de 3 voltas
+   (WCAG 2.2.2) e pausa/retoma ao tocar na palavra. Respeita "reduzir movimento". */
 (function () {
   var movimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-rotator]').forEach(function (rotator) {
     var palavras = rotator.dataset.termos.split(' | ').map(function (palavra) { return Array.from(palavra); });
     var texto = rotator.querySelector('.agency-rotator-word');
-    var botao = rotator.closest('.agency-heading-main, .agency-heading-line').querySelector('.agency-rotator-control');
-    var atual = 0, tamanho = palavras[0].length, apagando = true, ativo = true, visivel = true, timer;
+    var atual = 0, tamanho = palavras[0].length, apagando = true, ativo = true, visivel = true, voltas = 0, timer;
     function desenhar() { texto.textContent = palavras[atual].slice(0, tamanho).join(''); }
     function agendar(atraso) {
       clearTimeout(timer);
       if (ativo && visivel && !movimento.matches && !document.hidden) timer = setTimeout(passo, atraso);
     }
+    function parar() { ativo = false; atual = 0; tamanho = palavras[0].length; apagando = true; desenhar(); rotator.removeAttribute('data-ativa'); }
     function passo() {
       if (apagando) {
         if (tamanho > 0) { tamanho -= 1; desenhar(); agendar(30); return; }
         atual = (atual + 1) % palavras.length;
+        if (atual === 0 && ++voltas >= 3) { tamanho = 0; apagando = false; }
         apagando = false;
       }
       tamanho += 1;
       desenhar();
       apagando = tamanho === palavras[atual].length;
+      if (apagando && voltas >= 3 && atual === 0) return parar();
       agendar(apagando ? 2100 : 55);
     }
     function atualizar() {
-      botao.hidden = movimento.matches;
       if (movimento.matches) { atual = 0; tamanho = palavras[0].length; apagando = true; desenhar(); }
-      var animando = ativo && !movimento.matches;
-      rotator.toggleAttribute('data-ativa', animando);
-      botao.setAttribute('aria-label', ativo ? 'Pausar animação do título' : 'Retomar animação do título');
-      botao.firstElementChild.textContent = ativo ? 'Ⅱ' : '▶';
+      rotator.toggleAttribute('data-ativa', ativo && !movimento.matches);
       agendar(2100);
     }
-    botao.addEventListener('click', function () {
-      ativo = !ativo;
+    rotator.title = 'Toque para pausar ou continuar';
+    rotator.addEventListener('click', function () {
+      ativo = !ativo; if (ativo) voltas = 0;
       if (!ativo) { tamanho = palavras[atual].length; apagando = true; desenhar(); }
       atualizar();
     });

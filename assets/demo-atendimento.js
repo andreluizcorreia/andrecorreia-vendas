@@ -5,7 +5,7 @@ const exemplos = {
 };
 
 const ROOT = "/api/demo-atendimento";
-const SDK_VAPI = "https://cdn.jsdelivr.net/npm/@vapi-ai/web@3.1.1/+esm";
+const SDK_VAPI = "/assets/vendor/vapi-web-3.1.1.js";
 const mensagensDeErro = {
   limite_diario: "A demonstração chegou ao limite de hoje. Volte amanhã.",
   limite_visitante: "Você chegou ao limite desta conversa de teste.",
