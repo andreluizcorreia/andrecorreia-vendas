@@ -1,3 +1,7 @@
+// Acesso de dono: o link com ?dono=... guarda a chave neste navegador e libera os testes do André.
+const DONO = (() => { try { const q = new URLSearchParams(location.search).get("dono");
+  if (q) { localStorage.setItem("demo-dono", q); history.replaceState(null, "", location.pathname + location.hash); }
+  return localStorage.getItem("demo-dono") || ""; } catch { return ""; } })();
 const exemplos = {
   clinica: ["Clínica Horizonte", "CH", "Olá! Quer saber o horário ou simular uma primeira avaliação?", "Tem horário pela manhã?"],
   reformas: ["Prumo Reformas", "PR", "Olá! Posso te orientar com um orçamento de exemplo. Qual é a reforma?", "Como funciona o orçamento?"],
@@ -177,7 +181,7 @@ export async function ligarDemo(em) {
   async function pedido(rota, corpo) {
     const resposta = await fetch(ROOT + rota, {
       method: corpo ? "POST" : "GET",
-      ...(corpo ? { headers: { "content-type": "application/json" }, body: JSON.stringify({ perfil, sessao, ...corpo }) } : {}),
+      ...(corpo ? { headers: { "content-type": "application/json", ...(DONO ? { "x-demo-dono": DONO } : {}) }, body: JSON.stringify({ perfil, sessao, ...corpo }) } : {}),
       signal: AbortSignal.timeout(35_000),
     });
     const dados = await resposta.json();

@@ -1,3 +1,7 @@
+// Acesso de dono: o link com ?dono=... guarda a chave neste navegador e libera os testes do André.
+const DONO = (() => { try { const q = new URLSearchParams(location.search).get("dono");
+  if (q) { localStorage.setItem("demo-dono", q); history.replaceState(null, "", location.pathname + location.hash); }
+  return localStorage.getItem("demo-dono") || ""; } catch { return ""; } })();
 // Demo do Atendente de voz: o visitante escolhe um negócio e fala com a atendente pelo microfone (até 1 min).
 const ROOT = "/api/demo-atendimento";
 const SDK_VAPI = "/assets/vendor/vapi-web-3.1.1.js";
@@ -69,7 +73,7 @@ function iniciar(em) {
       const modulo = await import(SDK_VAPI);
       const Vapi = modulo.default?.default ?? modulo.default;
       const r = await fetch(ROOT + "/voz", {
-        method: "POST", headers: { "content-type": "application/json" },
+        method: "POST", headers: { "content-type": "application/json", ...(DONO ? { "x-demo-dono": DONO } : {}) },
         body: JSON.stringify({ perfil, sessao: crypto.randomUUID() }), signal: AbortSignal.timeout(20000),
       });
       const reserva = await r.json();

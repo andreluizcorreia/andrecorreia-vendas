@@ -9,7 +9,7 @@ export async function onRequest({ request, env }) {
   if (!env.DEMO_ATENDIMENTO || !ip) return Response.json({ erro: "servico_indisponivel" }, { status: 503 });
   if (!destinos.has(rota)) return new Response(null, { status: 404 });
   const headers = new Headers({ origin, "x-demo-client-ip": ip });
-  for (const nome of ["content-type", "content-length"]) {
+  for (const nome of ["content-type", "content-length", "x-demo-dono"]) {
     const valor = request.headers.get(nome);
     if (valor) headers.set(nome, valor);
   }
