@@ -1,5 +1,5 @@
 /* Terceiros (GTM/GA4/Meta/TikTok/Clarity/conversão WhatsApp) carregados depois da
-   primeira interação ou do evento load (adendo 1 openbot-020). Mesmos IDs de sempre. */
+   primeira interação ou do evento load. Mesmos IDs de sempre. */
 (function () {
   var carregado = false;
   function injeta(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
